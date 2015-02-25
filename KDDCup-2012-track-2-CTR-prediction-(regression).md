@@ -38,7 +38,7 @@ select
  cast(avg(weight) as float) as weight
 from 
  (select 
-     logress(features,label, "-total_steps ${total_steps}") as (feature,weight)
+     logress(features, label, "-total_steps ${total_steps}") as (feature,weight)
   from 
      training_orcfile
  ) t 
@@ -46,6 +46,7 @@ group by feature;
 
 -- set mapred.max.split.size=-1; -- reset to the default value
 ```
+_Note: Setting the "-total_steps" option is optional._
 
 ## Prediction
 ```
