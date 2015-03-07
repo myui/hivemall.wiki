@@ -25,7 +25,7 @@ from (
 select
    amplify(${xtimes}, *) as (rowid, label, features)
 from  
-   training
+   training_orcfile
 ) t
 CLUSTER BY rand();
 ```
@@ -76,7 +76,7 @@ as
 select
    rand_amplify(${xtimes}, ${shufflebuffersize}, *) as (rowid, label, features)
 from  
-   training;
+   training_orcfile;
 ```
 
 The training query is executed as follows:
