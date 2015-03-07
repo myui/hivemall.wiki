@@ -6,7 +6,6 @@ However, MapReduce is known to be not suited for iterative algorithms because IN
 In this example, we show how Hivemall deals with this problem. We use [KDD Cup 2012, Track 2 Task](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset) as an example.
 
 **WARNING**: rand_amplify() is supported in v0.2-beta1 and later.
-
 ---
 # Amplify training examples in Map phase and shuffle them in Reduce phase
 Hivemall provides the **amplify** UDTF to enumerate iteration effects in machine learning without several MapReduce steps. 
