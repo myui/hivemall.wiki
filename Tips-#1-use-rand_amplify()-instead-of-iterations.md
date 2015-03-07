@@ -36,6 +36,8 @@ The multiplication of records and  the random shuffling has a similar effect to 
 So, we recommend users to use an amplified view for training as follows:
 
 ```sql
+create table lr_model_x3 
+as
 select 
  feature,
  cast(avg(weight) as float) as weight
