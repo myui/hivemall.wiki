@@ -5,11 +5,11 @@ Iris Dataset: https://archive.ics.uci.edu/ml/datasets/Iris
 $ wget http://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data
 $ less iris.data
 
-...
+   ...
 5.3,3.7,1.5,0.2,Iris-setosa
 5.0,3.3,1.4,0.2,Iris-setosa
 7.0,3.2,4.7,1.4,Iris-versicolor
-...
+   ...
 ```
 
 # Create training/test table in Hive
