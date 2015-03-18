@@ -118,8 +118,8 @@ as
 select 
   rowid,
   label,
-  split(feature,":")[0] as feature,
-  split(feature,":")[1] as value
+  extract_feature(feature) as feature,
+  extract_weight(feature) as value
 from 
   test20p LATERAL VIEW explode(features) t AS feature;
 ```
