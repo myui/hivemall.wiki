@@ -28,7 +28,7 @@ create external table iris_raw (
 # Loading data into HDFS
 
 ```sh
-$ awk -F"," 'NF > 0 {OFS="|"; print NR,$5,$1","$2","$3","$4}' iris.data | head -3
+$ awk -F"," 'NF >0 {OFS="|"; print NR,$5,$1","$2","$3","$4}' iris.data | head -3
 
 1|Iris-setosa|5.1,3.5,1.4,0.2
 2|Iris-setosa|4.9,3.0,1.4,0.2
