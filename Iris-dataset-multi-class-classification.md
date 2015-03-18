@@ -47,6 +47,8 @@ select count(1) from iris_raw;
 
 # Feature scaling
 
+Normalization of feature weights is very important to get a good prediction in machine learning.
+
 ```sql
 select 
   min(features[0]), max(features[0]),
@@ -84,8 +86,6 @@ from
   iris_raw;
 ```
 
-_[LibSVM web page](https://github.com/myui/hivemall/wiki/Feature-scaling) provides a normalized (using [ZScore](https://github.com/myui/hivemall/wiki/Feature-scaling)) version of Iris dataset._
-
 ```sql
 select * from iris_scaled limit 3;
 
@@ -93,6 +93,8 @@ select * from iris_scaled limit 3;
 > 2       Iris-setosa     ["1:0.16666664","2:0.41666666","3:0.0677966","4:0.041666664","0:1.0"]
 > 3       Iris-setosa     ["1:0.11111101","2:0.5","3:0.05084745","4:0.041666664","0:1.0"]
 ```
+
+_[LibSVM web page](https://github.com/myui/hivemall/wiki/Feature-scaling) provides a normalized (using [ZScore](https://github.com/myui/hivemall/wiki/Feature-scaling)) version of Iris dataset._
 
 # Create training/test data
 
