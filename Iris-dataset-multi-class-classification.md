@@ -57,6 +57,7 @@ from
   iris_raw;
 
 > 4.3     7.9     2.0     4.4     1.0     6.9     0.1     2.5
+```
 
 ```sql
 set hivevar:f0_min=4.3;
