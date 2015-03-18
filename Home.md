@@ -16,7 +16,7 @@ Welcome to the hivemall wiki!
 * [SemanticException Generate Map Join Task Error: Cannot serialize object](https://github.com/myui/hivemall/wiki/SemanticException-Generate-Map-Join-Task-Error:-Cannot-serialize-object)
 * [Asterisk argument for UDTF does not work](https://github.com/myui/hivemall/wiki/Asterisk-argument-for-UDTF-does-not-work)
 * [The number of mappers is less than input splits in Hadoop 2.x](https://github.com/myui/hivemall/wiki/The-number-of-mappers-is-less-than-splits-in-Hadoop-2.x)
-* [Map-side Join causes ClassCastException on Tez: LazyBinaryArray cannot be cast to \[Ljava.lang.Object;](https://github.com/myui/hivemall/wiki/Map-side-Join-causes-ClassCastException-on-Tez:-LazyBinaryArray-cannot-be-cast-to-%5BLjava.lang.Object;)
+* [Map-side Join causes ClassCastException on Tez](https://github.com/myui/hivemall/wiki/Map-side-Join-causes-ClassCastException-on-Tez:-LazyBinaryArray-cannot-be-cast-to-%5BLjava.lang.Object;)
 
 # Advanced topics
 
