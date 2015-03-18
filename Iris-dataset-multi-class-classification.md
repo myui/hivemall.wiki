@@ -84,6 +84,8 @@ from
   iris_raw;
 ```
 
+_[LibSVM web page](https://github.com/myui/hivemall/wiki/Feature-scaling) provides a normalized (using [ZScore](https://github.com/myui/hivemall/wiki/Feature-scaling)) version of Iris dataset._
+
 ```sql
 select * from iris_scaled limit 3;
 
