@@ -83,6 +83,9 @@ Welcome to the hivemall wiki!
 3. [Ensemble learning](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
 4. [one vs the rest classifier](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%234-one-vs-the-rest-classifier)
 
+### Iris dataset multiclass classification
+1. [SCW](https://github.com/myui/hivemall/wiki/Iris-dataset-multi-class-classification)
+
 # Regression
 
 ### E2006 tfidf regression 
