@@ -11,12 +11,12 @@ In Statistics, *features* and *label* are called [Explanatory variable and Respo
 The format of *features* is common between (binary and multi-class) classification and regression.
 The type of *features* column is ARRAY&lt;INT|BIGINT|TEXT>.
 
+Hivemall uses a *sparse* data format which is similar to [LIBSVM](http://stackoverflow.com/questions/12112558/read-write-data-in-libsvm-format) and [Vowpal Wabbit](https://github.com/JohnLangford/vowpal_wabbit/wiki/Input-format).
+
 The format of each feature in an array is as follows:
 ```
 feature ::= <index>:<weight> 
 ```
-
-Hivemall uses a *sparse* data format which is similar to [LIBSVM](http://stackoverflow.com/questions/12112558/read-write-data-in-libsvm-format) and [Vowpal Wabbit](https://github.com/JohnLangford/vowpal_wabbit/wiki/Input-format).
 
 Each feature index accepts the following format:
 ```
