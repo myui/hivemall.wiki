@@ -18,7 +18,7 @@ The format of each feature in an array is as follows:
 feature ::= <index>:<weight> 
 ```
 
-Each feature index accepts the following format:
+Each (feature) index then accepts the following format:
 ```
 index ::= <INT | BIGINT | TEXT>
 ```
