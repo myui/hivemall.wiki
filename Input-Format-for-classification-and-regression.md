@@ -78,7 +78,7 @@ You can used any PRIMITIVE type in the multi-class *label*.
 <label> ::= <primitive type>
 ```
 
-Usually, the type of label column is INT, BIGINT, or TEXT.
+Typically, the type of label column will be INT, BIGINT, or TEXT.
 
 ***
 
@@ -103,5 +103,6 @@ On the other hand, Hivemall v0.3 or later accepts double compatible numbers in *
 
 ## Target in Logistic Regression
 
-Logistic regression is actually a binary classification scheme while it can produce probabilities of positive or negative.
+Logistic regression is actually a binary classification scheme while it can produce probabilities of positive of a training example. 
+
 A *target* value of a training input must be in range 0.0 to 1.0.
