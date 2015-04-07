@@ -28,7 +28,7 @@ For example, you can use *array("height:1.5", "length:2.0")* for the features.
 
 ## Quantitative and Categorical variables
 
-A [quantitative variable](http://www.oswego.edu/~srp/stats/variable_types.htm) must have a index.
+A [quantitative variable](http://www.oswego.edu/~srp/stats/variable_types.htm) must have an *index* entry.
 
 Hivemall (v0.3.1 or later) provides *add_feature_index* function which is useful for adding indexes to quantitative variables. 
 
