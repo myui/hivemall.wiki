@@ -1,0 +1,103 @@
+This page explains the input format of training data in Hivemall. 
+We use [EBNF](http://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_Form)-like notation for describing the format.
+
+# Input Format for Classification 
+
+The classifiers of Hivemall takes 2 (or 3) arguments: *features*, *label*, and *options*.
+
+In Statistics, *features* and *label* are called [Explanatory variable and Response Variable](http://www.oswego.edu/~srp/stats/variable_types.htm), respectively.
+
+# Features format
+
+The format of *features* is common between (binary and multi-class) classification and regression.
+The type of *features* column is ARRAY<INT|BIGINT|TEXT>.
+
+The format of each feature in an array is as follows:
+```
+feature ::= <index>:<weight> 
+```
+
+Hivemall uses a *sparse* data format which is similar to [LIBSVM](http://stackoverflow.com/questions/12112558/read-write-data-in-libsvm-format) and [Vowpal Wabbit](https://github.com/JohnLangford/vowpal_wabbit/wiki/Input-format).
+
+Each feature index accepts the following format:
+```
+index ::= <INT | BIGINT | TEXT>
+```
+
+In addition to numbers, you can use a TEXT value for an *index*. 
+For example, you can use *array("height:1.5", "length:2.0")* for the features.
+
+## Quantitative and Categorical variables
+
+A [quantitative variable](http://www.oswego.edu/~srp/stats/variable_types.htm) must have a index.
+
+Hivemall (v0.3.1 or later) provides *add_feature_index* function which is useful for adding indexes to quantitative variables. 
+
+```sql
+select add_feature_index(array(3,4.0,5)) from dual;
+```
+> ["1:3.0","2:4.0","3:5.0"]
+
+You can omit specifying *weight* for each feature e.g. for [Categorical variables](http://www.oswego.edu/~srp/stats/variable_types.htm) as follows:
+```
+feature ::= <index>
+```
+Note 1.0 is used as the weight when omitting *weight*. 
+
+## Bias/Dummy Variable in features
+
+Note that "0" is reserved for a Bias variable (called dummy variable in Statistics). 
+
+The [addBias](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction) function is Hivemall appends "0:1.0" as an element of array in *features*.
+
+## Feature hashing
+
+Hivemall supports [feature hashing/hashing trick](http://en.wikipedia.org/wiki/Feature_hashing) through [mhash function](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing).
+
+Feature hashing is useful where the dimension of feature vector (i.e., the number of elements in *features*) is so large. Consider applying [mhash function]((https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)) when a prediction model does not fit in memory and OutOfMemory exception happens.
+
+# Label format in Binary Classification
+
+The *label* must be an *INT* typed column and the values are positive (+1) or negative (-1) as follows:
+```
+<label> ::= 1 | -1
+```
+
+Alternatively, you can use the following format that represents 1 for a positive example and 0 for a negative example: 
+```
+<label> ::= 0 | 1
+```
+
+# Label format in Multi-class Classification
+
+You can used any PRIMITIVE type in the multi-class *label*.  
+
+```
+<label> ::= <primitive type>
+```
+
+Usually, the type of label column is INT, BIGINT, or TEXT.
+
+# Target format in Regression
+
+In regression, response/predictor variable (we denote it as *target*) is a real number.
+
+Before Hivemall v0.3, we accepts FLOAT type for *target*.
+```
+<target> ::= <FLOAT> 
+```
+
+You need to explicitly cast a double value of *target* to float as follows:
+```sql
+CAST(target as FLOAT) 
+```
+
+On the other hand, Hivemall v0.3 or later accepts double compatible numbers in *target*.
+```
+<target> ::= <FLOAT | DOUBLE | INT | TINYINT | SMALLINT| BIGINT > 
+```
+
+## Target in Logistic Regression
+
+Logistic regression is actually a binary classification scheme while it can produce probabilities of positive or negative.
+A *target* value of a training input must be in range 0.0 to 1.0.
