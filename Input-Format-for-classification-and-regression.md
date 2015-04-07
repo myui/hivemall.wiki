@@ -9,7 +9,7 @@ In Statistics, *features* and *label* are called [Explanatory variable and Respo
 # Features format (for classification and regression)
 
 The format of *features* is common between (binary and multi-class) classification and regression.
-The type of *features* column is ARRAY¥<INT|BIGINT|TEXT¥>.
+The type of *features* column is ARRAY&lt;INT|BIGINT|TEXT>.
 
 The format of each feature in an array is as follows:
 ```
