@@ -113,7 +113,7 @@ A *target* value of a training input must be in range 0.0 to 1.0, specifically 0
 ```sql
 select extract_feature("weight:55.0"), extract_weight("weight:55.0") from dual;
 ```
-> weight | 55.0
+> weight  55.0
 
 ```sql
 select 
@@ -121,4 +121,4 @@ select
 from 
   dual;
 ```
-> 0.0f | 1.0f | -1 | 1
+> 0.0f  1.0f  -1   1
