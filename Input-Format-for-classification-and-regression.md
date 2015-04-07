@@ -104,4 +104,4 @@ On the other hand, Hivemall v0.3 or later accepts double compatible numbers in *
 
 Logistic regression is actually a binary classification scheme while it can produce probabilities of positive of a training example. 
 
-A *target* value of a training input must be in range 0.0 to 1.0.
+A *target* value of a training input must be in range 0.0 to 1.0, specifically 0.0 or 1.0.
