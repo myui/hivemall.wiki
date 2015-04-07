@@ -1,6 +1,7 @@
 Welcome to the hivemall wiki!
 
 ![logo](https://raw.github.com/myui/hivemall/master/resources/hivemall-logo_s.png "Hivemall's cute(!?) logo")
+
 # General tips
 
 * [Installation](https://github.com/myui/hivemall/wiki/Installation)
@@ -9,8 +10,6 @@ Welcome to the hivemall wiki!
 * [Adding rowid for each row](https://github.com/myui/hivemall/wiki/Adding-rowid-for-each-row)
 * [Hadoop tuning for Hivemall](https://github.com/myui/hivemall/wiki/Hadoop-tuning-for-Hivemall)
 * [Compressing a large training table](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#compressing-large-training-tables)
-* [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
-* [Hivemall on Pig](https://github.com/daijyc/hivemall/wiki/PigHome) \[experimental\]
 
 ## Troubleshooting
 * [OutOfMemoryError in training](https://github.com/myui/hivemall/wiki/OutOfMemoryError-in-training)
@@ -24,6 +23,8 @@ Welcome to the hivemall wiki!
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
 * [Iterative training using distributed cache (#1 Logistic Regression on a9a dataset)](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache)
 ([#2 Classification using Confidence Weight on news20 binary/multiclass dataset](https://github.com/myui/hivemall/wiki/Iteration-training-of-new20-binary-multiclass-classification-with-CW-multiclass-CW))
+* [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
+* [Hivemall on Pig](https://github.com/daijyc/hivemall/wiki/PigHome) \[experimental\]
 
 ## Particularly Important Tips
 * [Using explicit addBias() for a better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
