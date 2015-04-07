@@ -7,7 +7,7 @@ The classifiers of Hivemall takes 2 (or 3) arguments: *features*, *label*, and *
 
 In Statistics, *features* and *label* are called [Explanatory variable and Response Variable](http://www.oswego.edu/~srp/stats/variable_types.htm), respectively.
 
-# Features format
+# Features format (for classification and regression)
 
 The format of *features* is common between (binary and multi-class) classification and regression.
 The type of *features* column is ARRAY<INT|BIGINT|TEXT>.
@@ -56,6 +56,8 @@ Hivemall supports [feature hashing/hashing trick](http://en.wikipedia.org/wiki/F
 
 Feature hashing is useful where the dimension of feature vector (i.e., the number of elements in *features*) is so large. Consider applying [mhash function]((https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)) when a prediction model does not fit in memory and OutOfMemory exception happens.
 
+***
+
 # Label format in Binary Classification
 
 The *label* must be an *INT* typed column and the values are positive (+1) or negative (-1) as follows:
@@ -78,7 +80,9 @@ You can used any PRIMITIVE type in the multi-class *label*.
 
 Usually, the type of label column is INT, BIGINT, or TEXT.
 
-# Target format in Regression
+***
+
+# Input format in Regression
 
 In regression, response/predictor variable (we denote it as *target*) is a real number.
 
