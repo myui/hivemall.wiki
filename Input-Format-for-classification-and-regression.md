@@ -85,7 +85,7 @@ Typically, the type of label column will be INT, BIGINT, or TEXT.
 
 In regression, response/predictor variable (we denote it as *target*) is a real number.
 
-Before Hivemall v0.3, we accepts FLOAT type for *target*.
+Before Hivemall v0.3, we accepts only FLOAT type for *target*.
 ```
 <target> ::= <FLOAT> 
 ```
