@@ -108,7 +108,7 @@ A *target* value of a training input must be in range 0.0 to 1.0, specifically 0
 
 ***
 
-# Helper functions regarding feature vector
+# Helper functions
 
 ```sql
 select extract_feature("weight:55.0"), extract_weight("weight:55.0") from dual;
