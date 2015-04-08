@@ -13,7 +13,7 @@ In Statistics, *features* and *label* are called [Explanatory variable and Respo
 The format of *features* is common between (binary and multi-class) classification and regression.
 Hivemall accepts ARRAY&lt;INT|BIGINT|TEXT> for the type of *features* column.
 
-Hivemall uses a *sparse* data format which is similar to [LIBSVM](http://stackoverflow.com/questions/12112558/read-write-data-in-libsvm-format) and [Vowpal Wabbit](https://github.com/JohnLangford/vowpal_wabbit/wiki/Input-format).
+Hivemall uses a *sparse* data format (cf. [Compressed Row Storage](http://netlib.org/linalg/html_templates/node91.html)) which is similar to [LIBSVM](http://stackoverflow.com/questions/12112558/read-write-data-in-libsvm-format) and [Vowpal Wabbit](https://github.com/JohnLangford/vowpal_wabbit/wiki/Input-format).
 
 The format of each feature in an array is as follows:
 ```
@@ -25,9 +25,13 @@ Each (feature) index then accepts the following format:
 index ::= <INT | BIGINT | TEXT>
 ```
 
-In addition to numbers, you can use a TEXT value for an *index*. 
-For example, you can use *array("height:1.5", "length:2.0")* for the features.
+The *index* are usually a number (INT or BIGINT) starting from 1. 
+Here is an instance of a features.
+```
+10:3.4  123:0.5  34567:0.231
+```
 
+*Note:* As mentioned later, "0" is reserved for a Bias/Dummy variable.
 ## Quantitative and Categorical variables
 
 A [quantitative variable](http://www.oswego.edu/~srp/stats/variable_types.htm) must have an *index* entry.
