@@ -16,7 +16,7 @@ Hivemall uses a *sparse* data format (cf. [Compressed Row Storage](http://netlib
 
 The format of each feature in an array is as follows:
 ```
-feature ::= <index>:<weight> || <index>
+feature ::= <index>:<weight> | <index>
 ```
 
 Each element of *index* or *weight* then accepts the following format:
