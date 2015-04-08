@@ -1,5 +1,4 @@
 This page explains the input format of training data in Hivemall. 
-
 Here, we use [EBNF](http://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_Form)-like notation for describing the format.
 
 # Input Format for Classification 
