@@ -31,7 +31,7 @@ Here is an instance of a features.
 10:3.4  123:0.5  34567:0.231
 ```
 
-*Note:* As mentioned later, "0" is reserved for a Bias/Dummy variable.
+*Note:* As mentioned later, *index* "0" is reserved for a Bias/Dummy variable.
 ## Quantitative and Categorical variables
 
 A [quantitative variable](http://www.oswego.edu/~srp/stats/variable_types.htm) must have an *index* entry.
