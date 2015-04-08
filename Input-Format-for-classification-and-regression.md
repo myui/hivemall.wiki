@@ -73,7 +73,7 @@ If feature *index* is very long TEXT (e.g., "xxxxxxx-yyyyyy-weight:55.3") and us
 ```sql
 concat(mhash(extract_feature("xxxxxxx-yyyyyy-weight:55.3")), ":", extract_weight("xxxxxxx-yyyyyy-weight:55.3"))
 ```
-> 43352: 55.3
+> 43352:55.3
 
 ***
 
