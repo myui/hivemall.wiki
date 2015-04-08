@@ -19,9 +19,10 @@ The format of each feature in an array is as follows:
 feature ::= <index>:<weight> 
 ```
 
-Each (feature) index then accepts the following format:
+Each element of *index* or *weight* then accepts the following format:
 ```
 index ::= <INT | BIGINT | TEXT>
+weight ::= <FLOAT>
 ```
 
 The *index* are usually a number (INT or BIGINT) starting from 1. 
