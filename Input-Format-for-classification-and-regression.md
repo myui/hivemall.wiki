@@ -31,6 +31,12 @@ Here is an instance of a features.
 ```
 
 *Note:* As mentioned later, *index* "0" is reserved for a Bias/Dummy variable.
+
+In addition to numbers, you can use a TEXT value for an index. For example, you can use array("height:1.5", "length:2.0") for the features.
+```
+"height:1.5" "length:2.0"
+```
+
 ## Quantitative and Categorical variables
 
 A [quantitative variable](http://www.oswego.edu/~srp/stats/variable_types.htm) must have an *index* entry.
@@ -63,6 +69,11 @@ The mhash function takes a feature (i.e., *index*) of TEXT format and generates 
 Feature hashing is useful where the dimension of feature vector (i.e., the number of elements in *features*) is so large. Consider applying [mhash function]((https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)) when a prediction model does not fit in memory and OutOfMemory exception happens.
 
 In general, you don't need to use mhash when the dimension of feature vector is less than 16777216.
+If feature *index* is very long TEXT (e.g., "xxxxxxx-yyyyyy-weight:55.3") and uses huge memory spaces, consider using mhash as follows:
+```sql
+concat(mhash(extract_feature("xxxxxxx-yyyyyy-weight:55.3")), ":", extract_weight("xxxxxxx-yyyyyy-weight:55.3"))
+```
+> 43352: 55.3
 
 ***
 
