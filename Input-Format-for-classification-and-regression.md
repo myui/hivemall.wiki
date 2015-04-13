@@ -76,6 +76,10 @@ concat(mhash(extract_feature("xxxxxxx-yyyyyy-weight:55.3")), ":", extract_weight
 ```
 > 43352:55.3
 
+## Feature Normalization
+
+Feature (weight) normalization is important in machine learning. Please refer [https://github.com/myui/hivemall/wiki/Feature-scaling](https://github.com/myui/hivemall/wiki/Feature-scaling) for detail.
+
 ***
 
 # Label format in Binary Classification
