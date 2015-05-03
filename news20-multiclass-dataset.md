@@ -22,8 +22,8 @@ $ gawk -f conv.awk news20.t.scale > news20_scale.test
 
 ## Putting data on HDFS
 ```sh
-hadoop fs -mkdir /dataset/news20-multiclass/train
-hadoop fs -mkdir /dataset/news20-multiclass/test
+hadoop fs -mkdir -p /dataset/news20-multiclass/train
+hadoop fs -mkdir -p /dataset/news20-multiclass/test
 
 hadoop fs -copyFromLocal news20_scale.train /dataset/news20-multiclass/train
 hadoop fs -copyFromLocal news20_scale.test /dataset/news20-multiclass/test
