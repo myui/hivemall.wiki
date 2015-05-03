@@ -64,7 +64,7 @@ select
 from  
    news20b_train 
 ) t
-CLUSTER BY rand();
+CLUSTER BY rand(31);
 
 create table news20b_test_exploded as
 select 
