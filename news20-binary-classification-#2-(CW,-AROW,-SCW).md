@@ -16,7 +16,8 @@ drop table news20b_cw_model1;
 create table news20b_cw_model1 as
 select 
  feature,
- voted_avg(weight) as weight
+ voted_avg(weight) as weight -- [hivemall v0.1]
+ -- argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
      -- train_cw(addBias(features), label) as (feature, weight) -- [hivemall v0.1]
@@ -79,6 +80,7 @@ create table news20b_arow_model1 as
 select 
  feature,
  voted_avg(weight) as weight
+ -- argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
      -- train_arow(addBias(features),label) as (feature,weight) -- [hivemall v0.1]
@@ -140,6 +142,7 @@ create table news20b_scw_model1 as
 select 
  feature,
  voted_avg(weight) as weight
+ -- argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
      -- train_scw(addBias(features),label) as (feature,weight) -- [hivemall v0.1]
@@ -201,6 +204,7 @@ create table news20b_scw2_model1 as
 select 
  feature,
  voted_avg(weight) as weight
+ -- argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
      -- train_scw2(addBias(features),label) as (feature,weight)    -- [hivemall v0.1]
