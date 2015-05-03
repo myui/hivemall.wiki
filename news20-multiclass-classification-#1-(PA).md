@@ -16,13 +16,13 @@ Training
 ======
 
 ## model building
-```
+```sql
 drop table news20mc_pa2_model1;
 create table news20mc_pa2_model1 as
 select 
  label, 
  cast(feature as int) as feature,
- cast(voted_avg(weight) as float) as weight
+ voted_avg(weight) as weight
 from 
  (select 
      train_multiclass_pa2(addBias(features),label) as (label,feature,weight)
@@ -60,7 +60,7 @@ group by rowid
 ```
 
 ## evaluation
-```
+```sql
 create or replace view news20mc_pa2_submit1 as
 select 
   t.label as actual, 
@@ -70,7 +70,7 @@ from
     on (t.rowid = pd.rowid);
 ```
 
-```
+```sql
 select count(1)/3993 from news20mc_pa2_submit1 
 where actual == predicted;
 ```
@@ -83,7 +83,7 @@ where actual == predicted;
 
 ## Cleaning
 
-```
+```sql
 drop table news20mc_pa2_model1;
 drop table news20mc_pa2_predict1;
 drop view news20mc_pa2_submit1;
