@@ -5,11 +5,11 @@ http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html#news20.binary
 cat <<EOF > conv.awk
 BEGIN{ FS=" " }
 {
-    label=$1;
-    features=$2;
+    label=\$1;
+    features=\$2;
     for(i=3;i<=NF;i++)
     {
-        features = features "," $i;
+        features = features "," \$i;
     }
     print NR "\t" label "\t" features;
 }
