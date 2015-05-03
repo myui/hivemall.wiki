@@ -70,7 +70,7 @@ select
   cast(split(feature,":")[0] as int) as feature,
   cast(split(feature,":")[1] as float) as value
   -- hivemall v0.3.1 or later
-  -- extract_feature(feature) as feature,
+  -- cast(extract_feature(feature) as int) as feature,
   -- extract_weight(feature) as value
 from 
   news20mc_test LATERAL VIEW explode(addBias(features)) t AS feature;
