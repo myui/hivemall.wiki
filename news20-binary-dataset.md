@@ -33,7 +33,7 @@ hadoop fs -copyFromLocal news20.test.t /dataset/news20-binary/test
 ```
 
 ## Training/test data prepareation
-```
+```sql
 create database news20;
 use news20;
 
@@ -73,8 +73,8 @@ select
   cast(split(feature,":")[0] as int) as feature,
   cast(split(feature,":")[1] as float) as value
   -- hivemall v0.3.1 or later
-  extract_feature(feature) as feature,
-  extract_weight(feature) as value
+  -- extract_feature(feature) as feature,
+  -- extract_weight(feature) as value
 from 
   news20b_test LATERAL VIEW explode(addBias(features)) t AS feature;
 ```
