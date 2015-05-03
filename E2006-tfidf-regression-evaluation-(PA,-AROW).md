@@ -21,7 +21,7 @@ drop table e2006tfidf_pa1a_model ;
 create table e2006tfidf_pa1a_model as
 select 
  feature,
- cast(avg(weight) as float) as weight
+ avg(weight) as weight
 from 
  (select 
      pa1a_regress(addBias(features),target) as (feature,weight)
@@ -53,10 +53,10 @@ drop table e2006tfidf_pa1a_submit;
 create table e2006tfidf_pa1a_submit as
 select 
   t.target as actual, 
-  pd.predicted as predicted
+  p.predicted as predicted
 from 
-  e2006tfidf_test t JOIN e2006tfidf_pa1a_predict pd 
-    on (t.rowid = pd.rowid);
+  e2006tfidf_test t JOIN e2006tfidf_pa1a_predict p 
+    on (t.rowid = p.rowid);
 
 select avg(actual), avg(predicted) from e2006tfidf_pa1a_submit;
 ```
@@ -85,7 +85,7 @@ drop table e2006tfidf_pa2a_model;
 create table e2006tfidf_pa2a_model as
 select 
  feature,
- cast(avg(weight) as float) as weight
+ avg(weight) as weight
 from 
  (select 
      pa2a_regress(addBias(features),target) as (feature,weight)
@@ -148,7 +148,8 @@ drop table e2006tfidf_arow_model ;
 create table e2006tfidf_arow_model as
 select 
  feature,
- cast(avg(weight) as float) as weight
+ -- avg(weight) as weight -- [hivemall v0.1]
+ argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
      -- arow_regress(addBias(features),target) as (feature,weight)    -- [hivemall v0.1]
@@ -180,10 +181,10 @@ drop table e2006tfidf_arow_submit;
 create table e2006tfidf_arow_submit as
 select 
   t.target as actual, 
-  pd.predicted as predicted
+  p.predicted as predicted
 from 
-  e2006tfidf_test t JOIN e2006tfidf_arow_predict pd 
-    on (t.rowid = pd.rowid);
+  e2006tfidf_test t JOIN e2006tfidf_arow_predict p
+    on (t.rowid = p.rowid);
 
 select avg(actual), avg(predicted) from e2006tfidf_arow_submit;
 ```
@@ -213,7 +214,8 @@ drop table e2006tfidf_arowe_model ;
 create table e2006tfidf_arowe_model as
 select 
  feature,
- cast(avg(weight) as float) as weight
+ -- avg(weight) as weight -- [hivemall v0.1]
+ argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
      -- arowe_regress(addBias(features),target) as (feature,weight)    -- [hivemall v0.1]
@@ -245,10 +247,10 @@ drop table e2006tfidf_arowe_submit;
 create table e2006tfidf_arowe_submit as
 select 
   t.target as actual, 
-  pd.predicted as predicted
+  p.predicted as predicted
 from 
-  e2006tfidf_test t JOIN e2006tfidf_arowe_predict pd 
-    on (t.rowid = pd.rowid);
+  e2006tfidf_test t JOIN e2006tfidf_arowe_predict p
+    on (t.rowid = p.rowid);
 
 select avg(actual), avg(predicted) from e2006tfidf_arowe_submit;
 ```
