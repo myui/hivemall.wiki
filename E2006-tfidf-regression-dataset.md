@@ -9,13 +9,18 @@ Prerequisite
 Data preparation
 ================
 
-```
+```sh
 cd /mnt/archive/datasets/regression/E2006-tfidf
 awk -f conv.awk E2006.train > E2006.train.tsv
 awk -f conv.awk  E2006.test > E2006.test.tsv
+
+hadoop fs -mkdir -p /dataset/E2006-tfidf/train
+hadoop fs -mkdir -p /dataset/E2006-tfidf/test
+hadoop fs -put E2006.train.tsv /dataset/E2006-tfidf/train
+hadoop fs -put E2006.test.tsv /dataset/E2006-tfidf/test
 ```
 
-```
+```sql
 create database E2006;
 use E2006;
 
@@ -40,9 +45,6 @@ Create external table e2006tfidf_test (
 ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," 
 STORED AS TEXTFILE LOCATION '/dataset/E2006-tfidf/test';
 
-hadoop fs -put E2006.train.tsv /dataset/E2006-tfidf/train
-hadoop fs -put E2006.test.tsv /dataset/E2006-tfidf/test
-
 create table e2006tfidf_test_exploded as
 select 
   rowid,
@@ -54,7 +56,7 @@ from
 ```
 
 ## Amplify training examples (global shuffle)
-```
+```sql
 -- set mapred.reduce.tasks=32;
 set hivevar:xtimes=3;
 create or replace view e2006tfidf_train_x3 as 
