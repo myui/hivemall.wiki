@@ -28,7 +28,8 @@ create table news20mc_cw_model1 as
 select 
  label, 
  cast(feature as int) as feature,
- cast(voted_avg(weight) as float) as weight
+ -- voted_avg(weight) as weight -- [hivemall v0.1]
+ argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
      -- train_multiclass_cw(addBias(features),label) as (label,feature,weight) -- [hivemall v0.1]
@@ -102,7 +103,8 @@ create table news20mc_arow_model1 as
 select 
  label, 
  cast(feature as int) as feature,
- cast(voted_avg(weight) as float) as weight
+ -- voted_avg(weight) as weight -- [hivemall v0.1]
+ argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
      -- train_multiclass_arow(addBias(features),label) as (label,feature,weight) -- [hivemall v0.1]
@@ -176,7 +178,8 @@ create table news20mc_scw_model1 as
 select 
  label, 
  cast(feature as int) as feature,
- cast(voted_avg(weight) as float) as weight
+ -- voted_avg(weight) as weight -- [hivemall v0.1]
+ argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
      -- train_multiclass_scw(addBias(features),label) as (label,feature,weight) -- [hivemall v0.1]
@@ -250,7 +253,8 @@ create table news20mc_scw2_model1 as
 select 
  label, 
  cast(feature as int) as feature,
- cast(voted_avg(weight) as float) as weight
+ -- voted_avg(weight) as weight -- [hivemall v0.1]
+ argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
      -- train_multiclass_scw2(addBias(features),label) as (label,feature,weight) -- [hivemall v0.1]
