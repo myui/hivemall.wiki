@@ -15,7 +15,7 @@ drop table news20b_perceptron_model1;
 create table news20b_perceptron_model1 as
 select 
  feature,
- cast(voted_avg(weight) as float) as weight
+ voted_avg(weight) as weight
 from 
  (select 
      perceptron(addBias(features),label) as (feature,weight)
