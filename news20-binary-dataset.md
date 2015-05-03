@@ -25,8 +25,8 @@ gawk -f conv.awk news20.test > news20.test.t
 
 ## Putting data on HDFS
 ```
-hadoop fs -mkdir /dataset/news20-binary/train
-hadoop fs -mkdir /dataset/news20-binary/test
+hadoop fs -mkdir -p /dataset/news20-binary/train
+hadoop fs -mkdir -p /dataset/news20-binary/test
 
 hadoop fs -copyFromLocal news20.train.t /dataset/news20-binary/train
 hadoop fs -copyFromLocal news20.test.t /dataset/news20-binary/test
