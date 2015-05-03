@@ -61,11 +61,12 @@ from
 ## Amplify training examples (global shuffle)
 ```sql
 -- set mapred.reduce.tasks=32;
+set hivevar:seed=31;
 set hivevar:xtimes=3;
 create or replace view e2006tfidf_train_x3 as 
 select * from (
 select amplify(${xtimes}, *) as (rowid, target, features) from e2006tfidf_train
 ) t
-CLUSTER BY rand();
+CLUSTER BY rand(${seed});
 -- set mapred.reduce.tasks=-1;
 ```
