@@ -2,7 +2,7 @@ Get the news20b dataset.
 http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html#news20.binary
 
 ```
-cat conv.awk
+cat <<EOF > conv.awk
 BEGIN{ FS=" " }
 {
     label=$1;
@@ -14,6 +14,7 @@ BEGIN{ FS=" " }
     print NR "\t" label "\t" features;
 }
 END{}
+EOF
 
 sort -R news20.binary > news20.random
 head -15000 news20.random > news20.train
