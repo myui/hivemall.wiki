@@ -1,26 +1,27 @@
 Get the news20 dataset.
 http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass.html#news20
 
-```
-$ cat conv.awk
+```sh
+$ cat <<EOF > conv.awk
 BEGIN{ FS=" " }
 {
-    label=$1;
-    features=$2;
+    label=\$1;
+    features=\$2;
     for(i=3;i<=NF;i++)
     {
-        features = features "," $i;
+        features = features "," \$i;
     }
     print NR "\t" label "\t" features;
 }
 END{}
+EOF
 
 $ gawk -f conv.awk news20.scale > news20_scale.train
 $ gawk -f conv.awk news20.t.scale > news20_scale.test
 ```
 
 ## Putting data on HDFS
-```
+```sh
 hadoop fs -mkdir /dataset/news20-multiclass/train
 hadoop fs -mkdir /dataset/news20-multiclass/test
 
@@ -29,7 +30,7 @@ hadoop fs -copyFromLocal news20_scale.test /dataset/news20-multiclass/test
 ```
 
 ## Training/test data prepareation
-```
+```sql
 use news20;
 
 delete jar /home/myui/tmp/hivemall.jar;
