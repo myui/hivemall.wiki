@@ -10,7 +10,7 @@ source /home/myui/tmp/define-all.hive;
 #[Perceptron]
 
 ## model building
-```
+```sql
 drop table news20b_perceptron_model1;
 create table news20b_perceptron_model1 as
 select 
@@ -26,7 +26,7 @@ group by feature;
 ```
 
 ## prediction
-```
+```sql
 create or replace view news20b_perceptron_predict1 
 as
 select
@@ -41,7 +41,7 @@ group by
 ```
 
 ## evaluation
-```
+```sql
 create or replace view news20b_perceptron_submit1 as
 select 
   t.label as actual, 
@@ -51,7 +51,7 @@ from
     on (t.rowid = pd.rowid);
 ```
 
-```
+```sql
 select count(1)/4996 from news20b_perceptron_submit1 
 where actual == predicted;
 ```
@@ -59,7 +59,7 @@ where actual == predicted;
 
 ## Cleaning
 
-```
+```sql
 drop table news20b_perceptron_model1;
 drop view news20b_perceptron_predict1;
 drop view news20b_perceptron_submit1;
@@ -69,7 +69,7 @@ drop view news20b_perceptron_submit1;
 #[Passive Aggressive]
 
 ## model building
-```
+```sql
 drop table news20b_pa_model1;
 create table news20b_pa_model1 as
 select 
@@ -85,7 +85,7 @@ group by feature;
 ```
 
 ## prediction
-```
+```sql
 create or replace view news20b_pa_predict1 
 as
 select
@@ -110,7 +110,7 @@ from
     on (t.rowid = pd.rowid);
 ```
 
-```
+```sql
 select count(1)/4996 from news20b_pa_submit1 
 where actual == predicted;
 ```
@@ -118,7 +118,7 @@ where actual == predicted;
 
 ## Cleaning
 
-```
+```sql
 drop table news20b_pa_model1;
 drop view news20b_pa_predict1;
 drop view news20b_pa_submit1;
@@ -128,7 +128,7 @@ drop view news20b_pa_submit1;
 #[Passive Aggressive (PA1)]
 
 ## model building
-```
+```sql
 drop table news20b_pa1_model1;
 create table news20b_pa1_model1 as
 select 
@@ -144,7 +144,7 @@ group by feature;
 ```
 
 ## prediction
-```
+```sql
 create or replace view news20b_pa1_predict1 
 as
 select
@@ -159,7 +159,7 @@ group by
 ```
 
 ## evaluation
-```
+```sql
 create or replace view news20b_pa1_submit1 as
 select 
   t.label as actual, 
@@ -169,7 +169,7 @@ from
     on (t.rowid = pd.rowid);
 ```
 
-```
+```sql
 select count(1)/4996 from news20b_pa1_submit1 
 where actual == predicted;
 ```
@@ -177,7 +177,7 @@ where actual == predicted;
 
 ## Cleaning
 
-```
+```sql
 drop table news20b_pa1_model1;
 drop view news20b_pa1_predict1;
 drop view news20b_pa1_submit1;
@@ -187,7 +187,7 @@ drop view news20b_pa1_submit1;
 #[Passive Aggressive (PA2)]
 
 ## model building
-```
+```sql
 drop table news20b_pa2_model1;
 create table news20b_pa2_model1 as
 select 
@@ -203,7 +203,7 @@ group by feature;
 ```
 
 ## prediction
-```
+```sql
 create or replace view news20b_pa2_predict1 
 as
 select
@@ -218,7 +218,7 @@ group by
 ```
 
 ## evaluation
-```
+```sql
 create or replace view news20b_pa2_submit1 as
 select 
   t.label as actual, 
@@ -228,7 +228,7 @@ from
     on (t.rowid = pd.rowid);
 ```
 
-```
+```sql
 select count(1)/4996 from news20b_pa2_submit1 
 where actual == predicted;
 ```
@@ -236,7 +236,7 @@ where actual == predicted;
 
 ## Cleaning
 
-```
+```sql
 drop table news20b_pa2_model1;
 drop view news20b_pa2_predict1;
 drop view news20b_pa2_submit1;
