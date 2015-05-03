@@ -82,7 +82,7 @@ from
  ) t 
 group by feature;
 ```
-
+_adagrad takes 0/1 for a label value and convert_label(label) converts a label value from -1/+1 to 0/1._
 ## prediction
 ```sql
 create or replace view news20b_adagrad_predict1 
