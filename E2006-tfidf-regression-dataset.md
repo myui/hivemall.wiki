@@ -51,6 +51,9 @@ select
   target,
   split(feature,":")[0] as feature,
   cast(split(feature,":")[1] as float) as value
+  -- hivemall v0.3.1 or later
+  -- extract_feature(feature) as feature,
+  -- extract_weight(feature) as value
 from 
   e2006tfidf_test LATERAL VIEW explode(addBias(features)) t AS feature;
 ```
