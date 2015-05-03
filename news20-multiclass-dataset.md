@@ -50,6 +50,7 @@ Create external table news20mc_test (
   features ARRAY<STRING>
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," STORED AS TEXTFILE LOCATION '/dataset/news20-multiclass/test';
 
+set hivevar:seed=31;
 create or replace view news20mc_train_x3
 as
 select 
@@ -60,7 +61,7 @@ select
 from  
    news20mc_train 
 ) t
-CLUSTER BY rand();
+CLUSTER BY rand(${seed});
 
 create table news20mc_test_exploded as
 select 
@@ -68,6 +69,9 @@ select
   label,
   cast(split(feature,":")[0] as int) as feature,
   cast(split(feature,":")[1] as float) as value
+  -- hivemall v0.3.1 or later
+  -- extract_feature(feature) as feature,
+  -- extract_weight(feature) as value
 from 
   news20mc_test LATERAL VIEW explode(addBias(features)) t AS feature;
 ```
