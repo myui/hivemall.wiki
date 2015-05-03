@@ -31,7 +31,7 @@ create table a9a_model1
 as
 select 
  cast(feature as int) as feature,
- cast(avg(weight) as float) as weight
+ avg(weight) as weight
 from 
  (select 
      logress(addBias(features),label,"-total_steps ${total_steps}") as (feature,weight)
