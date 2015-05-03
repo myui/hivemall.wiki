@@ -74,7 +74,7 @@ drop table news20b_pa_model1;
 create table news20b_pa_model1 as
 select 
  feature,
- cast(voted_avg(weight) as float) as weight
+ voted_avg(weight) as weight
 from 
  (select 
      train_pa(addBias(features),label) as (feature,weight)
@@ -133,7 +133,7 @@ drop table news20b_pa1_model1;
 create table news20b_pa1_model1 as
 select 
  feature,
- cast(voted_avg(weight) as float) as weight
+ voted_avg(weight) as weight
 from 
  (select 
      train_pa1(addBias(features),label) as (feature,weight)
@@ -192,7 +192,7 @@ drop table news20b_pa2_model1;
 create table news20b_pa2_model1 as
 select 
  feature,
- cast(voted_avg(weight) as float) as weight
+ voted_avg(weight) as weight
 from 
  (select 
      train_pa2(addBias(features),label) as (feature,weight)
