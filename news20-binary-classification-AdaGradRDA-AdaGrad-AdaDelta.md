@@ -14,12 +14,12 @@ _Note that the current AdaGradRDA implmenetation can only be applied to classifi
 
 
 ## model building
-```
+```sql
 drop table news20b_adagrad_rda_model1;
 create table news20b_adagrad_rda_model1 as
 select 
  feature,
- cast(voted_avg(weight) as float) as weight
+ voted_avg(weight) as weight
 from 
  (select 
      train_adagrad_rda(addBias(features),label) as (feature,weight)
@@ -30,7 +30,7 @@ group by feature;
 ```
 
 ## prediction
-```
+```sql
 create or replace view news20b_adagrad_rda_predict1 
 as
 select
@@ -45,7 +45,7 @@ group by
 ```
 
 ## evaluation
-```
+```sql
 create or replace view news20b_adagrad_rda_submit1 as
 select 
   t.label as actual, 
@@ -55,7 +55,7 @@ from
     on (t.rowid = pd.rowid);
 ```
 
-```
+```sql
 select count(1)/4996 from news20b_adagrad_rda_submit1 
 where actual == predicted;
 ```
@@ -68,12 +68,12 @@ where actual == predicted;
 _Note that AdaGrad is better suited for a regression problem because the current implementation only support logistic loss._
 
 ## model building
-```
+```sql
 drop table news20b_adagrad_model1;
 create table news20b_adagrad_model1 as
 select 
  feature,
- cast(voted_avg(weight) as float) as weight
+ voted_avg(weight) as weight
 from 
  (select 
      adagrad(addBias(features),convert_label(label)) as (feature,weight)
@@ -84,7 +84,7 @@ group by feature;
 ```
 
 ## prediction
-```
+```sql
 create or replace view news20b_adagrad_predict1 
 as
 select
@@ -98,7 +98,7 @@ group by
 ```
 
 ## evaluation
-```
+```sql
 create or replace view news20b_adagrad_submit1 as
 select 
   t.label as actual, 
@@ -108,7 +108,7 @@ from
     on (t.rowid = p.rowid);
 ```
 
-```
+```sql
 select count(1)/4996 from news20b_adagrad_submit1 
 where actual == predicted;
 ```
@@ -119,12 +119,12 @@ where actual == predicted;
 _Note that AdaDelta is better suited for regression problem because the current implementation only support logistic loss._
 
 ## model building
-```
+```sql
 drop table news20b_adadelta_model1;
 create table news20b_adadelta_model1 as
 select 
  feature,
- cast(voted_avg(weight) as float) as weight
+ voted_avg(weight) as weight
 from 
  (select 
      adadelta(addBias(features),convert_label(label)) as (feature,weight)
@@ -135,7 +135,7 @@ group by feature;
 ```
 
 ## prediction
-```
+```sql
 create or replace view news20b_adadelta_predict1 
 as
 select
@@ -149,7 +149,7 @@ group by
 ```
 
 ## evaluation
-```
+```sql
 create or replace view news20b_adadelta_submit1 as
 select 
   t.label as actual, 
@@ -159,7 +159,7 @@ from
     on (t.rowid = p.rowid);
 ```
 
-```
+```sql
 select count(1)/4996 from news20b_adadelta_submit1 
 where actual == predicted;
 ```
