@@ -54,6 +54,7 @@ Create external table news20b_test (
   features ARRAY<STRING>
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," STORED AS TEXTFILE LOCATION '/dataset/news20-binary/test';
 
+set hivevar:seed=31;
 create or replace view news20b_train_x3
 as
 select 
@@ -64,7 +65,7 @@ select
 from  
    news20b_train 
 ) t
-CLUSTER BY rand(31);
+CLUSTER BY rand(${seed});
 
 create table news20b_test_exploded as
 select 
