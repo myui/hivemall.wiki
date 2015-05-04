@@ -5,7 +5,7 @@ drop table kdd10b_arow_model1;
 create table kdd10b_arow_model1 as
 select 
  feature,
- -- cast(voted_avg(weight) as float) as weight
+ -- voted_avg(weight) as weight
  argmin_kld(weight, covar) as weight -- [hivemall v0.2alpha3 or later]
 from 
  (select 
