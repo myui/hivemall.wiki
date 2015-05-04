@@ -25,7 +25,7 @@ create table news20mc_ensemble_model1 as
 select 
  label, 
  cast(feature as int) as feature,
- cast(voted_avg(weight) as float) as weight
+ voted_avg(weight) as weight
 from 
  (select 
      -- train_multiclass_cw(addBias(features),label) as (label,feature,weight)      -- hivemall v0.1
