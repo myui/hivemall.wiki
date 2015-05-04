@@ -18,7 +18,8 @@ as
 select
   label,
   feature,
-  cast(voted_avg(weight) as float) as weight
+  -- voted_avg(weight) as weight -- [hivemall v0.1]
+  argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from (
 select
   1 as label,
