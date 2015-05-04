@@ -25,7 +25,7 @@ create table news20mc_ensemble_model1 as
 select 
  label, 
  -- cast(feature as int) as feature, -- hivemall v0.1
- argmin_kld(feature) as feature, -- hivemall v0.2 or later
+ argmin_kld(feature, covar) as feature, -- hivemall v0.2 or later
  voted_avg(weight) as weight
 from 
  (select 
