@@ -21,7 +21,7 @@ create table adagrad_model
 as
 select 
  feature,
- cast(avg(weight) as float) as weight
+ avg(weight) as weight
 from 
  (select 
      adagrad(features,label) as (feature,weight)
