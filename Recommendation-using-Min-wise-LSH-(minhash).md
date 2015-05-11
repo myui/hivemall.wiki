@@ -12,10 +12,14 @@ source /home/myui/tmp/define-all.hive;
 
 # Extract clusters
 ```sql
+-- set hivevar:hashes=5; -- Generate N sets of minhash values for each row (DEFAULT: 5)
+-- set hivevar:keygroups=2; -- Use K minhash value (DEFAULT: 2)
+
 create table news20_clusterid_assign
 as
 select 
   minhash(rowid, features) as (clusterId, rowid)
+  -- minhash(rowid, features, "-n ${hashes} -k ${keygroups}") as (clusterId, rowid)
 from 
   news20mc_train;
 
