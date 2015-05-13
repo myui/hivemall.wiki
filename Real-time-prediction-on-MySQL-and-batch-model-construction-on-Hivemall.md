@@ -29,8 +29,6 @@ create table a9a_model1 (
   feature int, 
   weight double
 );
-
-exit;
 ```
 
 Do not forget to edit bind_address in the MySQL configuration file (/etc/mysql/my.conf) accessible from master and slave nodes of Hadoop.
