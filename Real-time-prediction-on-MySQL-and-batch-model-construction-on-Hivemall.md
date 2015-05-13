@@ -4,41 +4,6 @@ The learning process itself is a batch process; however, an online/real-time pre
 In this article, we explain how to run a real-time prediction using a relational DBMS. 
 We assume that you have already run the [a9a binary classification task](https://github.com/myui/hivemall/wiki#a9a-binary-classification).
 
-# Online/Offline Matrix of Machine Learning
-
-The following table shows the type matrix of machine learning schemes and applications.
-
-| Purpose   | Online/Real-time Training                                  | Offline/Batch Training                                            |
-|--------------------|--------------------------------------------------|-------------------------------------------------------------|
-| **Online/Real-time Prediction**  | <ul><li>Algorithm Trade (HFT)</li><li>Twitter real-time analysis</li></ul> | <ul><li>Adtech (e.g., CTR/CVR prediction) </li><li>Real-time recommendation</li></ul> |
-| **Offline/Batch Prediction** |  <center>*No/few needs?*</center>  | <ul><li>Daily/weekly batch systems</li><li>Business Analytics/Reporting</li></ul>     |
-
-## Batch Training + Batch Prediction
-Tools like Mahout, R, SAS/SPSS, and Weka provides Batch Training and Batch Prediction schemes. Using them for Online Prediction is not straightforward. The Batch schemes are suitable for making BI purposes 
-generating daily/weekly reports.
-
-Hivemall provides a Batch/Offline Training scheme as well as a Batch Prediction scheme on Apache Hive. 
-
-## Online Training
-
-Few tools such as [Jubatus](http://jubat.us/) and [Moa](http://moa.cms.waikato.ac.nz/) provides Online Learning (Online Training and Online Prediction) scheme. 
-
-The pure Online Learning scheme is beneficial for real-time analysis such as algorithm training and twitter real-time analysis though it is hard to get a good prediction model without iterative training (Note: Online Learning scheme does not perform iterative training). 
-
-Apparently, the combination of Offline Prediction and Online Training does not make sense.
-
-## Hybrid of Batch Truing and Online Prediction
-
-Online machine algorithms provides in Scikit-learn can be used for Batch Training and Online Prediction.
-
-Scikit-learn is a programming library and the prediction models need to be resident in memory that a user application runs. Because of that, users need to consider scalability problems where a lot of request come from many servers (e.g., predicting Ad-click probabilities for each client access). 
-
-Building Server/Client systems that provide a standard and convenient APIs are mandatory for business applications.
-
-Amazon Machine Learning provides real-time prediction scheme but it cost [$0.0001 for each prediction ($0.1 for 1,000 requests)](http://aws.amazon.com/jp/machine-learning/pricing/). The cost model is not apparently suitable for high frequent prediction (e.g., predicting CTR to use it for each page view).
-
-Alternatively, Hivemall provides a solution for online prediction: Exporting prediction models to a vanilla RDBMS. You can take the benefits of RDBMSs including a standard SQL access that can be accessed from almost every programming languages, quick responses using B-Tree indexes, reliability, and scalability to handle many client requests.
-
 # Prerequisites
 
 - MySQL
