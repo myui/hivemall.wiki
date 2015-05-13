@@ -1,5 +1,5 @@
 Hivemall provides a batch learning scheme that builds prediction models.
-The learning process itself is a batch process; however, an online/real-time prediction can be archived by carrying a prediction on a transactional relational DBMS.
+The learning process itself is a batch process; however, an online/real-time prediction can be achieved by carrying a prediction on a transactional relational DBMS.
 
 In this article, we explain how to run a real-time prediction using a relational DBMS. 
 We assume that you have already run the [a9a binary classification task](https://github.com/myui/hivemall/wiki#a9a-binary-classification).
