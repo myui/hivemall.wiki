@@ -189,7 +189,7 @@ $$
 DELIMITER ;
 ```
 
-We assume here that doing prediction for a features having (0,1,10) and each of which is a categorical feature (i.e., the weight is 1.0). Then, you can get the probability by logistic regression simply as follows:
+We assume here that doing prediction for a 'features' having (0,1,10) and each of them is a categorical feature (i.e., the weight is 1.0). Then, you can get the probability by logistic regression simply as follows:
 
 ```sql
 select
