@@ -2,47 +2,51 @@ Welcome to the hivemall wiki!
 
 ![logo](https://raw.github.com/myui/hivemall/master/resources/hivemall-logo_s.png "Hivemall's cute(!?) logo")
 
-# General tips
-
 * [Installation](https://github.com/myui/hivemall/wiki/Installation)
 * [Install Hivemall UDFs as permanent functions](https://github.com/myui/hivemall/wiki/Create-Hivemall-UDFs-as-permanent-functions)
-* [Input Format in Training](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression)
-* [Adding rowid for each row](https://github.com/myui/hivemall/wiki/Adding-rowid-for-each-row)
-* [Hadoop tuning for Hivemall](https://github.com/myui/hivemall/wiki/Hadoop-tuning-for-Hivemall)
-* [Compressing a large training table](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#compressing-large-training-tables)
-* [Online Prediction using a RDBMS](https://github.com/myui/hivemall/wiki/Real-time-prediction-on-MySQL-and-batch-model-construction-on-Hivemall)
 
-## Troubleshooting
-* [OutOfMemoryError in training](https://github.com/myui/hivemall/wiki/OutOfMemoryError-in-training)
-* [SemanticException Generate Map Join Task Error: Cannot serialize object](https://github.com/myui/hivemall/wiki/SemanticException-Generate-Map-Join-Task-Error:-Cannot-serialize-object)
-* [Asterisk argument for UDTF does not work](https://github.com/myui/hivemall/wiki/Asterisk-argument-for-UDTF-does-not-work)
-* [The number of mappers is less than input splits in Hadoop 2.x](https://github.com/myui/hivemall/wiki/The-number-of-mappers-is-less-than-splits-in-Hadoop-2.x)
-* [Map-side Join causes ClassCastException on Tez](https://github.com/myui/hivemall/wiki/Map-side-Join-causes-ClassCastException-on-Tez:-LazyBinaryArray-cannot-be-cast-to-%5BLjava.lang.Object;)
+# Important Tips of using Hivemall
+
+* [Input Format in Training](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression)
+* [Using explicit addBias() for a better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
+* [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
+* [Online Prediction using a RDBMS](https://github.com/myui/hivemall/wiki/Real-time-prediction-on-MySQL-and-batch-model-construction-on-Hivemall)
 
 # Advanced topics
 
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
 * [Iterative training using distributed cache (#1 Logistic Regression on a9a dataset)](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache)
 ([#2 Classification using Confidence Weight on news20 binary/multiclass dataset](https://github.com/myui/hivemall/wiki/Iteration-training-of-new20-binary-multiclass-classification-with-CW-multiclass-CW))
+* [Mixing models for a better prediction convergence (MIX server)](https://github.com/myui/hivemall/wiki/How-to-use-Model-Mixing) \[experimental\]
 * [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
 * [Hivemall on Pig](https://github.com/daijyc/hivemall/wiki/PigHome) \[experimental\]
 
-## Particularly Important Tips
-* [Using explicit addBias() for a better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
-* [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
-* [Mixing models for a better prediction convergence (MIX server)](https://github.com/myui/hivemall/wiki/How-to-use-Model-Mixing)
+# General Hive/Hadoop tips
 
-## Feature Engineering
+* [Adding rowid for each row](https://github.com/myui/hivemall/wiki/Adding-rowid-for-each-row)
+* [Hadoop tuning for Hivemall](https://github.com/myui/hivemall/wiki/Hadoop-tuning-for-Hivemall)
+* [Compressing a large training table](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#compressing-large-training-tables)
+
+# Troubleshooting
+* [OutOfMemoryError in training](https://github.com/myui/hivemall/wiki/OutOfMemoryError-in-training)
+* [SemanticException Generate Map Join Task Error: Cannot serialize object](https://github.com/myui/hivemall/wiki/SemanticException-Generate-Map-Join-Task-Error:-Cannot-serialize-object)
+* [Asterisk argument for UDTF does not work](https://github.com/myui/hivemall/wiki/Asterisk-argument-for-UDTF-does-not-work)
+* [The number of mappers is less than input splits in Hadoop 2.x](https://github.com/myui/hivemall/wiki/The-number-of-mappers-is-less-than-splits-in-Hadoop-2.x)
+* [Map-side Join causes ClassCastException on Tez](https://github.com/myui/hivemall/wiki/Map-side-Join-causes-ClassCastException-on-Tez:-LazyBinaryArray-cannot-be-cast-to-%5BLjava.lang.Object;)
+
+***
+
+# Feature Engineering
 
 * [Feature Scaling](https://github.com/myui/hivemall/wiki/Feature-scaling)
 * [Feature Hashing](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)
 * [TF-IDF calculation](https://github.com/myui/hivemall/wiki/TFIDF-calculation)
 
-## Evaluation
+# Evaluation
 
 1. [Statistical evaluation of a prediction model](https://github.com/myui/hivemall/wiki/Statistical-evaluation-of-a-prediction-model)
 
-## Dataset generation
+# Dataset generation
 
 1. [classification/logistic regression](https://github.com/myui/hivemall/wiki/Logistic-regression-dataset-generation)
 
