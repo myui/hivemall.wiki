@@ -38,11 +38,13 @@ Do not forget to edit bind_address in the MySQL configuration file (/etc/mysql/m
 Check the connectivity to MySQL server using Sqoop.
 
 ```sh
+export MYSQL_HOST=dm01
+
 export HADOOP_HOME=/opt/hadoop
 export HADOOP_CONF_DIR=${HADOOP_HOME}/etc/hadoop/
 export HADOOP_COMMON_HOME=${HADOOP_HOME}
 
-bin/sqoop list-tables --connect jdbc:mysql://localhost/a9a --username sqoop --password sqoop
+bin/sqoop list-tables --connect jdbc:mysql://${MYSQL_HOST}/a9a --username sqoop --password sqoop
 ```
 
 Create TSV table because Sqoop cannot directory read Hive tables.
@@ -65,8 +67,6 @@ desc extended a9a_model1_tsv;
 ```
 
 ```sh
-export MYSQL_HOST=dm01
-
 bin/sqoop export \
 --connect jdbc:mysql://${MYSQL_HOST}/a9a \
 --username sqoop --password sqoop \
