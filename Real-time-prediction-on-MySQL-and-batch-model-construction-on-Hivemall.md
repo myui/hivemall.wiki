@@ -1,4 +1,4 @@
-Hivemall provides a batch learning scheme that builds prediction models.
+Hivemall provides a batch learning scheme that builds prediction models on Apache Hive.
 The learning process itself is a batch process; however, an online/real-time prediction can be achieved by carrying a prediction on a transactional relational DBMS.
 
 In this article, we explain how to run a real-time prediction using a relational DBMS. 
