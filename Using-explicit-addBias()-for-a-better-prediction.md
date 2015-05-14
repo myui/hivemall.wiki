@@ -21,6 +21,8 @@ select
   target,
   split(feature,":")[0] as feature,
   cast(split(feature,":")[1] as float) as value
+  -- extract_feature(feature) as feature, -- hivemall v0.3.1 or later
+  -- extract_weight(feature) as value     -- hivemall v0.3.1 or later
 from 
   e2006tfidf_test LATERAL VIEW explode(addBias(features)) t AS feature;
 ```
@@ -30,7 +32,7 @@ from
 create table e2006tfidf_pa1a_model as
 select 
  feature,
- cast(avg(weight) as float) as weight
+ avg(weight) as weight
 from 
  (select 
      pa1a_regress(addBias(features),target) as (feature,weight)
