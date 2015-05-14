@@ -222,7 +222,7 @@ where
   t.rowid = 12427; -- prediction on a particular id
 ```
 
-Alternatively, you can use SQL views for testing target 't'.
+Alternatively, you can use SQL views for testing target 't' in the above query.
 
 ```
 +---------------------+-----------+
