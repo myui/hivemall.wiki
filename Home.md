@@ -6,10 +6,10 @@ Welcome to the hivemall wiki!
 
 * [Installation](https://github.com/myui/hivemall/wiki/Installation)
 * [Install Hivemall UDFs as permanent functions](https://github.com/myui/hivemall/wiki/Create-Hivemall-UDFs-as-permanent-functions)
+* [Input Format in Training](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression)
 
 # Important Tips of using Hivemall
 
-* [Input Format in Training](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression)
 * [Using explicit addBias() for a better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
 * [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
 * [Online Prediction using a RDBMS](https://github.com/myui/hivemall/wiki/Real-time-prediction-on-MySQL-and-batch-model-construction-on-Hivemall)
