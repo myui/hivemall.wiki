@@ -169,13 +169,6 @@ where actual == predicted;
 
 > 0.8499874780866516
 
-## Cleaning
-
-```sql
-drop view news20mc_pred_ensemble_predict1;
-drop view news20mc_pred_ensemble_submit1;
-```
-
 Unfortunately, too many cooks spoil the broth in this case too :-(
 
 | Algorithm | Accuracy |
