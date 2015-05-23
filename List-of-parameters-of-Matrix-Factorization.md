@@ -28,7 +28,7 @@ Compute avg(rating) on a training dataset and specify it in "-mu".
  
 **4. "-update_mu"**　(no parameter)
 
-Whether update/learn the mean rating or not. It means "mu" is being learned from training data.
+Whether to update/learn the mean rating or not. It means "mu" is being learned from training data.
 
 It's okey to use a rough "mu" value and thus not need to provide this option when you specify the "mu" option. Note then that returning values of train_mf_sgd changes when specifying "-update_mu" options as follows:
 
