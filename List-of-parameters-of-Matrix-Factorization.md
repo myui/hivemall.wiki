@@ -5,7 +5,7 @@ For the usage of Matrix Factorization, we provide [an example to run Matrix Fact
 
 ## List of parameters of Matrix Factorization
 
-First of all, **"factor"**, **"mu"**, and **"iterations"** are most important parameters you SHOULD specify in train\_mf\_sgd.
+First of all, **"factor"**, **"mu"**, and **"iterations"** are most important parameters you SHOULD specify in the train\_mf\_sgd.
  
 It MIGHT be better to specify the **"eta"** option to use a small fixed learning rate where training examples are large enough.
 
