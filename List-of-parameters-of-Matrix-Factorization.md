@@ -82,6 +82,6 @@ Normally, no need to use this option.
 
 The fixed learning rate [default: 0.001]
 
-This option may be useful where training data large enough. Use a small eta then.
+This option may be useful where training data is large enough. Use a small eta then.
 
 Without specifying this option, learning rates starts from 0.2 and decreases over time as training progresses.
