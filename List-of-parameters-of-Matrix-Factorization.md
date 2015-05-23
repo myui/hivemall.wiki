@@ -25,6 +25,7 @@ Usually, the default value works well.
 The mean rating [default: 0.0]
 
 Compute avg(rating) on a training dataset and specify it in "-mu".
+No need to be an exact value.
  
 **4. "-update_mu"**　(no parameter)
 
