@@ -1,18 +1,18 @@
-Welcome to the hivemall wiki!
+Welcome to Hivemall, the scalable machine learning library for Hive.
 
 ![logo](https://raw.github.com/myui/hivemall/master/resources/hivemall-logo_s.png "Hivemall's cute(!?) logo")
 
-# First step
+# Getting Started
 
 * [Installation](https://github.com/myui/hivemall/wiki/Installation)
-* [Install Hivemall UDFs as permanent functions](https://github.com/myui/hivemall/wiki/Create-Hivemall-UDFs-as-permanent-functions)
-* [Input Format in Training](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression)
+* [Installing Hivemall UDFs as permanent functions](https://github.com/myui/hivemall/wiki/Create-Hivemall-UDFs-as-permanent-functions)
+* [Input Formats for Training](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression)
 
-# Important Tips of using Hivemall
+# Tips for Effective Hivemall
 
-* [Using explicit addBias() for a better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
-* [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
-* [Online Prediction using a RDBMS](https://github.com/myui/hivemall/wiki/Real-time-prediction-on-MySQL-and-batch-model-construction-on-Hivemall)
+* [Using explicit addBias() for better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
+* [Use rand_amplify() to better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
+* [Building a Real-time Prediction by Integrating with RDBMS](https://github.com/myui/hivemall/wiki/Real-time-prediction-on-MySQL-and-batch-model-construction-on-Hivemall)
 
 ## Advanced topics
 
