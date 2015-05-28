@@ -73,7 +73,8 @@ limit ${topn};
 ```sql
 select
   t1.rowid,
-  cosine_sim(t1.features, q1.features, false) as similarity
+  cosine_sim(t1.features, q1.features) as similarity -- hive v0.3.2 or later
+  -- cosine_sim(t1.features, q1.features, false) as similarity -- hive v0.3.1 or before
 from 
   news20mc_train t1
   CROSS JOIN
