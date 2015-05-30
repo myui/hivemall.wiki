@@ -51,3 +51,70 @@ select
 from 
   e2006tfidf_train;
 ```
+
+# Apply Normalization for more complex case
+
+Apply normalization to the following data.
+
+```sql
+select rowid, features from train limit 3;
+```
+
+```
+1       ["weight:69.613","specific_heat:129.07","reflectance:52.111"]
+2       ["weight:70.67","specific_heat:128.161","reflectance:52.446"]
+3       ["weight:72.303","specific_heat:128.45","reflectance:52.853"]
+```
+
+First, we need to calculate min/max or mean/stddev for min-max or zscore normalization, respectively.
+
+```sql
+WITH t1 as (
+select 
+  extract_weight(feature) as weight
+from 
+  train 
+  LATERAL VIEW explode(features) exploded AS feature
+)
+select
+  min(weight) as min, max(weight) as max,
+  avg(weight) as mean, stddev_pop(weight) as stddev
+from
+  t1;
+```
+
+> 49.588  135.88  87.95426648457845       32.78308383508533
+
+Then, apply normalization using the above values as follows:
+
+```sql
+set hivevar:min_v=49.588;
+set hivevar:max_v=135.88;
+set hivevar:mean_v=87.95426648457845;
+set hivevar:stddev_v=32.78308383508533;
+
+WITH t1 as (
+select 
+  rowid, 
+  extract_feature(feature) as feature, 
+  rescale(extract_weight(feature), ${min_v}, ${max_v}) as minmax, 
+  zscore(extract_weight(feature), ${min_v}, ${max_v}) as zscore
+from 
+  train 
+  LATERAL VIEW explode(features) exploded AS feature
+),
+t2 as (
+select
+  rowid, 
+  concat(feature, ":", minmax) as feature
+from
+  t1
+)
+select 
+  rowid, 
+  collect_list(feature) as features
+from
+  t2
+group by
+  rowid
+```
