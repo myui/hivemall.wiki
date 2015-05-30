@@ -40,7 +40,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 
 # Feature Engineering
 
-* [Feature Scaling](https://github.com/myui/hivemall/wiki/Feature-scaling)
+* [Feature Scaling/Feature Normalization](https://github.com/myui/hivemall/wiki/Feature-scaling)
 * [Feature Hashing](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)
 * [TF-IDF calculation](https://github.com/myui/hivemall/wiki/TFIDF-calculation)
 
