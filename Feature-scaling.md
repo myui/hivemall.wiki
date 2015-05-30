@@ -117,3 +117,10 @@ group by
   rowid
 ;
 ```
+
+```
+1       ["reflectance:0.5252967","specific_heat:0.19863537","weight:0.0"]
+2       ["reflectance:0.5950446","specific_heat:0.09166764","weight:0.052084323"]
+3       ["reflectance:0.6797837","specific_heat:0.12567581","weight:0.13255163"]
+...
+```
