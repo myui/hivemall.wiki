@@ -52,7 +52,7 @@ from
   e2006tfidf_train;
 ```
 
-# Apply Normalization for more complex case
+# Apply Normalization to more complex feature vector
 
 Apply normalization to the following data.
 
