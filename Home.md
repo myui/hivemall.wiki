@@ -129,3 +129,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 
 1. [LSH/Minhash and Brute-Force Search](https://github.com/myui/hivemall/wiki/news20-Nearest-Neighbor-(kNN)-Search)
 2. [kNN search using b-Bits Minhash](https://github.com/myui/hivemall/wiki/news20-k-NN-search-using-b-Bits-minhash)
+
+# Anomaly Detection
+
+1. [Outlier Detection using Local Outlier Factor (LOF)](https://github.com/myui/hivemall/wiki/Outlier-Detection-using-Local-Outlier-Factor)
