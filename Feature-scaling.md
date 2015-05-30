@@ -66,55 +66,54 @@ select rowid, features from train limit 3;
 3       ["weight:72.303","specific_heat:128.45","reflectance:52.853"]
 ```
 
-First, we need to calculate min/max or mean/stddev for min-max or zscore normalization, respectively.
+We can create a normalized table as follows:
 
 ```sql
-WITH t1 as (
+create table train_normalized
+as
+WITH fv as (
 select 
-  extract_weight(feature) as weight
+  rowid, 
+  extract_feature(feature) as feature,
+  extract_weight(feature) as value
 from 
   train 
   LATERAL VIEW explode(features) exploded AS feature
-)
+), 
+stats as (
 select
-  min(weight) as min, max(weight) as max,
-  avg(weight) as mean, stddev_pop(weight) as stddev
+  feature,
+  -- avg(value) as mean, stddev_pop(value) as stddev
+  min(value) as min, max(value) as max
 from
-  t1;
-```
-
-> 49.588  135.88  87.95426648457845       32.78308383508533
-
-Then, apply normalization using the above values as follows:
-
-```sql
-set hivevar:min_v=49.588;
-set hivevar:max_v=135.88;
-set hivevar:mean_v=87.95426648457845;
-set hivevar:stddev_v=32.78308383508533;
-
-WITH t1 as (
+  fv
+group by
+  feature
+), 
+norm as (
 select 
   rowid, 
-  extract_feature(feature) as feature, 
-  rescale(extract_weight(feature), ${min_v}, ${max_v}) as minmax, 
-  zscore(extract_weight(feature), ${min_v}, ${max_v}) as zscore
+  t1.feature, 
+  -- zscore(t1.value, t2.mean, t2.stddev) as zscore
+  rescale(t1.value, t2.min, t2.max) as minmax
 from 
-  train 
-  LATERAL VIEW explode(features) exploded AS feature
+  fv t1 JOIN
+  stats t2 ON (t1.feature = t2.feature) 
 ),
-t2 as (
+norm_fv as (
 select
   rowid, 
+  -- concat(feature, ":", zscore) as feature
   concat(feature, ":", minmax) as feature
 from
-  t1
+  norm
 )
 select 
   rowid, 
   collect_list(feature) as features
 from
-  t2
+  norm_fv
 group by
   rowid
+;
 ```
