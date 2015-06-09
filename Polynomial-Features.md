@@ -1,4 +1,4 @@
-Polynomial features allows you to do [non-linear regression](Polynomial regression)/classification with a linear model.
+[Polynomial features](http://en.wikipedia.org/wiki/Polynomial_kernel) allows you to do [non-linear regression](https://class.coursera.org/ml-005/lecture/23)/classification with a linear model.
 
 # Polynomial Features
 
