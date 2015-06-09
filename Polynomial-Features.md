@@ -3,7 +3,6 @@
 # Polynomial Features
 
 As [a similar to one in Scikit-Learn](http://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PolynomialFeatures.html), `polynomial_feature(array<String> features, int degree [, boolean interactionOnly=false, boolean truncate=true])` is a function to generate polynomial and interaction features.
-_Note: `truncate` is used to eliminate unnecessary combinations._
 
 ```sql
 select polynomial_features(array("a:0.5","b:0.2"), 2);
@@ -35,6 +34,8 @@ select polynomial_features(array("a:0.5","b:1.0", "c:0.3"), 3, false, false);
 > ["a:0.5","a^a:0.25","a^a^a:0.125","a^a^b:0.25","a^a^c:0.075","a^b:0.5","a^b^b:0.5","a^b^c:0.15","a^c:0.15","a^c^c:0.045","b:1.0","b^b:1.0","b^b^b:1.0","b^b^c:0.3","b^c:0.3","b^c^c:0.09","c:0.3","c^c:0.09","c^c^c:0.027000003"]
 > 
 ```
+
+_Note: `truncate` is used to eliminate unnecessary combinations._
 
 # Powered Features
 
