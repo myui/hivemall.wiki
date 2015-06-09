@@ -148,6 +148,8 @@ from
 ```
 > 0.0f | 1.0f | -1 | 1
 
+## Feature Vectorizer
+
 `array<string> vectorize_feature(array<string> featureNames, ...)` is useful to generate a feature vector for each row.
 
 ```sql
