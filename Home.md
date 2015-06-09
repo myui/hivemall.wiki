@@ -42,6 +42,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 
 * [Feature Scaling/Feature Normalization](https://github.com/myui/hivemall/wiki/Feature-scaling)
 * [Feature Hashing](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)
+* [Polynomial Feature for Non-Linear Regression/Classification](https://github.com/myui/hivemall/wiki/Polynomial-Features)
 * [TF-IDF calculation](https://github.com/myui/hivemall/wiki/TFIDF-calculation)
 
 # Evaluation
