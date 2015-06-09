@@ -18,6 +18,9 @@ select polynomial_features(array("a:0.5","b:0.2"), 3);
 select polynomial_features(array("a:0.5","b:0.2"), 3, true);
 > ["a:0.5","a^b:0.1","b:0.2"]
 
+select polynomial_features(array("a:0.5","b:0.2", "c:0.3"), 3, true);
+> ["a:0.5","a^b:0.1","a^b^c:0.030000001","a^c:0.15","b:0.2","b^c:0.060000002","c:0.3"]
+
 -- truncate
 select polynomial_features(array("a:0.5","b:1.0", "c:0.3"), 3, false, true);
 > ["a:0.5","a^a:0.25","a^a^a:0.125","a^a^c:0.075","a^c:0.15","a^c^c:0.045","b:1.0","c:0.3","c^c:0.09","c^c^c:0.027000003"]
