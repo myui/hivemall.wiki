@@ -113,7 +113,8 @@ select
   t1.rowid as target, 
   t2.rowid as neighbour, 
   euclid_distance(t1.features, t2.features) as distance
-  -- cosine_similarity(t1.features, t2.features) as distance
+  -- cosine_distance(t1.features, t2.features) as distance
+  -- angular_distance(t1.features, t2.features) as distance
 from 
   -- train t1 CROSS JOIN train t2
   train_normalized t1 CROSS JOIN train_normalized t2
