@@ -53,7 +53,7 @@ You can omit specifying *weight* for each feature e.g. for [Categorical variable
 ```
 feature ::= <index>
 ```
-Note 1.0 is used as the weight when omitting *weight*. 
+Note 1.0 is used for the weight when omitting *weight*. 
 
 ## Bias/Dummy Variable in features
 
