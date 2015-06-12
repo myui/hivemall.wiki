@@ -150,7 +150,7 @@ from
 
 ## Feature Vectorizer
 
-`array<string> vectorize_feature(array<string> featureNames, ...)` is useful to generate a feature vector for each row.
+`array<string> vectorize_feature(array<string> featureNames, ...)` is useful to generate a feature vector for each row, from a table.
 
 ```sql
 select vectorize_features(array("a","b"),"0.2","0.3") from dual;
