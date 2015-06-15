@@ -36,6 +36,9 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 * [The number of mappers is less than input splits in Hadoop 2.x](https://github.com/myui/hivemall/wiki/The-number-of-mappers-is-less-than-splits-in-Hadoop-2.x)
 * [Map-side Join causes ClassCastException on Tez](https://github.com/myui/hivemall/wiki/Map-side-Join-causes-ClassCastException-on-Tez:-LazyBinaryArray-cannot-be-cast-to-%5BLjava.lang.Object;)
 
+# FAQ
+* [List of Supported Algorithms for each Hivemall Version](https://github.com/myui/hivemall/wiki/List-of-Supported-Algorithms)
+
 ***
 
 # Feature Engineering
