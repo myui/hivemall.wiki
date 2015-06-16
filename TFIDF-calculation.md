@@ -79,6 +79,8 @@ group by
 select count(distinct docid) from wikipage;
 set hivevar:n_docs=3;
 
+create or replace view tfidf
+as
 select
   tf.docid,
   tf.word, 
