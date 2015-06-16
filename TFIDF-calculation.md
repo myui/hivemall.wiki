@@ -115,3 +115,16 @@ docid  word     tfidf
 2       often   0.014001086678120098
 ```
 The above result is considered to be appropriate as docid 1, 2, and 3 are the Wikipedia entries of Justice, Wisdom, and Knowledge, respectively.
+
+# Feature Vector
+
+```sql
+select
+  docid, 
+  collect_list(concat(word, ":", tfidf)) as features -- Hive 0.13 or later
+  -- collect_all(concat(word, ":", tfidf)) -- before Hive 0.13
+from 
+  tfidf
+group by
+  docid;
+```
