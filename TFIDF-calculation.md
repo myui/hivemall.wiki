@@ -122,7 +122,7 @@ The above result is considered to be appropriate as docid 1, 2, and 3 are the Wi
 select
   docid, 
   collect_list(concat(word, ":", tfidf)) as features -- Hive 0.13 or later
-  -- collect_all(concat(word, ":", tfidf)) -- before Hive 0.13
+  -- collect_all(concat(word, ":", tfidf)) as features -- before Hive 0.13
 from 
   tfidf
 group by
