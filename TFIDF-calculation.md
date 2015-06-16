@@ -116,7 +116,7 @@ docid  word     tfidf
 ```
 The above result is considered to be appropriate as docid 1, 2, and 3 are the Wikipedia entries of Justice, Wisdom, and Knowledge, respectively.
 
-# Feature Vector
+# Feature Vector with TF-IDF values
 
 ```sql
 select
