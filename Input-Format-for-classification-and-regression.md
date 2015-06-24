@@ -174,3 +174,12 @@ select vectorize_features(array("a"),*) from dual;
 select vectorize_features(array("a","b","wheather"),"0.2","0.3","sunny") from dual;
 > ["a:0.2","b:0.3","whether#sunny"]
 ```
+
+## Categorical Features
+
+`categorical_features` is a helper function to create sparse categorical features from a table.
+
+```sql
+select categorical_features(array("is_cat","is_dog","is_lion","is_pengin"),1,0,1.0,true);
+```
+> ["is_cat","is_lion","is_pengin"]
