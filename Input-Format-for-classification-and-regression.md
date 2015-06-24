@@ -177,7 +177,7 @@ select vectorize_features(array("a","b","wheather"),"0.2","0.3","sunny") from du
 
 ## Categorical Features
 
-`categorical_features` is a helper function to create sparse categorical features from a table.
+`array<string> categorical_features(array<string> featureNames, ...)` is a helper function to create sparse categorical features from a table.
 
 ```sql
 select categorical_features(array("is_cat","is_dog","is_lion","is_pengin"),1,0,1.0,true);
