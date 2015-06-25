@@ -1,6 +1,6 @@
 [Polynomial features](http://en.wikipedia.org/wiki/Polynomial_kernel) allows you to do [non-linear regression](https://class.coursera.org/ml-005/lecture/23)/classification with a linear model.
 
-_*Caution:* Polynomial Features assumes normalized inputs because x**n easily becomes INF/-INF where n is large._
+**Caution:** _Polynomial Features assumes normalized inputs because x**n easily becomes INF/-INF where n is large._
 
 # Polynomial Features
 
