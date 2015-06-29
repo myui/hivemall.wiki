@@ -13,7 +13,7 @@ source /home/myui/tmp/define-all.hive;
 # Extract clusters
 ```sql
 -- set hivevar:hashes=5; -- Generate N sets of minhash values for each row (DEFAULT: 5)
--- set hivevar:keygroups=2; -- Use K minhash value (DEFAULT: 2)
+-- set hivevar:keygroups=2; -- Use K minhash value for generating a resulting value (DEFAULT: 2)
 
 create table news20_clusterid_assign
 as
