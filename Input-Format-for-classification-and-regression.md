@@ -72,7 +72,11 @@ Feature hashing is useful where the dimension of feature vector (i.e., the numbe
 In general, you don't need to use mhash when the dimension of feature vector is less than 16777216.
 If feature *index* is very long TEXT (e.g., "xxxxxxx-yyyyyy-weight:55.3") and uses huge memory spaces, consider using mhash as follows:
 ```sql
+-- feature is v0.3.2 or before
 concat(mhash(extract_feature("xxxxxxx-yyyyyy-weight:55.3")), ":", extract_weight("xxxxxxx-yyyyyy-weight:55.3"))
+
+-- feature is v0.3.2-1 or later
+feature(mhash(extract_feature("xxxxxxx-yyyyyy-weight:55.3")), extract_weight("xxxxxxx-yyyyyy-weight:55.3"))
 ```
 > 43352:55.3
 
