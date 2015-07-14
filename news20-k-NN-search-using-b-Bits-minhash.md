@@ -1,4 +1,12 @@
+# Function Signature of bbit_minhash
+
+`Text bbit_minhash(array<int|string> features)`
+`Text bbit_minhash(array<int|string> features, int numHashes=128)`
+`Text bbit_minhash(array<int|string> features, boolean discardWeight=false)`
+`Text bbit_minhash(array<int|string> features, int numHashes=128, boolean discardWeight=false)`
+
 # Create a signature for each article
+
 ```sql
 create table new20mc_with_signature
 as
