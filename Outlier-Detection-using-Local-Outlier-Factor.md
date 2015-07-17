@@ -99,15 +99,87 @@ hive> select * from train_normalized limit 3;
 -- workaround to deal with a bug in Hive/Tez
 -- https://issues.apache.org/jira/browse/HIVE-10729
 set hive.auto.convert.join=false;
-```
 
-```sql
 -- parameter of LoF
 set hivevar:k=12;
 
 -- find topk outliers
 set hivevar:topk=3;
+```
 
+### Recommended way in Hivemall v0.3.2-3 or later
+
+[`each_top_k`](https://github.com/myui/hivemall/pull/196) is supported from Hivemall v0.3.2-3 or later.
+
+```sql
+WITH list_neighbours as (
+select
+  each_top_k(
+    -${k}, t1.rowid, euclid_distance(t1.features, t2.features), 
+    t1.rowid, 
+    t2.rowid
+  ) as (rank, distance, target, neighbour)
+from 
+  train_normalized t1
+  LEFT OUTER JOIN train_normalized t2
+where
+  t1.rowid != t2.rowid
+), 
+k_distance as (
+select
+  target, 
+  max(distance) as k_distance
+from
+  list_neighbours
+group by
+  target
+), 
+reach_distance as (
+select
+  t1.target,
+  max2(t2.k_distance, t1.distance) as reach_distance
+from
+  list_neighbours t1 JOIN 
+  k_distance t2 ON (t1.neighbour = t2.target)
+), 
+lrd as (
+select
+  target,   
+  1.0 / avg(reach_distance) as lrd
+from
+  reach_distance
+group by
+  target
+), 
+neighbours_lrd as (
+select
+  t1.target, 
+  t2.lrd
+from
+  list_neighbours t1 JOIN
+  lrd t2 on (t1.neighbour = t2.target)
+)
+select
+  t1.target, 
+  sum(t2.lrd / t1.lrd) / count(1) as lof
+from
+  lrd t1 JOIN
+  neighbours_lrd t2 on (t1.target = t2.target)
+group by
+  t1.target
+order by lof desc
+limit ${topk};
+```
+
+```
+> 87      3.031143749957831
+> 16      1.9755564408378874
+> 1       1.8415763570939774
+```
+
+### Plain old style for hivemall v0.3.2-2 or before
+
+```sql
 WITH list_distance as (
 select
   t1.rowid as target, 
