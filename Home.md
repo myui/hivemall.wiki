@@ -29,6 +29,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 * [Adding rowid for each row](https://github.com/myui/hivemall/wiki/Adding-rowid-for-each-row)
 * [Hadoop tuning for Hivemall](https://github.com/myui/hivemall/wiki/Hadoop-tuning-for-Hivemall)
 * [Compressing a large training table](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#compressing-large-training-tables)
+* [Efficient Top-K query processing](https://github.com/myui/hivemall/wiki/Efficient-Top-k-computation-using-Hivemall-UDTF)
 
 # Troubleshooting
 * [OutOfMemoryError in training](https://github.com/myui/hivemall/wiki/OutOfMemoryError-in-training)
