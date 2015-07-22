@@ -104,7 +104,8 @@ norm_fv as (
 select
   rowid, 
   -- concat(feature, ":", zscore) as feature
-  concat(feature, ":", minmax) as feature
+  -- concat(feature, ":", minmax) as feature  -- Before Hivemall v0.3.2-1
+  feature(feature, minmax) as feature         -- Hivemall v0.3.2-1 or later
 from
   norm
 )
