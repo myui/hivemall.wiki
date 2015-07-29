@@ -73,7 +73,7 @@ group by
 
 List all possible clusters w/o using a similarity threshold:
 ```sql
-create table news20_similar_articles
+create table news20_similar_articles2
 as
 select
   l.rowid,
