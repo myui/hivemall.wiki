@@ -87,7 +87,6 @@ where
   l.rowid != r.rowid
 group by
   l.rowid
-order by
-  rowid asc
+-- order by rowid asc
 ;
 ```
