@@ -71,7 +71,7 @@ group by
 ;
 ```
 
-
+List all possible clusters w/o using a similarity threshold:
 ```sql
 create table news20_similar_articles
 as
@@ -88,7 +88,6 @@ where
 group by
   l.rowid
 order by
-  rowid
---limit 100
+  rowid asc
 ;
 ```
