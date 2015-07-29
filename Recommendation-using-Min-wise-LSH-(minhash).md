@@ -12,14 +12,14 @@ source /home/myui/tmp/define-all.hive;
 
 # Extract clusters
 ```sql
--- set hivevar:hashes=5; -- Generate N sets of minhash values for each row (DEFAULT: 5)
--- set hivevar:keygroups=2; -- Use K minhash value for generating a resulting value (DEFAULT: 2)
+set hivevar:hashes=100; -- Generate N sets of minhash values for each row (DEFAULT: 5)
+set hivevar:keygroups=2; -- Use K minhash value for generating a resulting value (DEFAULT: 2)
 
 create table news20_clusterid_assign
 as
 select 
-  minhash(rowid, features) as (clusterId, rowid)
-  -- minhash(rowid, features, "-n ${hashes} -k ${keygroups}") as (clusterId, rowid)
+  -- minhash(rowid, features) as (clusterId, rowid)
+  minhash(rowid, features, "-n ${hashes} -k ${keygroups}") as (clusterId, rowid)
 from 
   news20mc_train;
 
@@ -38,6 +38,40 @@ group by clusterId
 ```
 
 # Get recommendations
+
+```sql
+create table news20_similar_articles
+as
+WITH t1 as (
+select
+  l.rowid,
+  r.rowid as other_id,
+  count(1) as cnt
+from
+  news20_clusterid_assign l 
+  LEFT OUTER JOIN
+  news20_clusterid_assign r
+     ON (l.clusterid = r.clusterid)
+where 
+  l.rowid != r.rowid
+group by
+  l.rowid, r.rowid
+-- 10/${hashes}=10/100=0.1 (filter by a pseudo Jaccard similarity by Minhash is greater than or equals to 0.1)
+having 
+  cnt >= 10 
+)
+select
+  rowid,
+  collect_set(other_id) as related_articles
+from 
+  t1
+group by
+  rowid
+-- order by rowid asc
+;
+```
+
+
 ```sql
 create table news20_similar_articles
 as
