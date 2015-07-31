@@ -90,3 +90,34 @@ group by
 -- order by rowid asc
 ;
 ```
+
+## Jaccard similarity computation using k-Minhash
+
+
+create table news20_jaccard_similarity
+as
+WITH t1 as (
+select
+  l.rowid,
+  r.rowid as other_id,
+  count(1) / ${hashes} as similarity
+from
+  news20_clusterid_assign l 
+  LEFT OUTER JOIN
+  news20_clusterid_assign r
+     ON (l.clusterid = r.clusterid)
+where 
+  l.rowid != r.rowid
+group by
+  l.rowid, r.rowid
+)
+select
+  rowid,
+  other_id,
+  similarity,
+  1.0 - similarity as distance
+from
+  t1
+where
+  similarity >= 0.1
+;
