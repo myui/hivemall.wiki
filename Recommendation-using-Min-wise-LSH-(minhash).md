@@ -56,8 +56,8 @@ where
   l.rowid != r.rowid
 group by
   l.rowid, r.rowid
--- 10/${hashes}=10/100=0.1 (filter by a pseudo Jaccard similarity by Minhash is greater than or equals to 0.1)
 having 
+-- 10/${hashes}=10/100=0.1 (filter by a pseudo Jaccard similarity by Minhash is greater than or equals to 0.1)
   cnt >= 10 
 )
 select
