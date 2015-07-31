@@ -107,7 +107,7 @@ from
   news20_clusterid_assign r
      ON (l.clusterid = r.clusterid)
 where 
-  l.rowid != r.rowid
+  l.rowid < r.rowid
 group by
   l.rowid, r.rowid
 )
