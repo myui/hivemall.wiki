@@ -93,7 +93,7 @@ group by
 
 ## Jaccard similarity computation using k-Minhash
 
-
+```sql
 create table news20_jaccard_similarity
 as
 WITH t1 as (
@@ -121,3 +121,4 @@ from
 where
   similarity >= 0.1
 ;
+```
