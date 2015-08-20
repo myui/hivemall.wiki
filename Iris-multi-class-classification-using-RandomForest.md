@@ -103,6 +103,16 @@ select train_randomforest_classifier(features, label) as (model, importance, err
 ```
 *Note: The default TEXTFILE should not be used for model table when using Javascript output through "-output javascript" option.*
 
+### Learning stats
+```sql
+select
+  array_sum(importance) as var_importance,
+  sum(errors) / sum(tests) as oob_err_rate
+from
+  model;
+```
+> [2.81010338879605,0.4970357753626371,23.790369091407698,14.315316390235273]     0.05333333333333334
+
 # Prediction
 
 ```sql
