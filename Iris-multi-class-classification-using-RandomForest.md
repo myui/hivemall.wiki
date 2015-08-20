@@ -114,13 +114,56 @@ from
 ```
 > [2.81010338879605,0.4970357753626371,23.790369091407698,14.315316390235273]     0.05333333333333334
 
+### Output prediction model by Javascipt
+
+```sql
+CREATE TABLE model_javascript
+STORED AS SEQUENCEFILE 
+AS
+select train_randomforest_classifier(features, label, "-output_type js") as (model, importance, errors, tests) from training;
+
+select model from model_javascript limit 3;
+```
+
+```js
+if(x[3] <= 0.5) {
+  0;
+} else  {
+  if(x[2] <= 4.5) {
+    if(x[3] <= 1.5) {
+      if(x[0] <= 4.5) {
+        1;
+      } else  {
+        if(x[0] <= 5.5) {
+          1;
+        } else  {
+          if(x[1] <= 2.5) {
+            1;
+          } else  {
+            1;
+          }
+        }
+      }
+    } else  {
+      2;
+    }
+  } else  {
+    if(x[3] <= 1.5) {
+      2;
+    } else  {
+      2;
+    }
+  }
+}
+```
+
 # Prediction
 
 ```sql
 set hivevar:classification=true;
 set hive.mapjoin.optimized.hashtable=false;
 
-create table predicted
+create table predicted_js
 as
 SELECT
   rowid,
