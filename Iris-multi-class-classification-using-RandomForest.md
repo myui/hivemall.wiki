@@ -68,6 +68,8 @@ from
 
 # Training
 
+*train_randomforest_classifier* takes a dense `features` in double[] and a `label` starting from 0.
+
 ```sql
 CREATE TABLE model 
 STORED AS SEQUENCEFILE 
@@ -75,6 +77,35 @@ AS
 select train_randomforest_classifier(features, label) as (model, importance, errors, tests) from training;
 ```
 *Note: The default TEXTFILE should not be used for model table when using Javascript output through "-output javascript" option.*
+
+## Training options
+
+```
+select train_randomforest_classifier(features, label, "-help") as (model, importance, errors, tests) from training;
+
+> FAILED: UDFArgumentException 
+usage: train_randomforest_classifier(double[] features, int label [,
+       string options]) - Returns a relation consists of <string
+       pred_model, double[] var_importance, int oob_errors, int oob_tests>
+       [-attrs <arg>] [-help] [-leafs <arg>] [-output <arg>] [-seed <arg>]
+       [-split <arg>] [-trees <arg>] [-vars <arg>]
+ -attrs,--attribute_types <arg>   Comma separated attribute types (Q for
+                                  quantative variable and C for
+                                  categorical variable. e.g., [Q,C,Q,C])
+ -help                            Show function help
+ -leafs,--max_leaf_nodes <arg>    The maximum number of leaf nodes
+                                  [default: Integer.MAX_VALUE]
+ -output,--output_type <arg>      The output type (opscode/vm or
+                                  javascript/js) [default: opscode]
+ -seed <arg>                      seed value in long [default: -1
+                                  (random)]
+ -split,--split_rule <arg>        Split algorithm [default: GINI, ENTROPY]
+ -trees,--num_trees <arg>         The number of trees for each task
+                                  [default: 50]
+ -vars,--num_variables <arg>      The number of random selected features
+                                  [default: floor(sqrt(dim))]
+```
+*Caution: "-num_trees" controls the number of trees for each task, not the total number of trees.*
 
 ### Learning stats
 ```sql
@@ -128,35 +159,6 @@ if(x[3] <= 0.5) {
   }
 }
 ```
-
-## Training options
-
-```
-select train_randomforest_classifier(features, label, "-help") as (model, importance, errors, tests) from training;
-
-> FAILED: UDFArgumentException 
-usage: train_randomforest_classifier(double[] features, int label [,
-       string options]) - Returns a relation consists of <string
-       pred_model, double[] var_importance, int oob_errors, int oob_tests>
-       [-attrs <arg>] [-help] [-leafs <arg>] [-output <arg>] [-seed <arg>]
-       [-split <arg>] [-trees <arg>] [-vars <arg>]
- -attrs,--attribute_types <arg>   Comma separated attribute types (Q for
-                                  quantative variable and C for
-                                  categorical variable. e.g., [Q,C,Q,C])
- -help                            Show function help
- -leafs,--max_leaf_nodes <arg>    The maximum number of leaf nodes
-                                  [default: Integer.MAX_VALUE]
- -output,--output_type <arg>      The output type (opscode/vm or
-                                  javascript/js) [default: opscode]
- -seed <arg>                      seed value in long [default: -1
-                                  (random)]
- -split,--split_rule <arg>        Split algorithm [default: GINI, ENTROPY]
- -trees,--num_trees <arg>         The number of trees for each task
-                                  [default: 50]
- -vars,--num_variables <arg>      The number of random selected features
-                                  [default: floor(sqrt(dim))]
-```
-*Caution: "-num_trees" controls the number of trees for each task, not the total number of trees.*
 
 # Prediction
 
