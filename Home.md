@@ -97,6 +97,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 
 ## Iris dataset multiclass classification
 1. [SCW](https://github.com/myui/hivemall/wiki/Iris-dataset-multi-class-classification)
+2. [RandomForest](https://github.com/myui/hivemall/wiki/Iris-multi-class-classification-using-RandomForest)
 
 # Regression
 
