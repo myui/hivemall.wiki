@@ -1,0 +1,153 @@
+*NOTE: RandomForest is being supported from Hivemall v0.4 or later.*
+
+# Dataset
+
+* https://archive.ics.uci.edu/ml/datasets/Iris
+
+```
+Attribute Information:
+   1. sepal length in cm
+   2. sepal width in cm
+   3. petal length in cm
+   4. petal width in cm
+   5. class: 
+      -- Iris Setosa
+      -- Iris Versicolour
+      -- Iris Virginica
+```
+
+# Table preparation
+
+```sql
+create database iris;
+use iris;
+
+create external table raw (
+  sepal_length int,
+  sepal_width int,
+  petal_length int,
+  petak_width int,
+  class string
+)
+ROW FORMAT DELIMITED
+  FIELDS TERMINATED BY ','
+  LINES TERMINATED BY '\n'
+STORED AS TEXTFILE LOCATION '/dataset/iris/raw';
+
+$ sed '/^$/d' iris.data | hadoop fs -put - /dataset/iris/raw/iris.data
+```
+
+```sql
+create table label_mapping 
+as
+select
+  class,
+  rank - 1 as label
+from (
+select
+  distinct class,
+  dense_rank() over (order by class) as rank
+from 
+  raw
+) t
+;
+```
+
+# Training
+
+```sql
+create table training
+as
+select
+  rowid() as rowid,
+  array(t1.sepal_length, t1.sepal_width, t1.petal_length, t1.petak_width) as features,
+  t2.label
+from
+  raw t1
+  JOIN label_mapping t2 ON (t1.class = t2.class)
+;
+```
+
+```
+select train_randomforest_classifier(features, label, "-help") as (model, importance, errors, tests) from training;
+
+> FAILED: UDFArgumentException 
+usage: train_randomforest_classifier(double[] features, int label [,
+       string options]) - Returns a relation consists of <string
+       pred_model, double[] var_importance, int oob_errors, int oob_tests>
+       [-attrs <arg>] [-help] [-leafs <arg>] [-output <arg>] [-seed <arg>]
+       [-split <arg>] [-trees <arg>] [-vars <arg>]
+ -attrs,--attribute_types <arg>   Comma separated attribute types (Q for
+                                  quantative variable and C for
+                                  categorical variable. e.g., [Q,C,Q,C])
+ -help                            Show function help
+ -leafs,--max_leaf_nodes <arg>    The maximum number of leaf nodes
+                                  [default: Integer.MAX_VALUE]
+ -output,--output_type <arg>      The output type (opscode/vm or
+                                  javascript/js) [default: opscode]
+ -seed <arg>                      seed value in long [default: -1
+                                  (random)]
+ -split,--split_rule <arg>        Split algorithm [default: GINI, ENTROPY]
+ -trees,--num_trees <arg>         The number of trees for each task
+                                  [default: 50]
+ -vars,--num_variables <arg>      The number of random selected features
+                                  [default: floor(sqrt(dim))]
+```
+
+```sql
+CREATE TABLE model 
+STORED AS SEQUENCEFILE 
+AS
+select train_randomforest_classifier(features, label) as (model, importance, errors, tests) from training
+;
+```
+*Note: The default TEXTFILE should not be used for model table when using Javascript output through "-output javascript" option.*
+
+# Prediction
+
+```sql
+set hivevar:classification=true;
+set hive.mapjoin.optimized.hashtable=false;
+
+create table predicted
+as
+SELECT
+  rowid,
+  rf_ensemble(predicted) as predicted
+FROM (
+  SELECT
+    t.rowid, 
+    tree_predict(p.model, t.features, ${classification}) as predicted
+  FROM
+    training t
+    CROSS JOIN model p
+) t1
+group by
+  rowid
+;
+```
+
+# Evaluation
+
+```sql
+select count(1) from training;
+> 150
+
+WITH t1 as (
+SELECT
+  t.rowid,
+  t.label as actual,
+  p.predicted
+FROM
+  training t
+  JOIN predicted p ON (t.rowid = p.rowid)
+)
+SELECT
+  count(1) / 150
+FROM
+  t1
+WHERE
+  actual = predicted
+;
+```
+> 0.9533333333333334
