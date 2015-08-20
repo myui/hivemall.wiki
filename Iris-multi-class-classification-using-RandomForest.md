@@ -99,8 +99,7 @@ usage: train_randomforest_classifier(double[] features, int label [,
 CREATE TABLE model 
 STORED AS SEQUENCEFILE 
 AS
-select train_randomforest_classifier(features, label) as (model, importance, errors, tests) from training
-;
+select train_randomforest_classifier(features, label) as (model, importance, errors, tests) from training;
 ```
 *Note: The default TEXTFILE should not be used for model table when using Javascript output through "-output javascript" option.*
 
