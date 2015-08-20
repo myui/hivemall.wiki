@@ -68,7 +68,7 @@ from
 
 # Training
 
-*train_randomforest_classifier* takes a dense `features` in double[] and a `label` starting from 0.
+`train_randomforest_classifier` takes a dense `features` in double[] and a `label` starting from 0.
 
 ```sql
 CREATE TABLE model 
