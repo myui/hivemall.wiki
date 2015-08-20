@@ -68,6 +68,8 @@ from
 ;
 ```
 
+## Training options
+
 ```
 select train_randomforest_classifier(features, label, "-help") as (model, importance, errors, tests) from training;
 
