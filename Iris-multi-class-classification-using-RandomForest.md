@@ -52,6 +52,7 @@ from
 ) t
 ;
 ```
+*Note: Class label of RandomForest MUST be starting from 0. dense_rank() returns a rank starting from 1.*
 
 # Training
 
