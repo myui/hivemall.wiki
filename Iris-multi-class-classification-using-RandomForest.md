@@ -52,7 +52,6 @@ from
 ) t
 ;
 ```
-*Note: Class label of RandomForest MUST be starting from 0. dense_rank() returns a rank starting from 1.*
 
 # Training
 
@@ -94,6 +93,7 @@ usage: train_randomforest_classifier(double[] features, int label [,
  -vars,--num_variables <arg>      The number of random selected features
                                   [default: floor(sqrt(dim))]
 ```
+*Caution: "-num_trees" controls the number of trees for each task, not the total number of trees.*
 
 ```sql
 CREATE TABLE model 
