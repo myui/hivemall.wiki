@@ -190,6 +190,8 @@ group by
 select count(1) from training;
 > 150
 
+set hivevar:total_cnt=150;
+
 WITH t1 as (
 SELECT
   t.rowid,
@@ -200,7 +202,7 @@ FROM
   JOIN predicted p ON (t.rowid = p.rowid)
 )
 SELECT
-  count(1) / 150
+  count(1) / ${total_cnt}
 FROM
   t1
 WHERE
