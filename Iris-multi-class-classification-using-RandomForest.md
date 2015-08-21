@@ -188,6 +188,7 @@ group by
   rowid
 ;
 ```
+_Note: Javascript outputs can be evaluated by `js_tree_predict`._
 
 # Evaluation
 
