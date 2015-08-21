@@ -80,6 +80,8 @@ select train_randomforest_classifier(features, label) as (model, importance, err
 
 ## Training options
 
+"-help" option shows usage of the function.
+
 ```
 select train_randomforest_classifier(features, label, "-help") as (model, importance, errors, tests) from training;
 
@@ -108,6 +110,9 @@ usage: train_randomforest_classifier(double[] features, int label [,
 *Caution: "-num_trees" controls the number of trees for each task, not the total number of trees.*
 
 ### Learning stats
+
+[`Variable importance`](https://www.stat.berkeley.edu/~breiman/RandomForests/cc_home.htm#varimp) and [`Out Of Bag (OOB) error rate`](https://www.stat.berkeley.edu/~breiman/RandomForests/cc_home.htm#ooberr) of RandomForest can be shown as follows:
+
 ```sql
 select
   array_sum(importance) as var_importance,
