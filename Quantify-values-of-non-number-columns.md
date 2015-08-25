@@ -44,7 +44,7 @@ select * from train limit 10;
 select quantify(*) 
 from (
   select * from train
-  order by id asc -- force quantify is run in a sinle reducer
+  order by id asc -- force quantify is run on a single reducer
 ) t
 limit 10;
 
