@@ -1,0 +1,106 @@
+`quantified_features` is useful for transforming values of non-number columns to indexed numbers.
+*Note: The feature is supported Hivemall v0.4 or later.*
+
+```
+desc train;
+
+id                      int                                         
+age                     int                                         
+job                     string                                      
+marital                 string                                      
+education               string                                      
+default                 string                                      
+balance                 int                                         
+housing                 string                                      
+loan                    string                                      
+contact                 string                                      
+day                     int                                         
+month                   string                                      
+duration                int                                         
+campaign                int                                         
+pdays                   int                                         
+previous                int                                         
+poutcome                string                                      
+y                       int
+```
+
+```
+select * from train limit 10;
+
+1       39      blue-collar     married secondary       no      1756    yes     no      cellular        3       apr     939     1       -1      0       unknown 1
+2       51      entrepreneur    married primary no      1443    no      no      cellular        18      feb     172     10      -1      0       unknown 1
+3       36      management      single  tertiary        no      436     no      no      cellular        13      apr     567     1       595     2       failure 1
+4       63      retired married secondary       no      474     no      no      cellular        25      jan     423     1       -1      0       unknown 1
+5       31      management      single  tertiary        no      354     no      no      cellular        30      apr     502     1       9       2       success 1
+6       29      blue-collar     single  secondary       no      260     yes     no      unknown 2       jun     707     14      -1      0       unknown 1
+7       37      services        married secondary       no      52      yes     no      cellular        6       sep     908     1       185     9       success 1
+8       32      technician      single  secondary       no      230     yes     no      cellular        18      may     442     1       266     8       failure 1
+9       31      admin.  single  secondary       no      0       yes     no      cellular        7       may     895     2       295     2       failure 1
+10      32      self-employed   single  tertiary        no      1815    no      no      telephone       10      aug     235     1       102     2       failure 1
+```
+
+```
+select quantify(*) 
+from (
+  select * from train
+  order by id asc -- force quantify is run in a sinle reducer
+) t
+limit 10;
+
+1       39      0       0       0       0       1756    0       0       0       3       0       939     1       -1      0       0       1
+2       51      1       0       1       0       1443    1       0       0       18      1       172     10      -1      0       0       1
+3       36      2       1       2       0       436     1       0       0       13      0       567     1       595     2       1       1
+4       63      3       0       0       0       474     1       0       0       25      2       423     1       -1      0       0       1
+5       31      2       1       2       0       354     1       0       0       30      0       502     1       9       2       2       1
+6       29      0       1       0       0       260     0       0       1       2       3       707     14      -1      0       0       1
+7       37      4       0       0       0       52      0       0       0       6       4       908     1       185     9       2       1
+8       32      5       1       0       0       230     0       0       0       18      5       442     1       266     8       1       1
+9       31      6       1       0       0       0       0       0       0       7       5       895     2       295     2       1       1
+10      32      7       1       2       0       1815    1       0       2       10      6       235     1       102     2       1       1
+```
+
+```
+select 
+  quantify(
+    id, age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, cast(pdays as string), previous, poutcome, y
+  ) as (id, age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, pdays, previous, poutcome, y)
+from (
+  select * from train
+  order by id asc
+) t
+limit 10;
+
+1       39      0       0       0       0       1756    0       0       0       3       0       939     1       0       0       0       1
+2       51      1       0       1       0       1443    1       0       0       18      1       172     10      0       0       0       1
+3       36      2       1       2       0       436     1       0       0       13      0       567     1       1       2       1       1
+4       63      3       0       0       0       474     1       0       0       25      2       423     1       0       0       0       1
+5       31      2       1       2       0       354     1       0       0       30      0       502     1       2       2       2       1
+6       29      0       1       0       0       260     0       0       1       2       3       707     14      0       0       0       1
+7       37      4       0       0       0       52      0       0       0       6       4       908     1       3       9       2       1
+8       32      5       1       0       0       230     0       0       0       18      5       442     1       4       8       1       1
+9       31      6       1       0       0       0       0       0       0       7       5       895     2       5       2       1       1
+10      32      7       1       2       0       1815    1       0       2       10      6       235     1       6       2       1       1
+```
+
+```
+select 
+  quantified_features(
+    id, age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, cast(pdays as string), previous, poutcome, y
+  ) as features
+from (
+  select * from train
+  order by id asc
+) t
+limit 10;
+
+[1.0,39.0,0.0,0.0,0.0,0.0,1756.0,0.0,0.0,0.0,3.0,0.0,939.0,1.0,0.0,0.0,0.0,1.0]
+[2.0,51.0,1.0,0.0,1.0,0.0,1443.0,1.0,0.0,0.0,18.0,1.0,172.0,10.0,0.0,0.0,0.0,1.0]
+[3.0,36.0,2.0,1.0,2.0,0.0,436.0,1.0,0.0,0.0,13.0,0.0,567.0,1.0,1.0,2.0,1.0,1.0]
+[4.0,63.0,3.0,0.0,0.0,0.0,474.0,1.0,0.0,0.0,25.0,2.0,423.0,1.0,0.0,0.0,0.0,1.0]
+[5.0,31.0,2.0,1.0,2.0,0.0,354.0,1.0,0.0,0.0,30.0,0.0,502.0,1.0,2.0,2.0,2.0,1.0]
+[6.0,29.0,0.0,1.0,0.0,0.0,260.0,0.0,0.0,1.0,2.0,3.0,707.0,14.0,0.0,0.0,0.0,1.0]
+[7.0,37.0,4.0,0.0,0.0,0.0,52.0,0.0,0.0,0.0,6.0,4.0,908.0,1.0,3.0,9.0,2.0,1.0]
+[8.0,32.0,5.0,1.0,0.0,0.0,230.0,0.0,0.0,0.0,18.0,5.0,442.0,1.0,4.0,8.0,1.0,1.0]
+[9.0,31.0,6.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,7.0,5.0,895.0,2.0,5.0,2.0,1.0,1.0]
+[10.0,32.0,7.0,1.0,2.0,0.0,1815.0,1.0,0.0,2.0,10.0,6.0,235.0,1.0,6.0,2.0,1.0,1.0]
+```
