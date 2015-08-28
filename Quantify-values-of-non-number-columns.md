@@ -2,7 +2,7 @@
 
 *Note: The feature is supported Hivemall v0.4 or later.*
 
-```
+```sql
 desc train;
 
 id                      int                                         
@@ -25,7 +25,7 @@ poutcome                string
 y                       int
 ```
 
-```
+```sql
 select * from train limit 10;
 
 1       39      blue-collar     married secondary       no      1756    yes     no      cellular        3       apr     939     1       -1      0       unknown 1
@@ -40,7 +40,7 @@ select * from train limit 10;
 10      32      self-employed   single  tertiary        no      1815    no      no      telephone       10      aug     235     1       102     2       failure 1
 ```
 
-```
+```sql
 set hivevar:output_row=true;
 
 select quantify(${output_row}, *) 
@@ -62,7 +62,7 @@ limit 10;
 10      32      7       1       2       0       1815    1       0       2       10      6       235     1       102     2       1       1
 ```
 
-```
+```sql
 select 
   quantify(
     ${output_row}, id, age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, cast(pdays as string), previous, poutcome, y
@@ -85,7 +85,7 @@ limit 10;
 10      32      7       1       2       0       1815    1       0       2       10      6       235     1       6       2       1       1
 ```
 
-```
+```sql
 select 
   quantified_features(
     ${output_row}, id, age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, cast(pdays as string), previous, poutcome, y
@@ -111,6 +111,21 @@ limit 10;
 ## Quantify test dataset 
 
 ```sql
+select * from test limit 10;
+
+1       30      management      single  tertiary        no      1028    no      no      cellular        4       feb     1294    2       -1      0       unknown
+2       39      self-employed   single  tertiary        no      426     no      no      unknown 18      jun     1029    1       -1      0       unknown
+3       38      technician      single  tertiary        no      -572    yes     yes     unknown 5       jun     26      24      -1      0       unknown
+4       34      technician      single  secondary       no      -476    yes     no      unknown 27      may     92      4       -1      0       unknown
+5       37      entrepreneur    married primary no      62      no      no      cellular        31      jul     404     2       -1      0       unknown
+6       43      services        married primary no      574     yes     no      cellular        8       may     140     1       -1      0       unknown
+7       54      technician      married secondary       no      324     yes     no      telephone       13      may     51      1       -1      0       unknown
+8       41      blue-collar     married secondary       no      121     yes     no      cellular        13      may     16      6       176     5       other
+9       52      housemaid       married primary no      1466    no      yes     cellular        20      nov     150     1       -1      0       unknown
+10      32      management      married secondary       no      6217    yes     yes     cellular        18      nov     486     2       181     2       failure
+```
+
+```sql
 select
   id, 
   array(age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, pdays, previous, poutcome) as features
@@ -133,5 +148,19 @@ from (
     ) t0
     order by train_first, id asc
   ) t1
-) t2;
+) t2
+limit 10;
+```
+
+```
+1       30      management      single  tertiary        no      1028    no      no      cellular        4       feb     1294    2       -1      0       unknown
+2       39      self-employed   single  tertiary        no      426     no      no      unknown 18      jun     1029    1       -1      0       unknown
+3       38      technician      single  tertiary        no      -572    yes     yes     unknown 5       jun     26      24      -1      0       unknown
+4       34      technician      single  secondary       no      -476    yes     no      unknown 27      may     92      4       -1      0       unknown
+5       37      entrepreneur    married primary no      62      no      no      cellular        31      jul     404     2       -1      0       unknown
+6       43      services        married primary no      574     yes     no      cellular        8       may     140     1       -1      0       unknown
+7       54      technician      married secondary       no      324     yes     no      telephone       13      may     51      1       -1      0       unknown
+8       41      blue-collar     married secondary       no      121     yes     no      cellular        13      may     16      6       176     5       other
+9       52      housemaid       married primary no      1466    no      yes     cellular        20      nov     150     1       -1      0       unknown
+10      32      management      married secondary       no      6217    yes     yes     cellular        18      nov     486     2       181     2       failure
 ```
