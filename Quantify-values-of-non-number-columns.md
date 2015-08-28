@@ -41,7 +41,9 @@ select * from train limit 10;
 ```
 
 ```
-select quantify(*) 
+set hivevar:output_row=true;
+
+select quantify(${output_row}, *) 
 from (
   select * from train
   order by id asc -- force quantify() runs on a single reducer
@@ -63,7 +65,7 @@ limit 10;
 ```
 select 
   quantify(
-    id, age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, cast(pdays as string), previous, poutcome, y
+    ${output_row}, id, age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, cast(pdays as string), previous, poutcome, y
   ) as (id, age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, pdays, previous, poutcome, y)
 from (
   select * from train
@@ -86,7 +88,7 @@ limit 10;
 ```
 select 
   quantified_features(
-    id, age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, cast(pdays as string), previous, poutcome, y
+    ${output_row}, id, age, job, marital, education, default, balance, housing, loan, contact, day, month, duration, campaign, cast(pdays as string), previous, poutcome, y
   ) as features
 from (
   select * from train
