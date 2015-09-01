@@ -171,7 +171,7 @@ if(x[3] <= 0.5) {
 set hivevar:classification=true;
 set hive.mapjoin.optimized.hashtable=false;
 
-create table predicted_js
+create table predicted
 as
 SELECT
   rowid,
