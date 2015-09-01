@@ -202,7 +202,7 @@ WITH t1 as (
 SELECT
   t.rowid,
   t.label as actual,
-  p.predicted.label as predicted
+  p.predicted.predicted_class as predicted
 FROM
   training t
   JOIN predicted p ON (t.rowid = p.rowid)
