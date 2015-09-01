@@ -171,7 +171,7 @@ if(x[3] <= 0.5) {
 set hivevar:classification=true;
 set hive.mapjoin.optimized.hashtable=false;
 
-create table predicted
+create table predicted_vm
 as
 SELECT
   rowid,
@@ -204,8 +204,8 @@ SELECT
   t.label as actual,
   p.predicted.predicted_class as predicted
 FROM
-  training t
-  JOIN predicted p ON (t.rowid = p.rowid)
+  predicted_vm p
+  LEFT OUTER JOIN training t ON (t.rowid = p.rowid)
 )
 SELECT
   count(1) / ${total_cnt}
