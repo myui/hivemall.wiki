@@ -4,7 +4,7 @@ This function is particularly useful for applying a similarity/distance function
 
 ## Caution
 * `each_top_k` is supported from Hivemall v0.3.2-3 or later.
-* This UDTF assumes that input records are sorted by `group`. Use `DISTRIBUTED BY group SORTED BY group` to ensure that.
+* This UDTF assumes that input records are sorted by `group`. Use `DISTRIBUTED BY group SORTED BY group` to ensure that. Or, you can use `LEFT OUTER JOIN`.
 * It takes variable lengths arguments in `argN`. 
 * The second argument `value` is used for the comparison.
 * If k is less than 0, reverse order is used and `tail-K` records are returned for each `group`.
