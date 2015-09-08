@@ -76,7 +76,8 @@ select
 from
   train_hivemall t1
   CROSS JOIN test_hivemall t2
-DISTRIBUTE BY id1 SORT BY id1
+DISTRIBUTE BY id1
+-- SORT BY id1
 ) t;
 ```
 
