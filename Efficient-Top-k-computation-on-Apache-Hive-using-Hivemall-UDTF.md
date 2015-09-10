@@ -2,6 +2,8 @@
 
 This function is particularly useful for applying a similarity/distance function where the computation complexity is **O(nm)**.
 
+`each_top_k` is very fast when compared to other methods running top-k queries (e.g., `rank/distributed by`) in Hivemall.
+
 ## Caution
 * `each_top_k` is supported from Hivemall v0.3.2-3 or later.
 * This UDTF assumes that input records are sorted by `group`. Use `DISTRIBUTED BY group SORTED BY group` to ensure that. Or, you can use `LEFT OUTER JOIN`.
