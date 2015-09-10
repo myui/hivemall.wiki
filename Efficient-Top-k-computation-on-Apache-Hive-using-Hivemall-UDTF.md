@@ -2,7 +2,7 @@
 
 This function is particularly useful for applying a similarity/distance function where the computation complexity is **O(nm)**.
 
-`each_top_k` is very fast when compared to other methods running top-k queries (e.g., `rank/distributed by`) in Hivemall.
+`each_top_k` is very fast when compared to other methods running top-k queries (e.g., [`rank/distributed by`](https://ragrawal.wordpress.com/2011/11/18/extract-top-n-records-in-each-group-in-hadoophive/)) in Hive.
 
 ## Caution
 * `each_top_k` is supported from Hivemall v0.3.2-3 or later.
