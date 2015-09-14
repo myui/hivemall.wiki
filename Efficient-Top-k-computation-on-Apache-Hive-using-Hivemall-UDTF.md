@@ -16,6 +16,28 @@ This function is particularly useful for applying a similarity/distance function
 ## Usage
 
 ```sql
+set hivevar:k=5;
+
+select
+  page-id, 
+  user-id,
+  clicks
+from (
+  select
+    each_top_k(${k}, page-id, clicks, page-id, user-id, clicks)
+      as (rank, page-id, user-id, clicks)
+  from (
+    select
+      page-id, user-id, clicks
+    from
+      mytable
+    DISTRIBUTE BY page-id SORT BY page-id
+  ) t1
+) t2
+order by page-id ASC, clicks DESC;
+```
+
+```sql
 set hivevar:k=10;
 
 SELECT
