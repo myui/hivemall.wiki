@@ -9,7 +9,7 @@ This function is particularly useful for applying a similarity/distance function
 * This UDTF assumes that input records are sorted by `group`. Use `DISTRIBUTED BY group SORTED BY group` to ensure that. Or, you can use `LEFT OUTER JOIN`.
 * It takes variable lengths arguments in `argN`. 
 * The third argument `value` is used for the comparison.
-* Any number types and timestamp are accepted for `value` type.
+* `Any number types` or `timestamp` are accepted for `value` type.
 * If k is less than 0, reverse order is used and `tail-K` records are returned for each `group`.
 * Note that this function returns [a pseudo ranking](http://www.michaelpollmeier.com/selecting-top-k-items-from-a-list-efficiently-in-java-groovy/) for top-k. It always returns `at-most K` records for each group. The ranking scheme is similar to `dense_rank` but slightly different in certain cases.
 
