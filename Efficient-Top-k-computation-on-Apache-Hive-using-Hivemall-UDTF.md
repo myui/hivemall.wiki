@@ -28,8 +28,8 @@ select
   clicks
 from (
   select
-    each_top_k(${k}, page-id, clicks, page-id, user-id, clicks)
-      as (rank, page-id, user-id, clicks)
+    each_top_k(${k}, page-id, clicks, page-id, user-id)
+      as (rank, clicks, page-id, user-id)
   from (
     select
       page-id, user-id, clicks
