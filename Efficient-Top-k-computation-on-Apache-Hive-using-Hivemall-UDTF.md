@@ -13,7 +13,7 @@ This function is particularly useful for applying a similarity/distance function
 * If k is less than 0, reverse order is used and `tail-K` records are returned for each `group`.
 * Note that this function returns [a pseudo ranking](http://www.michaelpollmeier.com/selecting-top-k-items-from-a-list-efficiently-in-java-groovy/) for top-k. It always returns `at-most K` records for each group. The ranking scheme is similar to `dense_rank` but slightly different in certain cases.
 
-## Usage
+# Usage
 
 ## top-k clicks 
 
@@ -240,7 +240,7 @@ union all
 select * from s05;
 ```
 
-### tail-K
+## tail-K
 
 ```sql
 set hivevar:k=-10;
