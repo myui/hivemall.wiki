@@ -15,6 +15,10 @@ This function is particularly useful for applying a similarity/distance function
 
 ## Usage
 
+## top-k clicks 
+
+http://stackoverflow.com/questions/9390698/hive-getting-top-n-records-in-group-by-query/32559050#32559050
+
 ```sql
 set hivevar:k=5;
 
@@ -36,6 +40,8 @@ from (
 ) t2
 order by page-id ASC, clicks DESC;
 ```
+
+## Top-k similarity computation
 
 ```sql
 set hivevar:k=10;
