@@ -125,3 +125,49 @@ group by
 3       ["reflectance:0.6797837","specific_heat:0.12567581","weight:0.13255163"]
 ...
 ```
+
+# Tips for using both min-max and zscore normalization
+
+```sql
+WITH quantative as (
+  select id, true as minmax, "age" as feature, age as value from train
+  union all
+  select id, false as minmax, "balance" as feature, balance as value from train
+  union all
+  select id, true as minmax, "day" as feature, day as value from train
+  union all
+  select id, false as minmax, "duration" as feature, duration as value from train
+  union all
+  select id, false as minmax, "campaign" as feature, campaign as value from train
+  union all
+  select id, false as minmax, "pdays" as feature, if(pdays = -1, 0, pdays) as value from train
+  union all
+  select id, false as minmax,  "previous" as feature, previous as value from train  
+),
+quantative_stats as (
+select
+  feature,
+  avg(value) as mean, stddev_pop(value) as stddev,
+  min(value) as min, max(value) as max
+from
+  quantative
+group by
+  feature
+), 
+quantative_norm as (
+select 
+  t1.id,
+  collect_list(
+   feature(
+      t1.feature, 
+      if(t1.minmax,rescale(t1.value, t2.min, t2.max),zscore(t1.value, t2.mean, t2.stddev))
+    )
+  ) as features
+from 
+  quantative t1
+  JOIN quantative_stats t2 ON (t1.feature = t2.feature)   
+group by
+  t1.id
+)
+...
+```
