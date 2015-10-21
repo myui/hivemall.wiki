@@ -17,6 +17,9 @@ END{}
 EOF
 
 sort -R news20.binary > news20.random
+# [mac]
+# $ brew install coreutils
+# $ gsort -R news20.binary > news20.random
 head -15000 news20.random > news20.train
 tail -4996 news20.random > news20.test
 gawk -f conv.awk news20.train > news20.train.t
