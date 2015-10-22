@@ -1,4 +1,4 @@
-_Caution: Factorization Machine is supported in Hivemall v0.4 or later._
+_Caution: Factorization Machine is supported from Hivemall v0.4 or later._
 
 # Data preparation
 
