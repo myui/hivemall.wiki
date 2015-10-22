@@ -21,7 +21,7 @@ select
 	rand(${seed}) as rnd
 from
 	ratings
-CLUSTER BY rand(43);
+CLUSTER BY rand(43); -- shuffle training input
 
 select * from ratings_fm limit 2;
 ```
