@@ -130,6 +130,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 
 1. [Matrix Factorization](https://github.com/myui/hivemall/wiki/MovieLens-Matrix-Factorization)
 2. [10-fold Cross Validation (Matrix Factorization)](https://github.com/myui/hivemall/wiki/MovieLens-10-folds-Cross-Validation)
+3. [Factorization Machine](https://github.com/myui/hivemall/wiki/Movielens-Rating-Prediction-using-Factorization-Machine)
 
 # Nearest Neighbor
 
