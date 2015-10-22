@@ -23,6 +23,11 @@ from
 	ratings
 CLUSTER BY rand(43);
 
+select * from ratings_fm limit 3;
+> 1-383970        ["userid#2244","movieid#1272"]  5       0.33947035987020546
+> 1-557913        ["userid#3425","movieid#2791"]  4       0.12344886396954391
+> 1-707725        ["userid#4240","movieid#1956"]  3       0.7233259544894228
+
 -- use 80% for training
 DROP TABLE training_fm;
 CREATE TABLE training_fm
