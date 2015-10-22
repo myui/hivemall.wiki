@@ -1,3 +1,5 @@
+_Caution: Factorization Machine is supported in Hivemall v0.4 or later._
+
 # Data preparation
 
 First of all, please create `ratings` table described in the following page: 
