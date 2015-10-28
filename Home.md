@@ -101,7 +101,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 4. [one vs the rest classifier](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%234-one-vs-the-rest-classifier)
 
 ## Iris dataset multiclass classification
-* [Dataset papareation](https://github.com/myui/hivemall/wiki/Iris-dataset-multi-class-classification#dataset-prepration)
+* [Dataset preparation](https://github.com/myui/hivemall/wiki/Iris-dataset-multi-class-classification#dataset-prepration)
 
 1. [SCW](https://github.com/myui/hivemall/wiki/Iris-dataset-multi-class-classification)
 2. [RandomForest](https://github.com/myui/hivemall/wiki/Iris-multi-class-classification-using-RandomForest)
