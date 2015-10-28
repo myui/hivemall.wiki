@@ -89,6 +89,10 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 
 1. [PA1,AROW,SCW](https://github.com/myui/hivemall/wiki/webspam-binary-classification)
 
+### Titanic survivor binary classification
+
+1. [RandomForest](https://github.com/myui/hivemall/wiki/Kaggle-Titanic-binary-classification-using-Random-Forest)
+
 # Multiclass Classification
 
 ## news20 multiclass classification
