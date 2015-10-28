@@ -146,9 +146,11 @@ from
   model_rf;
 
 > [137.00242639169272,1194.2140119834373,328.78017188176966,628.2568660509628,200.31275032394072,160.12876797647078,1083.5987543408116,664.1234312561456,422.89449844090393,130.72019667694784]     0.18742985409652077
+```
 
 # Prediction
 
+```sql
 SET hivevar:classification=true;
 SET hive.mapjoin.optimized.hashtable=false;
 SET mapred.reduce.tasks=16;
@@ -179,9 +181,11 @@ FROM (
     passengerid
 ) t2
 ;
+```
 
 # Kaggle submission
 
+```sql
 drop table predicted_rf_submit;
 create table predicted_rf_submit
   ROW FORMAT DELIMITED 
