@@ -6,7 +6,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 
 * [Installation](https://github.com/myui/hivemall/wiki/Installation)
 * [Installing Hivemall UDFs as permanent functions](https://github.com/myui/hivemall/wiki/Create-Hivemall-UDFs-as-permanent-functions)
-* [Input Formats for Training](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression)
+* [Input formats for training](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression)
 
 # Tips for Effective Hivemall
 
