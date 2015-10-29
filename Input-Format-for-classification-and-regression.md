@@ -153,8 +153,8 @@ select extract_feature("weight:55.0"), extract_weight("weight:55.0");
 ```
 > weight | 55.0
 
--- hivemall v0.4.0 and later
 ```sql
+-- hivemall v0.4.0 and later
 select feature_index(array("10:0.2","7:0.3","9"));
 ```
 > [10,7,9]
