@@ -204,6 +204,14 @@ limit 2;
 > 2       ["age:51.0","job#entrepreneur","marital#married","education#primary","default#no","balance:1443.0","housing#no","loan#no","contact#cellular","day:18.0","month#feb","duration:172.0","campaign:10.0","pdays:-1.0","poutcome#unknown"]   1
 ```
 
+## Quantitative Features
+
+`array<string> quantitative_features(array<string> featureNames, ...)` is a helper function to create sparse quantitative features from a table.
+
+```sql
+select quantitative_features(array("apple","value"),1,120.3);
+```
+> ["apple:1.0","value:120.3"]
 
 ## Categorical Features
 
