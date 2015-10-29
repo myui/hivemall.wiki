@@ -140,18 +140,24 @@ A *target* value of a training input must be in range 0.0 to 1.0, specifically 0
 # Helper functions
 
 ```sql
--- hivemall v0.3.2 or before
+-- hivemall v0.3.2 and before
 select concat("weight",":",55.0);
 
--- hivemall v0.3.2-1 or later
+-- hivemall v0.3.2-1 and later
 select feature("weight", 55.0);
 ```
 > weight:55.0
 
 ```sql
-select extract_feature("weight:55.0"), extract_weight("weight:55.0") from dual;
+select extract_feature("weight:55.0"), extract_weight("weight:55.0");
 ```
 > weight | 55.0
+
+-- hivemall v0.4.0 and later
+```sql
+select feature_index(array("10:0.2","7:0.3","9"));
+```
+> [10,7,9]
 
 ```sql
 select 
