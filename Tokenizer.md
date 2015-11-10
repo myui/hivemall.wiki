@@ -1,7 +1,11 @@
+# Tokenizer for English Texts
+
 Hivemall provides simple English text tokenizer UDF that has following syntax:
 ```sql
 tokenize(text input, optional boolean toLowerCase = false)
 ```
+
+# Tokenizer for Japanese Texts
 
 Hivemall-NLP module provides a Japanese text tokenizer UDF using [Kuromoji](https://github.com/atilika/kuromoji). 
 
