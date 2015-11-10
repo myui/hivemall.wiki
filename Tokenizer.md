@@ -9,11 +9,17 @@ tokenize(text input, optional boolean toLowerCase = false)
 
 Hivemall-NLP module provides a Japanese text tokenizer UDF using [Kuromoji](https://github.com/atilika/kuromoji). 
 
+First of all, you need to issue the following DDLs to use the NLP module. Note NLP module is not included in [`hivemall-with-dependencies.jar`](https://github.com/myui/hivemall/blob/master/target/hivemall-with-dependencies.jar).
+
+> add jar /tmp/[hivemall-nlp-with-dependencies.jar](https://github.com/myui/hivemall/blob/master/target/hivemall-nlp-with-dependencies.jar);
+
+> source /tmp/[define-additional.hive](https://github.com/myui/hivemall/blob/master/scripts/ddl/define-additional.hive);
+
 The signature of the UDF is as follows:
 ```sql
 tokenize_ja(text input, optional const text mode = "normal", optional const array<string> stopWords, optional const array<string> stopTags)
 ```
-
+_Caution: `tokenize_ja` is supported since Hivemall v0.4.1 and later._
 
 It's basic usage is as follows:
 ```sql
