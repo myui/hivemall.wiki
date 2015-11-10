@@ -149,3 +149,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 # Anomaly Detection
 
 1. [Outlier Detection using Local Outlier Factor (LOF)](https://github.com/myui/hivemall/wiki/Outlier-Detection-using-Local-Outlier-Factor)
+
+# Natural Language Processing
+
+1. [English/Japanese Text Tokenizer](https://github.com/myui/hivemall/wiki/Tokenizer)
