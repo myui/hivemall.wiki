@@ -91,7 +91,7 @@ WITH test_quantified as (
       output_row, passengerid, pclass, name, sex, age, sibsp, parch, ticket, fare, cabin, embarked
     ) as (passengerid, pclass, name, sex, age, sibsp, parch, ticket, fare, cabin, embarked)
   from (
-    -- need training data to assign consistent ids
+    -- need training data to assign consistent ids to categorical variables
     select * from (
       select
         1 as train_first, false as output_row, passengerid, pclass, name, sex, age, sibsp, parch, ticket, fare, cabin, embarked
