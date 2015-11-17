@@ -93,6 +93,80 @@ group by feature;
 
 _Note: setting eta option is optional. However, setting `-eta 0.01` usually works well._
 
+## Usage of `train_fm`
+
+You can get usages of `train_fm` by giving `-help` option as follows:
+```sql
+select 
+  train_fm(features, rating, "-help") as (feature, Wi, Vif)
+from 
+  training_fm
+```
+
+```
+usage: train_fm(array<string> x, double y [, const string options]) -
+       Returns a prediction value [-adareg] [-c] [-cv_rate <arg>]
+       [-disable_cv] [-eta <arg>] [-eta0 <arg>] [-f <arg>] [-help]
+       [-init_v <arg>] [-int_feature] [-iters <arg>] [-lambda <arg>] [-max
+       <arg>] [-maxval <arg>] [-min <arg>] [-min_init_stddev <arg>] [-p
+       <arg>] [-power_t <arg>] [-seed <arg>] [-sigma <arg>] [-t <arg>]
+       [-va_ratio <arg>] [-va_threshold <arg>]
+ -adareg,--adaptive_regularizaion             Whether to enable adaptive
+                                              regularization [default:
+                                              OFF]
+ -c,--classification                          Act as classification
+ -cv_rate,--convergence_rate <arg>            Threshold to determine
+                                              convergence [default: 0.005]
+ -disable_cv,--disable_cvtest                 Whether to disable
+                                              convergence check [default:
+                                              OFF]
+ -eta <arg>                                   The initial learning rate
+ -eta0 <arg>                                  The initial learning rate
+                                              [default 0.1]
+ -f,--factor <arg>                            The number of the latent
+                                              variables [default: 10]
+ -help                                        Show function help
+ -init_v <arg>                                Initialization strategy of
+                                              matrix V [random, gaussian]
+                                              (default: random)
+ -int_feature,--feature_as_integer            Parse a feature as integer
+                                              [default: OFF, ON if -p
+                                              option is specified]
+ -iters,--iterations <arg>                    The number of iterations
+                                              [default: 1]
+ -lambda,--lambda0 <arg>                      The initial lambda value for
+                                              regularization [default:
+                                              0.01]
+ -max,--max_target <arg>                      The maximum value of target
+                                              variable
+ -maxval,--max_init_value <arg>               The maximum initial value in
+                                              the matrix V [default: 1.0]
+ -min,--min_target <arg>                      The minimum value of target
+                                              variable
+ -min_init_stddev <arg>                       The minimum standard
+                                              deviation of initial matrix
+                                              V [default: 0.1]
+ -p,--size_x <arg>                            The size of x
+ -power_t <arg>                               The exponent for inverse
+                                              scaling learning rate
+                                              [default 0.1]
+ -seed <arg>                                  Seed value [default: -1
+                                              (random)]
+ -sigma <arg>                                 The standard deviation for
+                                              initializing V [default:
+                                              0.1]
+ -t,--total_steps <arg>                       The total number of training
+                                              examples
+ -va_ratio,--validation_ratio <arg>           Ratio of training data used
+                                              for validation [default:
+                                              0.05f]
+ -va_threshold,--validation_threshold <arg>   Threshold to start
+                                              validation. At least N
+                                              training examples are used
+                                              before validation [default:
+                                              1000]
+```
+
 # Prediction
 
 ```sql
