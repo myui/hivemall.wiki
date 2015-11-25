@@ -6,7 +6,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 
 * [Installation](https://github.com/myui/hivemall/wiki/Installation)
 * [Installing Hivemall UDFs as permanent functions](https://github.com/myui/hivemall/wiki/Create-Hivemall-UDFs-as-permanent-functions)
-* [Input formats for training](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression)
+* [Input formats for training](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression) (_Please read this!_)
 
 # Tips for Effective Hivemall
 
@@ -23,6 +23,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 * [Mixing models for a better prediction convergence (MIX server)](https://github.com/myui/hivemall/wiki/How-to-use-Model-Mixing) \[experimental\]
 * [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
 * [Hivemall on Pig](https://github.com/daijyc/hivemall/wiki/PigHome) \[experimental\]
+* [Hivemall on Spark](https://github.com/maropu/hivemall-spark) \[experimental\]
 
 ## General Hive/Hadoop tips
 
