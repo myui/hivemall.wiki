@@ -2,8 +2,8 @@ Prerequisites
 ============
 
 * Hive v0.11 or later
-* [hivemall-with-dependencies.jar](https://github.com/myui/hivemall/raw/master/target/hivemall-with-dependencies.jar)
-* [define-all.hive](https://github.com/myui/hivemall/tree/master/scripts/ddl/define-all.hive)
+* [hivemall-with-dependencies.jar](https://github.com/myui/hivemall/releases)
+* [define-all.hive](https://github.com/myui/hivemall/releases)
 
 Installation
 ============
