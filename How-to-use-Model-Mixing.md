@@ -15,18 +15,12 @@ Running Mix Server
 ===================
 
 First, put the following files on server(s) that are accessible from Hadoop worker nodes:
-* [target/hivemall-fat.jar](https://github.com/myui/hivemall/raw/master/target/hivemall-fat.jar) (This jar contains all dependencies jars)
+* [target/hivemall-mixserv.jar](https://github.com/myui/hivemall/releases)
 * [bin/run_mixserv.sh](https://github.com/myui/hivemall/raw/master/bin/run_mixserv.sh)
 
-_Caution: hivemall-fat.jar is large in size and thus only used for Mix servers._
+_Caution: hivemall-mixserv.jar is large in size and thus only used for Mix servers._
 
 ```sh
-# Prepare a Mix Server
-cd ~
-mkdir tmp
-cd ./tmp
-wget --no-check-certificate https://github.com/myui/hivemall/raw/master/target/hivemall-fat.jar https://github.com/myui/hivemall/raw/master/bin/run_mixserv.sh
-
 # run a Mix Server
 ./run_mixserv.sh
 ```
@@ -34,7 +28,7 @@ wget --no-check-certificate https://github.com/myui/hivemall/raw/master/target/h
 We assume in this example that Mix servers are running on host01, host03 and host03.
 The default port used by Mix server is 11212 and the port is configurable through "-port" option of run_mixserv.sh. 
 
-See [MixServer.java](https://github.com/myui/hivemall/blob/master/src/main/hivemall/mix/server/MixServer.java#L74) to get detail of the Mix server options.
+See [MixServer.java](https://github.com/myui/hivemall/blob/master/mixserv/src/main/java/hivemall/mix/server/MixServer.java#L90) to get detail of the Mix server options.
 
 We recommended to use multiple MIX servers to get better MIX throughput (3-5 or so would be enough for normal cluster size). The MIX protocol of Hivemall is *horizontally scalable* by adding MIX server nodes.
 
