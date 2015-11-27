@@ -219,6 +219,37 @@ group by
 ```
 _Note: Javascript outputs can be evaluated by `js_tree_predict`._
 
+### Parallelize Prediction
+
+The following query runs predictions in N-parallel. It would reduce elapsed time for prediction almost by N.
+
+```sql
+create table predicted_vm
+as
+WITH t1 as (
+    SELECT
+      rowid,
+      rf_ensemble(predicted) as predicted
+    FROM (
+      SELECT
+        t.rowid, 
+        tree_predict(p.model, t.features, true) as predicted
+      FROM (
+        SELECT model from model
+        DISTRIBUTE BY rand(1)
+      ) p 
+      LEFT OUTER JOIN training t
+    ) t1
+    group by
+      rowid
+)
+SELECT
+  rowid,
+  predicted.label, predicted.probability, predicted.probabilities
+FROM
+  t1;
+```
+
 # Evaluation
 
 ```sql
