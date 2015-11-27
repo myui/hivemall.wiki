@@ -113,6 +113,31 @@ usage: train_randomforest_classifier(double[] features, int label [,
 ```
 *Caution: "-num_trees" controls the number of trees for each task, not the total number of trees.*
 
+### Parallelize Training
+
+To parallelize RandomForest training, you can use UNION ALL as follows:
+
+```sql
+CREATE TABLE model 
+STORED AS SEQUENCEFILE 
+AS
+SELECT 
+    model, importance, errors, tests
+FROM (
+  select 
+    train_randomforest_classifier(features, label, '-trees 25') 
+      as (model, importance, errors, tests)
+  from
+    training
+  UNION ALL
+  select 
+    train_randomforest_classifier(features, label, '-trees 25') 
+      as (model, importance, errors, tests)
+  from
+    training
+) t;
+```
+
 ### Learning stats
 
 [`Variable importance`](https://www.stat.berkeley.edu/~breiman/RandomForests/cc_home.htm#varimp) and [`Out Of Bag (OOB) error rate`](https://www.stat.berkeley.edu/~breiman/RandomForests/cc_home.htm#ooberr) of RandomForest can be shown as follows:
