@@ -123,8 +123,12 @@ where
   t1.rowid != t2.rowid
 ;
 ```
-Note: `list_neighbours` table SHOULD be created because `list_neighbours` is used multiple times.
-Note: [`each_top_k`](https://github.com/myui/hivemall/pull/196) is supported from Hivemall v0.3.2-3 or later.
+
+_Note: `list_neighbours` table SHOULD be created because `list_neighbours` is used multiple times._
+
+_Note: [`each_top_k`](https://github.com/myui/hivemall/pull/196) is supported from Hivemall v0.3.2-3 or later._
+
+_Note: To parallelize a top-k computation, break LEFT-hand table into piece as describe in [this page](https://github.com/myui/hivemall/wiki/Efficient-Top-k-computation-on-Apache-Hive-using-Hivemall-UDTF#parallelization-of-similarity-computation-using-with-clause)._
 
 ```sql
 WITH k_distance as (
