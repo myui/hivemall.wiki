@@ -121,7 +121,7 @@ from
   LEFT OUTER JOIN train_normalized t2
 where
   t1.rowid != t2.rowid
-);
+;
 ```
 Note: `list_neighbours` table SHOULD be created because `list_neighbours` is used multiple times.
 Note: [`each_top_k`](https://github.com/myui/hivemall/pull/196) is supported from Hivemall v0.3.2-3 or later.
