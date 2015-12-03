@@ -127,7 +127,9 @@ from
 where
   t1.rowid != t2.rowid
 );
+```
 
+```sql
 WITH k_distance as (
 select
   target, 
