@@ -107,12 +107,7 @@ set hivevar:k=12;
 set hivevar:topk=3;
 ```
 
-### Recommended way in Hivemall v0.3.2-3 or later
-
-[`each_top_k`](https://github.com/myui/hivemall/pull/196) is supported from Hivemall v0.3.2-3 or later.
-
 ```sql
--- list_neighbours table SHOULD be created because list_neighbours is used multiple times.
 create table list_neighbours
 as
 select
@@ -128,6 +123,8 @@ where
   t1.rowid != t2.rowid
 );
 ```
+Note: `list_neighbours` table SHOULD be created because `list_neighbours` is used multiple times.
+Note: [`each_top_k`](https://github.com/myui/hivemall/pull/196) is supported from Hivemall v0.3.2-3 or later.
 
 ```sql
 WITH k_distance as (
