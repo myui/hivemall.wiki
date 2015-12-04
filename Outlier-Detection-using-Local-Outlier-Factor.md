@@ -98,7 +98,8 @@ hive> select * from train_normalized limit 3;
 ```sql
 -- workaround to deal with a bug in Hive/Tez
 -- https://issues.apache.org/jira/browse/HIVE-10729
-set hive.auto.convert.join=false;
+-- set hive.auto.convert.join=false;
+set hive.mapjoin.optimized.hashtable=false;
 
 -- parameter of LoF
 set hivevar:k=12;
