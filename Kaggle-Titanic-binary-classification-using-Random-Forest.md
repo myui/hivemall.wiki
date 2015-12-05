@@ -152,6 +152,7 @@ from
 
 ```sql
 SET hivevar:classification=true;
+set hive.auto.convert.join=true;
 SET hive.mapjoin.optimized.hashtable=false;
 SET mapred.reduce.tasks=16;
 
