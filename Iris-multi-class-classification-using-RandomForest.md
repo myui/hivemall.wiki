@@ -198,6 +198,7 @@ if(x[3] <= 0.5) {
 
 ```sql
 set hivevar:classification=true;
+set hive.auto.convert.join=true;
 set hive.mapjoin.optimized.hashtable=false;
 
 create table predicted_vm
@@ -224,6 +225,11 @@ _Note: Javascript outputs can be evaluated by `js_tree_predict`._
 The following query runs predictions in N-parallel. It would reduce elapsed time for prediction almost by N.
 
 ```sql
+SET hivevar:classification=true;
+set hive.auto.convert.join=true;
+SET hive.mapjoin.optimized.hashtable=false;
+SET mapred.reduce.tasks=8;
+
 create table predicted_vm
 as
 SELECT
