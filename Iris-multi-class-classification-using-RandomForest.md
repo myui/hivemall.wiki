@@ -238,7 +238,7 @@ SELECT
 FROM (
   SELECT
     t.rowid, 
-    tree_predict(p.model, t.features, true) as predicted
+    tree_predict(p.model, t.features, ${classification}) as predicted
   FROM (
     SELECT model from model
     DISTRIBUTE BY rand(1)
