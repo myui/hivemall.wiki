@@ -211,8 +211,9 @@ FROM (
     t.rowid, 
     tree_predict(p.model, t.features, ${classification}) as predicted
   FROM
+    model p
+    LEFT OUTER JOIN -- CROSS JOIN
     training t
-    CROSS JOIN model p
 ) t1
 group by
   rowid
