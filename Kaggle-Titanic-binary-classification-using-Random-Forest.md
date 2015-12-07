@@ -262,7 +262,7 @@ FROM (
       tree_predict(p.model, t.features, ${classification}) as predicted
     FROM (
       SELECT model FROM model_rf_07
-      CLUSTER BY hash(model)
+      DISTRIBUTE BY rand(1)
     ) p
     LEFT OUTER JOIN test_rf_03 t
   ) t1
