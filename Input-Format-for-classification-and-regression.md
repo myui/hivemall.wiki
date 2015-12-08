@@ -241,7 +241,6 @@ select
       array("id", "name"),
       id, name
     ),
-    -- 量的変数
     quantitative_features(
       array("height", "weight"),
       height, weight
