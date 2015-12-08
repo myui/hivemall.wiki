@@ -227,3 +227,27 @@ select quantitative_features(array("apple","value"),1,120.3);
 select categorical_features(array("is_cat","is_dog","is_lion","is_pengin","species"),1,0,1.0,true,"dog");
 ```
 > ["is_cat","is_lion","is_pengin","species#dog"]
+
+## Preparing training data table 
+
+You can create a training data table as follows:
+
+```sql
+select 
+  rowid() as rowid,
+  concat_array(
+    array("bias:1.0"),
+    categorical_features( 
+      array("id", "name"),
+      id, name
+    ),
+    -- 量的変数
+    quantitative_features(
+      array("height", "weight"),
+      height, weight
+    )
+  ) as features, 
+  click_or_not as label
+from
+  table;
+```
