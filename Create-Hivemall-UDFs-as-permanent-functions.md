@@ -20,7 +20,7 @@ CREATE DATABASE IF NOT EXISTS hivemall;
 USE hivemall;
 ```
 
-Then, create permanent functions using [define-all-as-permanent.hive](https://github.com/myui/hivemall/blob/master/scripts/ddl/define-all-as-permanent.hive), a DDL script to define permanent UDFs.
+Then, create permanent functions using [define-all-as-permanent.hive](https://github.com/myui/hivemall/blob/master/resources/ddl/define-all-as-permanent.hive), a DDL script to define permanent UDFs.
 ```sql
 set hivevar:hivemall_jar=hdfs:///apps/hivemall/hivemall-with-dependencies.jar;
 
