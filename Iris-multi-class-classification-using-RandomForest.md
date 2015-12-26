@@ -75,16 +75,25 @@ CREATE TABLE model
 STORED AS SEQUENCEFILE 
 AS
 select 
-  -- hivemall v0.4.1-alpha.2 and before
   train_randomforest_classifier(features, label) 
-    as (model, importance, errors, tests)
+  -- hivemall v0.4.1-alpha.2 and before
+  -- train_randomforest_classifier(features, label) as (pred_model, var_importance, oob_errors, oob_tests)
   -- hivemall v0.4.1 and later
-  -- train_randomforest_classifier(features, label) 
-  --   as (model_id, model_type, model, var_importance, oob_errors, oob_tests)
+  -- train_randomforest_classifier(features, label) as (model_id, model_type, pred_model, var_importance, oob_errors, oob_tests)
 from
   training;
 ```
 *Note: The default TEXTFILE should not be used for model table when using Javascript output through "-output javascript" option.*
+
+```
+hive> desc model;
+model_id                int                                         
+model_type              int                                         
+pred_model              string                                      
+var_importance          array<double>                               
+oob_errors              int                                         
+oob_tests               int  
+```
 
 ## Training options
 
@@ -95,25 +104,37 @@ select train_randomforest_classifier(features, label, "-help") from training;
 
 > FAILED: UDFArgumentException 
 usage: train_randomforest_classifier(double[] features, int label [,
-       string options]) - Returns a relation consists of <string
-       pred_model, double[] var_importance, int oob_errors, int oob_tests>
-       [-attrs <arg>] [-help] [-leafs <arg>] [-output <arg>] [-seed <arg>]
-       [-split <arg>] [-trees <arg>] [-vars <arg>]
+       string options]) - Returns a relation consists of <int model_id,
+       int model_type, string pred_model, array<double> var_importance,
+       int oob_errors, int oob_tests> [-attrs <arg>] [-depth <arg>]
+       [-disable_compression] [-help] [-leafs <arg>] [-output <arg>]
+       [-rule <arg>] [-seed <arg>] [-splits <arg>] [-trees <arg>] [-vars
+       <arg>]
  -attrs,--attribute_types <arg>   Comma separated attribute types (Q for
-                                  quantative variable and C for
+                                  quantitative variable and C for
                                   categorical variable. e.g., [Q,C,Q,C])
+ -depth,--max_depth <arg>         The maximum number of the tree depth
+                                  [default: Integer.MAX_VALUE]
+ -disable_compression             Whether to disable compression of the
+                                  output script [default: false]
  -help                            Show function help
  -leafs,--max_leaf_nodes <arg>    The maximum number of leaf nodes
                                   [default: Integer.MAX_VALUE]
  -output,--output_type <arg>      The output type (opscode/vm or
                                   javascript/js) [default: opscode]
+ -rule,--split_rule <arg>         Split algorithm [default: GINI, ENTROPY]
  -seed <arg>                      seed value in long [default: -1
                                   (random)]
- -split,--split_rule <arg>        Split algorithm [default: GINI, ENTROPY]
+ -splits,--min_split <arg>        A node that has greater than or equals
+                                  to `min_split` examples will split
+                                  [default: 2]
  -trees,--num_trees <arg>         The number of trees for each task
                                   [default: 50]
  -vars,--num_variables <arg>      The number of random selected features
-                                  [default: floor(sqrt(dim))]
+                                  [default:
+                                  round(max(sqrt(x[0].length),x[0].length/
+                                  3.0))]. int(num_variables * x[0].length)
+                                  is considered if num_variable is (0,1]
 ```
 *Caution: "-num_trees" controls the number of trees for each task, not the total number of trees.*
 
@@ -125,21 +146,16 @@ To parallelize RandomForest training, you can use UNION ALL as follows:
 CREATE TABLE model 
 STORED AS SEQUENCEFILE 
 AS
-SELECT 
-    model, importance, errors, tests
-FROM (
-  select 
-    train_randomforest_classifier(features, label, '-trees 25') 
-      as (model, importance, errors, tests)
-  from
-    training
-  UNION ALL
-  select 
-    train_randomforest_classifier(features, label, '-trees 25') 
-      as (model, importance, errors, tests)
-  from
-    training
-) t;
+select 
+  train_randomforest_classifier(features, label, '-trees 25') 
+from
+  training
+UNION ALL
+select 
+  train_randomforest_classifier(features, label, '-trees 25')
+from
+  training
+;
 ```
 
 ### Learning stats
@@ -148,8 +164,8 @@ FROM (
 
 ```sql
 select
-  array_sum(importance) as var_importance,
-  sum(errors) / sum(tests) as oob_err_rate
+  array_sum(var_importance) as var_importance,
+  sum(oob_errors) / sum(oob_tests) as oob_err_rate
 from
   model;
 ```
@@ -212,11 +228,11 @@ SELECT
   rf_ensemble(predicted) as predicted
 FROM (
   SELECT
-    t.rowid, 
+    rowid, 
     -- hivemall v0.4.1-alpha.2 and before
     -- tree_predict(p.model, t.features, ${classification}) as predicted
     -- hivemall v0.4.1 and later
-    -- tree_predict(p.model_id, p.model_type, p.pred_model, t.features, ${classification}) as predicted
+    tree_predict(p.model_id, p.model_type, p.pred_model, t.features, ${classification}) as predicted
   FROM
     model p
     LEFT OUTER JOIN -- CROSS JOIN
