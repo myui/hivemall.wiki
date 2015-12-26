@@ -75,7 +75,7 @@ CREATE TABLE model
 STORED AS SEQUENCEFILE 
 AS
 select 
-  -- hivemall v0.4.x and before
+  -- hivemall v0.4.1-alpha.2 and before
   train_randomforest_classifier(features, label) 
     as (model, importance, errors, tests)
   -- hivemall v0.4.1 and later
@@ -91,7 +91,7 @@ from
 "-help" option shows usage of the function.
 
 ```
-select train_randomforest_classifier(features, label, "-help") as (model, importance, errors, tests) from training;
+select train_randomforest_classifier(features, label, "-help") from training;
 
 > FAILED: UDFArgumentException 
 usage: train_randomforest_classifier(double[] features, int label [,
@@ -213,7 +213,10 @@ SELECT
 FROM (
   SELECT
     t.rowid, 
-    tree_predict(p.model, t.features, ${classification}) as predicted
+    -- hivemall v0.4.1-alpha.2 and before
+    -- tree_predict(p.model, t.features, ${classification}) as predicted
+    -- hivemall v0.4.1 and later
+    tree_predict(p.model_id, p.model_type, p.model, t.feature, ${classification}) as predicted
   FROM
     model p
     LEFT OUTER JOIN -- CROSS JOIN
