@@ -75,8 +75,12 @@ CREATE TABLE model
 STORED AS SEQUENCEFILE 
 AS
 select 
+  -- hivemall v0.4.x and before
   train_randomforest_classifier(features, label) 
     as (model, importance, errors, tests)
+  -- hivemall v0.4.1 and later
+  -- train_randomforest_classifier(features, label) 
+  --   as (model_id, model_type, model, var_importance, oob_errors, oob_tests)
 from
   training;
 ```
