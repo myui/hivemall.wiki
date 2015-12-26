@@ -216,7 +216,7 @@ FROM (
     -- hivemall v0.4.1-alpha.2 and before
     -- tree_predict(p.model, t.features, ${classification}) as predicted
     -- hivemall v0.4.1 and later
-    tree_predict(p.model_id, p.model_type, p.model, t.feature, ${classification}) as predicted
+    -- tree_predict(p.model_id, p.model_type, p.pred_model, t.features, ${classification}) as predicted
   FROM
     model p
     LEFT OUTER JOIN -- CROSS JOIN
