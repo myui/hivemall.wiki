@@ -268,7 +268,8 @@ FROM (
     -- hivemall v0.4.1 and later
     tree_predict(p.model_id, p.model_type, p.pred_model, t.features, ${classification}) as predicted
   FROM (
-    SELECT model from model
+    SELECT model_id, model_type, pred_model
+    FROM model
     DISTRIBUTE BY rand(1)
   ) p 
   LEFT OUTER JOIN training t
