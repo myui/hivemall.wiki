@@ -120,8 +120,9 @@ usage: train_randomforest_classifier(double[] features, int label [,
  -help                            Show function help
  -leafs,--max_leaf_nodes <arg>    The maximum number of leaf nodes
                                   [default: Integer.MAX_VALUE]
- -output,--output_type <arg>      The output type (opscode/vm or
-                                  javascript/js) [default: opscode]
+ -output,--output_type <arg>      The output type (serialization/ser or
+                                  opscode/vm or javascript/js) [default:
+                                  serialization]
  -rule,--split_rule <arg>         Split algorithm [default: GINI, ENTROPY]
  -seed <arg>                      seed value in long [default: -1
                                   (random)]
@@ -131,10 +132,9 @@ usage: train_randomforest_classifier(double[] features, int label [,
  -trees,--num_trees <arg>         The number of trees for each task
                                   [default: 50]
  -vars,--num_variables <arg>      The number of random selected features
-                                  [default:
-                                  round(max(sqrt(x[0].length),x[0].length/
-                                  3.0))]. int(num_variables * x[0].length)
-                                  is considered if num_variable is (0,1]
+                                  [default: ceil(sqrt(x[0].length))].
+                                  int(num_variables * x[0].length) is
+                                  considered if num_variable is (0,1]
 ```
 *Caution: "-num_trees" controls the number of trees for each task, not the total number of trees.*
 
