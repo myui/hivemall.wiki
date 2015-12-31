@@ -263,7 +263,10 @@ SELECT
 FROM (
   SELECT
     t.rowid, 
-    tree_predict(p.model, t.features, ${classification}) as predicted
+    -- hivemall v0.4.1-alpha.2 and before
+    -- tree_predict(p.pred_model, t.features, ${classification}) as predicted
+    -- hivemall v0.4.1 and later
+    tree_predict(p.model_id, p.model_type, p.pred_model, t.features, ${classification}) as predicted
   FROM (
     SELECT model from model
     DISTRIBUTE BY rand(1)
@@ -272,6 +275,7 @@ FROM (
 ) t1
 group by
   rowid
+;
 ```
 
 # Evaluation
