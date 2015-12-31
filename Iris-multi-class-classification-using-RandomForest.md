@@ -177,7 +177,7 @@ from
 CREATE TABLE model_javascript
 STORED AS SEQUENCEFILE 
 AS
-select train_randomforest_classifier(features, label, "-output_type js") as (model, importance, errors, tests) from training;
+select train_randomforest_classifier(features, label, "-output_type js -disable_compression") as (model, importance, errors, tests) from training;
 
 select model from model_javascript limit 1;
 ```
