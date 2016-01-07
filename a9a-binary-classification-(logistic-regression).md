@@ -8,13 +8,6 @@ _Using amplifier and shuffling inputs is RECOMMENDED in Hivemall._
 ---
 
 ## UDF preparation
-```
-delete jar /home/myui/tmp/hivemall.jar;
-add jar /home/myui/tmp/hivemall.jar;
-
-source /home/myui/tmp/define-all.hive;
-```
----
 
 ```
 select count(1) from a9atrain;
@@ -47,6 +40,15 @@ _I recommend you NOT to use options (e.g., total_steps and eta0) if you are not 
 ```
 create or replace view a9a_predict1 
 as
+WITH a9atest_exploded as (
+select 
+  rowid,
+  label,
+  extract_feature(feature) as feature,
+  extract_weight(feature) as value
+from 
+  a9atest LATERAL VIEW explode(addBias(features)) t AS feature
+)
 select
   t.rowid, 
   sigmoid(sum(m.weight * t.value)) as prob,
