@@ -1,8 +1,13 @@
-This page explains how to apply [Mini-Batch Gradient Descent](https://class.coursera.org/ml-003/lecture/106) for the training of logistic regression explained in [this example](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression)).
+This page explains how to apply [Mini-Batch Gradient Descent](https://class.coursera.org/ml-003/lecture/106) for the training of logistic regression explained in [this example](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression)). 
+
+See [this page](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression)) first. This content depends on it.
 
 # Training
 
+Replace `a9a_model1` of [this example](a9a_model1).
+
 ```sql
+set hivevar:total_steps=32561;
 set hivevar:mini_batch_size=100;
 
 create table a9a_model1 
