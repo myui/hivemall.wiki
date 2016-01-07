@@ -29,11 +29,6 @@ hadoop fs -copyFromLocal a9a.test /dataset/a9a/test
 create database a9a;
 use a9a;
 
-delete jar /home/myui/tmp/hivemall.jar;
-add jar /home/myui/tmp/hivemall.jar;
-
-source /home/myui/tmp/define-all.hive;
-
 Create external table a9atrain (
   rowid int,
   label float,
