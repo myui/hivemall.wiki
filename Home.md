@@ -67,7 +67,8 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 * [Data preparation](https://github.com/myui/hivemall/wiki/a9a-binary-dataset)
 
 1. [Logistic Regression](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression))
-2. [Iterative training using distributed cache](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache)
+2. [Logistic Regression w/ Mini-batch Gradient Descent](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(Mini-Batch-Gradient-Descent))
+3. [Iterative training using distributed cache](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache)
 
 ## news20 binary classification
 * [Data preparation](https://github.com/myui/hivemall/wiki/news20-binary-dataset)
