@@ -4,7 +4,7 @@ See [this page](https://github.com/myui/hivemall/wiki/a9a-binary-classification-
 
 # Training
 
-Replace `a9a_model1` of [this example](a9a_model1).
+Replace `a9a_model1` of [this example](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression)).
 
 ```sql
 set hivevar:total_steps=32561;
