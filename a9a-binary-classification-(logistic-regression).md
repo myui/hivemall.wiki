@@ -9,7 +9,7 @@ _Using amplifier and shuffling inputs is RECOMMENDED in Hivemall._
 
 ## UDF preparation
 
-```
+```sql
 select count(1) from a9atrain;
 -- set total_steps ideally be "count(1) / #map tasks"
 set hivevar:total_steps=32561;
@@ -19,7 +19,7 @@ set hivevar:num_test_instances=16281;
 ```
 
 ## training
-```
+```sql
 create table a9a_model1 
 as
 select 
@@ -37,7 +37,7 @@ _"-total_steps" option is optional for logress() function._
 _I recommend you NOT to use options (e.g., total_steps and eta0) if you are not familiar with those options. Hivemall then uses an autonomic ETA (learning rate) estimator._
 
 ## prediction
-```
+```sql
 create or replace view a9a_predict1 
 as
 WITH a9atest_exploded as (
@@ -61,7 +61,7 @@ group by
 ```
 
 ## evaluation
-```
+```sql
 create or replace view a9a_submit1 as
 select 
   t.label as actual, 
@@ -72,7 +72,7 @@ from
     on (t.rowid = pd.rowid);
 ```
 
-```
+```sql
 select count(1) / ${num_test_instances} from a9a_submit1 
 where actual == predicted;
 ```
