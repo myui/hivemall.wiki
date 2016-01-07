@@ -8,7 +8,7 @@ Replace `a9a_model1` of [this example](https://github.com/myui/hivemall/wiki/a9a
 
 ```sql
 set hivevar:total_steps=32561;
-set hivevar:mini_batch_size=100;
+set hivevar:mini_batch_size=10;
 
 create table a9a_model1 
 as
