@@ -29,13 +29,13 @@ hadoop fs -copyFromLocal a9a.test /dataset/a9a/test
 create database a9a;
 use a9a;
 
-Create external table a9atrain (
+create external table a9atrain (
   rowid int,
   label float,
   features ARRAY<STRING>
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," STORED AS TEXTFILE LOCATION '/dataset/a9a/train';
 
-Create external table a9atest (
+create external table a9atest (
   rowid int, 
   label float,
   features ARRAY<STRING>
