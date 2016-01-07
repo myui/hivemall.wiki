@@ -40,22 +40,4 @@ create external table a9atest (
   label float,
   features ARRAY<STRING>
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," STORED AS TEXTFILE LOCATION '/dataset/a9a/test';
-
-create table a9atrain_exploded as
-select 
-  rowid,
-  label, 
-  extract_feature(feature) as feature,
-  extract_weight(feature) as value
-from 
-  a9atrain LATERAL VIEW explode(addBias(features)) t AS feature;
-
-create table a9atest_exploded as
-select 
-  rowid,
-  label,
-  extract_feature(feature) as feature,
-  extract_weight(feature) as value
-from 
-  a9atest LATERAL VIEW explode(addBias(features)) t AS feature;
 ```
