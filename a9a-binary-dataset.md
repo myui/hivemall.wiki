@@ -50,11 +50,8 @@ create table a9atrain_exploded as
 select 
   rowid,
   label, 
-  cast(split(feature,":")[0] as int) feature,
-  cast(split(feature,":")[1] as float) as value
-  -- hivemall v0.3.1 or later
-  -- extract_feature(feature) as feature,
-  -- extract_weight(feature) as value
+  extract_feature(feature) as feature,
+  extract_weight(feature) as value
 from 
   a9atrain LATERAL VIEW explode(addBias(features)) t AS feature;
 
@@ -62,11 +59,8 @@ create table a9atest_exploded as
 select 
   rowid,
   label,
-  cast(split(feature,":")[0] as int) as feature,
-  cast(split(feature,":")[1] as float) as value
-  -- hivemall v0.3.1 or later
-  -- extract_feature(feature) as feature,
-  -- extract_weight(feature) as value
+  extract_feature(feature) as feature,
+  extract_weight(feature) as value
 from 
   a9atest LATERAL VIEW explode(addBias(features)) t AS feature;
 ```
