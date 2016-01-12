@@ -2,7 +2,7 @@ Prerequisites
 ============
 
 * Hive v0.11 or later
-* [hivemall-with-dependencies.jar](https://github.com/myui/hivemall/releases)
+* [hivemall-core-xxx-with-dependencies.jar](https://github.com/myui/hivemall/releases)
 * [define-all.hive](https://github.com/myui/hivemall/releases)
 
 Installation
@@ -11,7 +11,7 @@ Installation
 Add the following two lines to your `$HOME/.hiverc` file.
 
 ```
-add jar /home/myui/tmp/hivemall-with-dependencies.jar;
+add jar /home/myui/tmp/hivemall-core-xxx-with-dependencies.jar;
 source /home/myui/tmp/define-all.hive;
 ```
 
@@ -19,6 +19,6 @@ This automatically loads all Hivemall functions every time you start a Hive sess
 
 ```sql
 $ hive
-add jar /tmp/hivemall-with-dependencies.jar; -- hivemall v0.3 or later
+add jar /tmp/hivemall-core-xxx-with-dependencies.jar; -- hivemall v0.3 or later
 source /tmp/define-all.hive;
 ```
