@@ -134,14 +134,14 @@ create table model_rf
 AS
 select
   train_randomforest_classifier(features, survived, "-trees 500 -attrs ${attrs}") 
-    as (model, importance, errors, tests)
+    -- as (model_id, model_type, pred_model, var_importance, oob_errors, oob_tests)
 from
   train_rf
 ;
 
 select
-  array_sum(importance) as var_importance,
-  sum(errors) / sum(tests) as oob_err_rate
+  array_sum(var_importance) as var_importance,
+  sum(oob_errors) / sum(oob_tests) as oob_err_rate
 from
   model_rf;
 
@@ -171,9 +171,12 @@ FROM (
   FROM (
     SELECT
       t.passengerid, 
-      tree_predict(p.model, t.features, ${classification}) as predicted
+      -- hivemall v0.4.1-alpha.2 or before
+      -- tree_predict(p.model, t.features, ${classification}) as predicted
+　　   -- hivemall v0.4.1-alpha.3 or later
+      tree_predict(p.model_id, p.model_type, p.pred_model, t.features, ${classification}) as predicted
     FROM (
-      SELECT model FROM model_rf 
+      SELECT model_id, model_type, pred_model FROM model_rf 
       DISTRIBUTE BY rand(1)
     ) p
     LEFT OUTER JOIN test_rf t
@@ -229,13 +232,12 @@ create table model_rf_07
 AS
 select
   train_randomforest_classifier(features, survived, "-trees 500 -attrs ${attrs}") 
-    as (model, importance, errors, tests)
 from
   train_rf_07;
 
 select
-  array_sum(importance) as var_importance,
-  sum(errors) / sum(tests) as oob_err_rate
+  array_sum(var_importance) as var_importance,
+  sum(oob_errors) / sum(oob_tests) as oob_err_rate
 from
   model_rf_07;
 > [116.12055542977338,960.8569891444097,291.08765260103837,469.74671636586226,163.721292772701,120.784769882858,847.9769298113661,554.4617571355476,346.3500941757221,97.42593940113392]    0.1838351822503962
@@ -259,9 +261,12 @@ FROM (
   FROM (
     SELECT
       t.passengerid, 
-      tree_predict(p.model, t.features, ${classification}) as predicted
+      -- hivemall v0.4.1-alpha.2 or before
+      -- tree_predict(p.model, t.features, ${classification}) as predicted
+      -- hivemall v0.4.1-alpha.3 or later
+      tree_predict(p.model_id, p.model_type, p.pred_model, t.features, ${classification}) as predicted
     FROM (
-      SELECT model FROM model_rf_07
+      SELECT model_id, model_type, pred_model FROM model_rf_07
       DISTRIBUTE BY rand(1)
     ) p
     LEFT OUTER JOIN test_rf_03 t
