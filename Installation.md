@@ -19,6 +19,6 @@ This automatically loads all Hivemall functions every time you start a Hive sess
 
 ```sql
 $ hive
-add jar /tmp/hivemall-core-xxx-with-dependencies.jar; -- hivemall v0.3 or later
+add jar /tmp/hivemall-core-xxx-with-dependencies.jar;
 source /tmp/define-all.hive;
 ```
