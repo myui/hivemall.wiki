@@ -11,10 +11,17 @@ select avg(actual), avg(predicted) from e2006tfidf_pa2a_submit;
 set hivevar:mean_actual=-3.8200363760415414;
 
 select 
-   sqrt(sum(pow(predicted - actual,2.0))/count(1)) as RMSE, -- Root Mean Squared Error
-   sum(pow(predicted - actual,2.0))/count(1) as MSE, -- Mean Squared Error
-   sum(abs(predicted - actual))/count(1) as MAE, -- Mean Absolute Error
-   1 - sum(pow(actual - predicted,2.0)) / sum(pow(actual - ${mean_actual},2.0)) as R2 -- coefficient of determination (R^2)
+-- Root Mean Squared Error
+   rmse(predicted, actual) as RMSE, 
+   -- sqrt(sum(pow(predicted - actual,2.0))/count(1)) as RMSE,
+-- Mean Squared Error
+   mse(predicted, actual) as MSE, 
+   -- sum(pow(predicted - actual,2.0))/count(1) as MSE,
+-- Mean Absolute Error
+   mae(predicted, actual) as MAE, 
+   -- sum(abs(predicted - actual))/count(1) as MAE,
+-- coefficient of determination (R^2)
+   1 - sum(pow(actual - predicted,2.0)) / sum(pow(actual - ${mean_actual},2.0)) as R2
 from 
    e2006tfidf_pa2a_submit;
 ```
