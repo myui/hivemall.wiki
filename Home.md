@@ -52,6 +52,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 * [Vectorize Features](https://github.com/myui/hivemall/wiki/Input-Format-for-classification-and-regression#feature-vectorizer)
 * [Quantify non-number features](https://github.com/myui/hivemall/wiki/Quantify-values-of-non-number-columns)
 * [Polynomial Feature for Non-Linear Regression/Classification (a.k.a. Feature Pairing)](https://github.com/myui/hivemall/wiki/Polynomial-Features)
+* [Binarize Labels for Positive/Negative instances](https://github.com/myui/hivemall/wiki/Binarize-labels-for-Positive-Negative-instances)
 
 # Evaluation
 
