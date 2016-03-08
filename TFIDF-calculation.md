@@ -121,8 +121,8 @@ The above result is considered to be appropriate as docid 1, 2, and 3 are the Wi
 ```sql
 select
   docid, 
-  collect_list(concat(word, ":", tfidf)) as features -- Hive 0.13 or later
-  -- collect_list(feature(word, tfidf)) as features -- Hivemall v0.3.4 & Hive 0.13 or later
+  -- collect_list(concat(word, ":", tfidf)) as features -- Hive 0.13 or later
+  collect_list(feature(word, tfidf)) as features -- Hivemall v0.3.4 & Hive 0.13 or later
   -- collect_all(concat(word, ":", tfidf)) as features -- before Hive 0.13
 from 
   tfidf
