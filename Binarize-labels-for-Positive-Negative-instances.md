@@ -14,5 +14,7 @@ is converted into
 |"[a:1, b:2]"|1|
 |"[a:1, b:2]"|1|
 
+*Caution: * _Don't forget to shuffle converted training instances, e.g., by `CLUSTER BY rand()`._
+
 `binarize_label(int/long positive, int/long negative, ANY arg1, ANY arg2, ..., ANY argN)` 
 returns (ANY arg1, ANY arg2, ..., ANY argN, int label) where label is 0 or 1.
