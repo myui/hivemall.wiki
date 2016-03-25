@@ -39,6 +39,7 @@ select
 from 
  (select 
      logress(features, label, "-total_steps ${total_steps}") as (feature,weight)
+     -- logress(features, label) as (feature,weight)
   from 
      training_orcfile
  ) t 
