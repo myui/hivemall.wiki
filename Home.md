@@ -17,6 +17,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 
 ## Advanced topics
 
+* [List of generic Hivemall functions](https://github.com/myui/hivemall/wiki/List-of-Hivemall's-generic-functions)
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
 * [Iterative training using distributed cache (#1 Logistic Regression on a9a dataset)](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache)
 ([#2 Classification using Confidence Weight on news20 binary/multiclass dataset](https://github.com/myui/hivemall/wiki/Iteration-training-of-new20-binary-multiclass-classification-with-CW-multiclass-CW))
