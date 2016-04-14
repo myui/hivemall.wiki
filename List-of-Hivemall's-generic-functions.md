@@ -205,4 +205,6 @@ from dual;
 9
 ```
 
+A similar function to PostgreSQL's `generate_serics`.
+http://www.postgresql.org/docs/current/static/functions-srf.html
 - `x_rank(KEY)` - Generates a pseudo sequence number starting from 1 for each key
