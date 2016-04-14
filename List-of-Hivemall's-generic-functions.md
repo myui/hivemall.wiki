@@ -1,4 +1,4 @@
-This page describes list of useful Hivemall generic functions.
+This page describes a list of useful Hivemall generic functions.
 
 # Array functions
 
