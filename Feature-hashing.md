@@ -30,7 +30,7 @@ select feature_hashing(array('1:0.1','2:0.2','3:0.3'));
 ```
 
 ```sql
-select feature_hashing('','-help');
+select feature_hashing(null,'-help');
 
 usage: feature_hashing(array<string> features [, const string options]) -
        returns a hashed feature vector in array<string> [-features <arg>]
