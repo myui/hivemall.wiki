@@ -80,3 +80,9 @@ _Note: `mhash` always returns a scalar INT value._
 select mhash(array('aaa','bbb'));
 > 9566153
 ```
+
+_Note: `mhash` value of an array is element order-sentitive._
+```sql
+select mhash(array('bbb','aaa'));
+> 3874068
+```
