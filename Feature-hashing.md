@@ -61,17 +61,19 @@ select mhash('aaa',${num_features});
 >4063537
 ```
 
-_Note: `mhash` returns a `+1'd` murmerhash3 value starting from 1.
+_Note: `mhash` returns a `+1'd` murmerhash3 value starting from 1. Never returns 0 (It's a system reserved number).
 ```sql
 set hivevar:num_features=1;
 
 select mhash('aaa',${num_features});
+> 1
 ```
 
 _Note: `mhash` does not considers feature values._
 ```sql
 select mhash('aaa:2.0');
 > 2746618
+```
 
 _Note: `mhash` always returns a scalar INT value.
 ```sql
