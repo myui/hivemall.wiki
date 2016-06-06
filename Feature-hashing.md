@@ -53,7 +53,7 @@ select mhash('aaa');
 > 4063537
 ```
 
-_Note: The default number of features are 16777216 (2^24)._
+_Note: The default number of features are `16777216 (2^24)`._
 ```sql
 set hivevar:num_features=16777216;
 
