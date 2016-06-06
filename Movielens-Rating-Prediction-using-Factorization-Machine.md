@@ -59,7 +59,7 @@ select
 from
   testing_fm t1 LATERAL VIEW explode(add_bias(features)) t2 as fv;
 ```
-_Caution: Don't forget to call `add_bias` in the above query._
+_Caution: Don't forget to call `add_bias` in the above query. No need to call `add_bias` in training for Factorization Machines because it always use it._
 
 # Training
 
