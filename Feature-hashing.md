@@ -1,0 +1,79 @@
+Hivemall supports feature hashing (a.k.a. hashing trick) through `feature_hashing` and `mhash` functions.
+
+## `feature_hashing` function
+
+```sql
+select feature_hashing('aaa');
+> 4063537
+
+select feature_hashing('aaa','-features 3');
+> 2
+
+select feature_hashing(array('aaa','bbb'));
+> ["4063537","8459207"]
+
+select feature_hashing(array('aaa','bbb'),'-features 10');
+> ["7","1"]
+
+select feature_hashing(array('aaa:1.0','aaa','bbb:2.0'));
+> ["4063537:1.0","4063537","8459207:2.0"]
+
+select feature_hashing(array(1,2,3));
+> ["11293631","3322224","4331412"]
+
+select feature_hashing(array('1','2','3'));
+> ["11293631","3322224","4331412"]
+
+select feature_hashing(array('1:0.1','2:0.2','3:0.3'));
+> ["11293631:0.1","3322224:0.2","4331412:0.3"]
+```
+
+```sql
+select feature_hashing('','-help');
+
+usage: feature_hashing(array<string> features [, const string options]) -
+       returns a hashed feature vector in array<string> [-features <arg>]
+       [-help]
+ -features,--num_features <arg>   The number of features [default:
+                                  16777217 (2^24)]
+ -help                            Show function help
+```
+
+## `mhash` function
+
+```sql
+describe function extended mhash;
+> mhash(string word) returns a murmurhash3 INT value starting from 1
+```
+
+```sql
+
+select mhash('aaa');
+> 4063537
+```
+
+_Note: The default number of features are 16777216 (2^24)._
+```sql
+set hivevar:num_features=16777216;
+
+select mhash('aaa',${num_features});
+>4063537
+```
+
+_Note: `mhash` returns a `+1'd` murmerhash3 value starting from 1.
+```sql
+set hivevar:num_features=1;
+
+select mhash('aaa',${num_features});
+```
+
+_Note: `mhash` does not considers feature values._
+```sql
+select mhash('aaa:2.0');
+> 2746618
+
+_Note: `mhash` always returns a scalar INT value.
+```sql
+select mhash(array('aaa','bbb'));
+> 9566153
+```
