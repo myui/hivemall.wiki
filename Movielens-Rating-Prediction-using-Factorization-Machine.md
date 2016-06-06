@@ -57,9 +57,9 @@ select
   extract_weight(fv) as Xi,
   rating
 from
-  testing_fm t1 LATERAL VIEW explode(addBias(features)) t2 as fv;
+  testing_fm t1 LATERAL VIEW explode(add_bias(features)) t2 as fv;
 ```
-_Caution: Don't forget to call `addBias` in the above query._
+_Caution: Don't forget to call `add_bias` in the above query._
 
 # Training
 
