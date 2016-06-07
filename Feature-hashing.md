@@ -3,6 +3,10 @@ Find the differences in the following examples.
 
 ## `feature_hashing` function
 
+`feature_hashing` applies MurmuerHash3 hashing to features. 
+
+_Note: The hash value is starting from 1 and 0 is system reserved for a bias clause. The default number of features are 16777217 (2^24). You can control the number of features by `-num_features` (or `-features`) option._
+
 ```sql
 select feature_hashing('aaa');
 > 4063537
