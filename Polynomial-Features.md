@@ -45,7 +45,7 @@ _Note: `truncate` is used to eliminate unnecessary combinations._
 
 # Powered Features
 
-The `powered_features(array<String> features, int degree)` is a function to generate polynomial features.
+The `powered_features(array<String> features, int degree [, boolean truncate=true] )` is a function to generate polynomial features.
 
 ```sql
 select powered_features(array("a:0.5","b:0.2"), 3);
