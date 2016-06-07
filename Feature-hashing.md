@@ -1,7 +1,7 @@
 Hivemall supports [Feature Hashing](https://github.com/myui/hivemall/wiki/Feature-hashing) (a.k.a. hashing trick) through `feature_hashing` and `mhash` functions. 
 Find the differences in the following examples.
 
-_Note: `feature_hashing` UDF is supported since Hivemall `v0.4.2-rc.1`.
+_Note: `feature_hashing` UDF is supported since Hivemall `v0.4.2-rc.1`._
 
 ## `feature_hashing` function
 
