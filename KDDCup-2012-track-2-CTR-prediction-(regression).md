@@ -3,21 +3,14 @@ http://www.kddcup2012.org/c/kddcup2012-track2
 
 _Caution: This example just shows a baseline result. Use token tables and amplifier to get better AUC score._
 
-## UDF preparation
-```
-use kdd12track2;
-
-delete jar /home/myui/tmp/hivemall.jar;
-add jar /home/myui/tmp/hivemall.jar;
-source /home/myui/tmp/define-all.hive;
-```
-
 ---
 Logistic Regression
 ===============
 
 ## Training
 ```sql
+use kdd12track2;
+
 -- set mapred.max.split.size=134217728; -- [optional] set if OOM caused at mappers on training
 -- SET mapred.max.split.size=67108864;
 select count(1) from training_orcfile;
@@ -101,7 +94,7 @@ select
  cast(avg(weight) as float) as weight
 from 
  (select 
-     pa1a_regress(features,label) as (feature,weight)
+     train_pa1a_regr(features,label) as (feature,weight)
   from 
      training_orcfile
  ) t 
