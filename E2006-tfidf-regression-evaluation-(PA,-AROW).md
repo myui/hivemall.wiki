@@ -1,17 +1,6 @@
 http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/regression.html#E2006-tfidf
 
 ---
-
-#[Preparation]
-
-```
-delete jar /home/myui/tmp/hivemall.jar;
-add jar /home/myui/tmp/hivemall.jar;
-
-source /home/myui/tmp/define-all.hive;
-```
-
----
 #[PA1a]
 
 ##Training
@@ -24,7 +13,7 @@ select
  avg(weight) as weight
 from 
  (select 
-     pa1a_regress(addBias(features),target) as (feature,weight)
+     train_pa1a_regr(addBias(features),target) as (feature,weight)
   from 
      e2006tfidf_train_x3
  ) t 
@@ -88,7 +77,7 @@ select
  avg(weight) as weight
 from 
  (select 
-     pa2a_regress(addBias(features),target) as (feature,weight)
+     train_pa2a_regr(addBias(features),target) as (feature,weight)
   from 
      e2006tfidf_train_x3
  ) t 
@@ -152,8 +141,8 @@ select
  argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
-     -- arow_regress(addBias(features),target) as (feature,weight)    -- [hivemall v0.1]
-     arow_regress(addBias(features),target) as (feature,weight,covar) -- [hivemall v0.2 or later]
+     -- train_arow_regr(addBias(features),target) as (feature,weight)    -- [hivemall v0.1]
+     train_arow_regr(addBias(features),target) as (feature,weight,covar) -- [hivemall v0.2 or later]
   from 
      e2006tfidf_train_x3
  ) t 
@@ -218,8 +207,8 @@ select
  argmin_kld(weight, covar) as weight -- [hivemall v0.2 or later]
 from 
  (select 
-     -- arowe_regress(addBias(features),target) as (feature,weight)    -- [hivemall v0.1]
-     arowe_regress(addBias(features),target) as (feature,weight,covar) -- [hivemall v0.2 or later]
+     -- train_arowe_regr(addBias(features),target) as (feature,weight)    -- [hivemall v0.1]
+     train_arowe_regr(addBias(features),target) as (feature,weight,covar) -- [hivemall v0.2 or later]
   from 
      e2006tfidf_train_x3
  ) t 
