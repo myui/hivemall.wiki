@@ -28,6 +28,8 @@ from
 ```
 > 0.38538660838804495     0.14852283792484033     0.2466732002711477      0.48623913673053565
 
+# Logarithmic Loss
+
 [Logarithmic Loss](https://www.kaggle.com/wiki/LogarithmicLoss) can be computed as follows:
 
 ```sql
