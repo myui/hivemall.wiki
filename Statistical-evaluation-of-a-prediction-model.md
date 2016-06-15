@@ -28,6 +28,26 @@ from
 ```
 > 0.38538660838804495     0.14852283792484033     0.2466732002711477      0.48623913673053565
 
+[Logarithmic Loss](https://www.kaggle.com/wiki/LogarithmicLoss) can be computed as follows:
+
+```sql
+WITH t as ( 
+  select 
+    0 as actual,
+    0.01 as predicted
+  union all
+  select 
+    1 as actual,
+    0.02 as predicted
+)
+select 
+   -SUM(actual*LN(predicted)+(1-actual)*LN(1-predicted))/count(1) as logloss1,
+  logloss(predicted, actual) as logloss2 -- supported since Hivemall v0.4.2-rc.1
+from 
+from t;
+```
+> 1.9610366706408238	1.9610366706408238
+
 --
 **References**
 * R2 http://en.wikipedia.org/wiki/Coefficient_of_determination
