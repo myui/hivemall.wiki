@@ -224,7 +224,10 @@ select quantitative_features(array("apple","value"),1,120.3);
 `array<string> categorical_features(array<string> featureNames, ...)` is a helper function to create sparse categorical features from a table.
 
 ```sql
-select categorical_features(array("is_cat","is_dog","is_lion","is_pengin","species"),1,0,1.0,true,"dog");
+select categorical_features(
+  array("is_cat","is_dog","is_lion","is_pengin","species"),
+  1,0,1.0,true,"dog"
+);
 ```
 > ["is_cat","is_lion","is_pengin","species#dog"]
 
