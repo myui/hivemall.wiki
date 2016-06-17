@@ -226,10 +226,10 @@ select quantitative_features(array("apple","value"),1,120.3);
 ```sql
 select categorical_features(
   array("is_cat","is_dog","is_lion","is_pengin","species"),
-  1,0,1.0,true,"dog"
+  1, 0, 1.0, true, "dog"
 );
 ```
-> ["is_cat","is_lion","is_pengin","species#dog"]
+> ["is_cat#1","is_dog#0","is_lion#1.0","is_pengin#true","species#dog"]
 
 ## Preparing training data table 
 
