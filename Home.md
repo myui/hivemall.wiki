@@ -13,7 +13,6 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 * [Using explicit addBias() for better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
 * [Use rand_amplify() to better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
 * [Building a Real-time Prediction by Integrating with RDBMS](https://github.com/myui/hivemall/wiki/Real-time-prediction-on-MySQL-and-batch-model-construction-on-Hivemall)
-* [List of Supported Algorithms for each Hivemall Version](https://github.com/myui/hivemall/wiki/List-of-Supported-Algorithms)
 
 ## Advanced topics
 
