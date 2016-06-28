@@ -31,6 +31,15 @@ select feature_hashing(array('1','2','3'));
 
 select feature_hashing(array('1:0.1','2:0.2','3:0.3'));
 > ["11293631:0.1","3322224:0.2","4331412:0.3"]
+
+select feature_hashing(features), features from training_fm limit 2;
+
+> ["1803454","6630176"]   ["userid#5689","movieid#3072"]
+> ["1828616","6238429"]   ["userid#4505","movieid#2331"]
+
+select feature_hashing(array("userid#4505:3.3","movieid#2331:4.999", "movieid#2331"));
+
+> ["1828616:3.3","6238429:4.999","6238429"]
 ```
 
 _Note: The hash value is starting from 1 and 0 is system reserved for a bias clause. The default number of features are 16777217 (2^24). You can control the number of features by `-num_features` (or `-features`) option._
