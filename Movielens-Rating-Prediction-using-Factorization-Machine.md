@@ -199,3 +199,51 @@ from
 ```
 
 > 0.6736798239047873 (mae)     0.858938110314545 (rmse)
+
+# Fast Factorization Machines Training using Int Features
+
+Training of Factorization Machines (FM) can be done more efficietly, in term of speed, by using INT features.
+In this section, we show how to run FM training by using int features, more specifically by using [feature hashing](https://github.com/myui/hivemall/wiki/Feature-hashing).
+
+```sql
+set hivevar:factor=10;
+set hivevar:iters=50;
+
+drop table fm_model;
+create table fm_model
+as
+select
+  feature,
+  avg(Wi) as Wi,
+  array_avg(Vif) as Vif
+from (
+  select 
+    train_fm(feature_hashing(features), rating, "-factor ${factor} -iters ${iters} -eta 0.01 -int_feature")  -- internally use a sparse map
+ -- train_fm(feature_hashing(features), rating, "-factor ${factor} -iters ${iters} -eta 0.01 -int_feature -num_features 16777216") -- internally use a dense array 
+        as (feature, Wi, Vif)
+  from 
+    training_fm
+) t
+group by feature;
+```
+
+```sql
+set hive.mapjoin.optimized.hashtable=false; -- workaround for https://issues.apache.org/jira/browse/HIVE-11051
+
+WITH predicted as (
+  select
+    t1.rowid,
+    fm_predict(p1.Wi, p1.Vif, t1.Xi) as predicted
+  from 
+    testing_fm_exploded t1
+    LEFT OUTER JOIN fm_model p1 ON (feature_hashing(t1.feature) = p1.feature)
+  group by
+    t1.rowid
+)
+select
+  mae(p.predicted, rating) as mae,
+  rmse(p.predicted, rating) as rmse
+from
+  testing_fm as t
+  JOIN predicted as p on (t.rowid = p.rowid);
+```
