@@ -4,3 +4,5 @@ Map-side join on Tez causes [ClassCastException](http://markmail.org/message/7cw
 ```sql
 set hive.mapjoin.optimized.hashtable=false;
 ```
+
+Caution: Fixed in Hive 1.3.0. See [HIVE_11051](https://issues.apache.org/jira/browse/HIVE-11051) for the detail.
