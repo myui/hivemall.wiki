@@ -141,6 +141,10 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 2. [10-fold Cross Validation (Matrix Factorization)](https://github.com/myui/hivemall/wiki/MovieLens-10-folds-Cross-Validation)
 3. [Factorization Machine](https://github.com/myui/hivemall/wiki/Movielens-Rating-Prediction-using-Factorization-Machine)
 
+## Collaborative Filtering
+
+* [Item-based Collaborative Filtering](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-filtering)
+
 # Nearest Neighbor
 
 ## News20 multiclass similar article search
