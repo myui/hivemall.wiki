@@ -143,7 +143,7 @@ Welcome to Hivemall, the scalable machine learning library for Hive.
 
 ## Collaborative Filtering
 
-* [Item-based Collaborative Filtering](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-filtering)
+* [Item-based Collaborative Filtering](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-Filtering)
 
 # Nearest Neighbor
 
