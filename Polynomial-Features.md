@@ -11,8 +11,7 @@ select polynomial_features(array("a:0.5","b:0.2"), 2);
 > ["a:0.5","a^a:0.25","a^b:0.1","b:0.2","b^b:0.040000003"]
 
 select polynomial_features(array("a:0.5","b:0.2"), 3);
-> ["a:0.5","a^a:0.25","a^a^a:0.125","a^a^b:0.05","a^b:0.1","a^b^b:0.020000001",
-> "b:0.2","b^b:0.040000003","b^b^b:0.008"]
+> ["a:0.5","a^a:0.25","a^a^a:0.125","a^a^b:0.05","a^b:0.1","a^b^b:0.020000001","b:0.2","b^b:0.040000003","b^b^b:0.008"]
 
 -- interaction only
 select polynomial_features(array("a:0.5","b:0.2"), 3, true);
