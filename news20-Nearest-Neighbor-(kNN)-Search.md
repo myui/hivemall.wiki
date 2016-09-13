@@ -45,7 +45,7 @@ set hivevar:topn=10;
 
 select 
   t1.rowid, 
-  cosine_sim(t1.features, q1.features, false) as similarity
+  cosine_similarity(t1.features, q1.features, false) as similarity
 from
   news20_with_clusterid t1
   JOIN extract_target_cluster q1 ON (t1.clusterid = q1.clusterid)
@@ -73,8 +73,8 @@ limit ${topn};
 ```sql
 select
   t1.rowid,
-  cosine_sim(t1.features, q1.features) as similarity -- hive v0.3.2 or later
-  -- cosine_sim(t1.features, q1.features, false) as similarity -- hive v0.3.1 or before
+  cosine_similarity(t1.features, q1.features) as similarity -- hive v0.3.2 or later
+  -- cosine_similarity(t1.features, q1.features, false) as similarity -- hive v0.3.1 or before
 from 
   news20mc_train t1
   CROSS JOIN
