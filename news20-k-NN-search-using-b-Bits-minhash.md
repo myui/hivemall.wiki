@@ -25,7 +25,7 @@ set hivevar:topn=10;
 
 select
   t1.rowid, 
-  jaccard(t1.signature, q1.signature,128) as similarity
+  jaccard_similarity(t1.signature, q1.signature,128) as similarity
 --  , popcnt(t1.signature, q1.signature) as popcnt
 from
   new20mc_with_signature t1 
