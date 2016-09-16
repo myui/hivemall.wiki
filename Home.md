@@ -1,6 +1,6 @@
 Welcome to Hivemall, the scalable machine learning library for Hive.
 
-![logo](https://raw.github.com/myui/hivemall/master/resources/hivemall-logo_s.png "Hivemall's cute(!?) logo")
+![logo](https://raw.github.com/myui/hivemall/master/resources/hivemall-logo-color-small.png "Hivemall's cute(!?) logo")
 
 # Getting Started
 
