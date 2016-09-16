@@ -1,7 +1,8 @@
 Prerequisites
 ============
 
-* Hive v0.11 or later
+* Hive v0.12 or later
+* Java 7 or later
 * [hivemall-core-xxx-with-dependencies.jar](https://github.com/myui/hivemall/releases)
 * [define-all.hive](https://github.com/myui/hivemall/releases)
 
