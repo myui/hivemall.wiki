@@ -1,6 +1,6 @@
 This document describe how to do Item-based Collaborative Filtering using Hivemall.
 
-_Caution: naive similarity computation is O(n^2) to compute all item-item pair similarity. [MinHash](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values) is an efficient scheme for computing jaccard similarity. Section 3 show how to use MinHash in Hivemall._
+_Caution: naive similarity computation is O(n^2) to compute all item-item pair similarity. [MinHash](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values) is an efficient scheme for computing jaccard similarity. Section 6 show how to use MinHash in Hivemall._
 
 ## 1. Prepare transaction table
 
@@ -84,7 +84,7 @@ group by
 ;
 ```
 
-## Computing Item similarity scores
+## 3. Computing Item similarity scores
 
 ```sql
 WITH similarity as (
@@ -126,7 +126,7 @@ from
 | 31231	| 9833 | 0.953 |
 | ... | ... | ... |
 
-## Computes top-k recently purchaed items for each user
+## 4. Computes top-k recently purchaed items for each user
 
 ```sql
 INSERT OVERWRITE TABLE recently_purchased_items
@@ -147,7 +147,7 @@ from (
 ) t;
 ```
 
-## Recommend top-k Items based on similarity scores for each user
+## 5. Recommend top-k Items based on similarity scores for each user
 
 Item-based recommendation based on item similarity scores of user recently purchased items.
 
@@ -181,7 +181,7 @@ group by
 ;
 ```
 
-## 3. Pseudo Jaccard Similarity computation using MinHash
+## 6. Pseudo Jaccard Similarity computation using MinHash
 
 Refer [this article](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values
 ) to get details about MinHash and Jarccard similarity.
