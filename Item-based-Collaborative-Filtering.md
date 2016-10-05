@@ -1,5 +1,7 @@
 This document describe how to do Item-based Collaborative Filtering using Hivemall.
 
+_Caution: naive similarity computation is O(n^2) to compute all item-item pair similarity. [MinHash](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values) is an efficient scheme for computing jaccard similarity._
+
 ## 1. Prepare transaction table
 
 Prepare following transaction table. We are generating `feature_vector` for each `item_id` based on cooccurrence of purchased items, a sort of bucket analysis.
@@ -176,5 +178,49 @@ from
   topk
 group by
   userid
+;
+```
+
+# Pseudo Jaccard Similarity computation using MinHash
+
+Refer [this article](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values
+) to get details about MinHash and Jarccard similarity.
+
+```sql
+INSERT OVERWRITE TABLE minhash
+select  
+  minhash(itemid, feature_vector, "-n 30") as (clusterid, itemid)
+from
+  item_features
+;
+
+WITH t1 as (
+  select
+    l.itemid,
+    r.itemid as other,
+    count(1) / 30 as similarity
+  from
+    minhash l 
+    JOIN minhash r 
+      ON (l.clusterid = r.clusterid)
+  where 
+    l.itemid < r.itemid
+  group by
+    l.itemid, r.itemid
+),
+top10 as (
+  select
+    each_top_k(10, itemid, similarity, itemid, other)
+      as (rank, similarity, itemid, other)
+  from
+    t1
+  where
+    similarity >= 0.1 -- optional filtering
+)
+INSERT OVERWRITE TABLE jaccard_similarity
+select
+  itemid, other, similarity
+from
+  top10
 ;
 ```
