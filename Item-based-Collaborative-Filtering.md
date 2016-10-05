@@ -207,14 +207,15 @@ WITH t1 as (
     l.itemid != r.itemid
   group by
     l.itemid, r.itemid
-DISTRIBUTE BY itemid SORT BY itemid
 ),
 top10 as (
   select
     each_top_k(10, itemid, similarity, itemid, other)
       as (rank, similarity, itemid, other)
-  from
-    t1
+  from (
+    select * from t1 
+    DISTRIBUTE BY itemid SORT BY itemid
+  ) tmp
   where
     similarity >= 0.1 -- optional filtering
 )
