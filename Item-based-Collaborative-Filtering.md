@@ -181,7 +181,7 @@ group by
 ;
 ```
 
-# Pseudo Jaccard Similarity computation using MinHash
+## Pseudo Jaccard Similarity computation using MinHash
 
 Refer [this article](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values
 ) to get details about MinHash and Jarccard similarity.
