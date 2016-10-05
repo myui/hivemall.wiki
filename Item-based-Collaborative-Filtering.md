@@ -189,7 +189,7 @@ Refer [this article](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_an
 ```sql
 INSERT OVERWRITE TABLE minhash
 select  
-  minhash(itemid, feature_vector, "-n 30") as (clusterid, itemid)
+  minhash(itemid, feature_vector, "-n 30") as (clusterid, itemid) -- `-n` would be 10~100
 from
   item_features
 ;
