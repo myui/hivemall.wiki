@@ -204,7 +204,7 @@ WITH t1 as (
     JOIN minhash r 
       ON (l.clusterid = r.clusterid)
   where 
-    l.itemid < r.itemid
+    l.itemid != r.itemid
   group by
     l.itemid, r.itemid
 ),
