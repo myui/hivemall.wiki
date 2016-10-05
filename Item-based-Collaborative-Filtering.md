@@ -184,14 +184,13 @@ group by
 ## 6. Pseudo Jaccard Similarity computation using MinHash
 
 Refer [this article](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values
-) to get details about MinHash and Jarccard similarity.
-
-[This blog article](https://blog.treasuredata.com/blog/2016/02/16/minhash-in-hivemall/) also explains about Hivemall's minhash.
+) to get details about MinHash and Jarccard similarity. [This blog article](https://blog.treasuredata.com/blog/2016/02/16/minhash-in-hivemall/) also explains about Hivemall's minhash.
 
 ```sql
-INSERT OVERWRITE TABLE minhash
+INSERT OVERWRITE TABLE minhash -- results in 30x records of item_features
 select  
-  minhash(itemid, feature_vector, "-n 30") as (clusterid, itemid) -- `-n` would be 10~100
+  -- assign 30 minhash values for each item
+  minhash(itemid, feature_vector, "-n 30") as (clusterid, itemid) -- '-n' would be 10~100
 from
   item_features
 ;
@@ -200,7 +199,7 @@ WITH t1 as (
   select
     l.itemid,
     r.itemid as other,
-    count(1) / 30 as similarity
+    count(1) / 30 as similarity -- Pseudo jaccard similarity '-n 30'
   from
     minhash l 
     JOIN minhash r 
@@ -219,7 +218,7 @@ top10 as (
     DISTRIBUTE BY itemid SORT BY itemid
   ) tmp
   where
-    similarity >= 0.1 -- optional filtering
+    similarity >= 0.1 -- Optional filtering. Can be ignored.
 )
 INSERT OVERWRITE TABLE jaccard_similarity
 select
