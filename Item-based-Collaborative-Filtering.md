@@ -186,6 +186,8 @@ group by
 Refer [this article](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values
 ) to get details about MinHash and Jarccard similarity.
 
+[This blog article](https://blog.treasuredata.com/blog/2016/02/16/minhash-in-hivemall/) also explains about Hivemall's minhash.
+
 ```sql
 INSERT OVERWRITE TABLE minhash
 select  
