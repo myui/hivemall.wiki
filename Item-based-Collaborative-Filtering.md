@@ -207,6 +207,7 @@ WITH t1 as (
     l.itemid != r.itemid
   group by
     l.itemid, r.itemid
+DISTRIBUTE BY itemid SORT BY itemid
 ),
 top10 as (
   select
