@@ -160,7 +160,7 @@ WITH topk as (
     ) as (rank, similarity, userid, rec_item)
   from (
     selet DISTINCT -- distinct to avoid same item to be listed
-      t1.userid，t2.other_itemid, t2.similarity
+      t1.userid， t2.other_itemid, t2.similarity
     from
       recently_purchased_items t1
       JOIN item_similarity t2 ON (t1.itemid = t2.itemid)
@@ -208,6 +208,8 @@ WITH t1 as (
     l.itemid != r.itemid
   group by
     l.itemid, r.itemid
+  having
+    count(1) >= 3 -- [optional] filtering equals to (count(1)/30) >= 0.1
 ),
 top10 as (
   select
@@ -217,8 +219,7 @@ top10 as (
     select * from t1 
     DISTRIBUTE BY itemid SORT BY itemid
   ) tmp
-  where
-    similarity >= 0.1 -- Optional filtering. Can be ignored.
+  -- where similarity >= 0.1 -- Optional filtering. Can be ignored.
 )
 INSERT OVERWRITE TABLE jaccard_similarity
 select
