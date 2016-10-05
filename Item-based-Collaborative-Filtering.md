@@ -1,6 +1,6 @@
 This document describe how to do Item-based Collaborative Filtering using Hivemall.
 
-_Caution: naive similarity computation is O(n^2) to compute all item-item pair similarity. [MinHash](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values) is an efficient scheme for computing jaccard similarity._ [Section 3](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-Filtering#pseudo-jaccard-similarity-computation-using-minhash) show how to use MinHash in Hivemall.
+_Caution: naive similarity computation is O(n^2) to compute all item-item pair similarity. [MinHash](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values) is an efficient scheme for computing jaccard similarity._ show how to use MinHash in Hivemall.
 
 ## 1. Prepare transaction table
 
