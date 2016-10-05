@@ -103,8 +103,7 @@ select
   count(1) / ${hashes} as similarity
 from
   news20_clusterid_assign l 
-  LEFT OUTER JOIN
-  news20_clusterid_assign r
+  JOIN news20_clusterid_assign r
      ON (l.clusterid = r.clusterid)
 where 
   l.rowid < r.rowid
