@@ -84,6 +84,46 @@ group by
 ;
 ```
 
+### Normalized feature vector
+
+You can normalized feature vector as follows:
+
+```sql
+CREATE TABLE cooccurrence as (
+  select
+    u1.itemid,
+    u2.itemid as other_itemid, 
+    count(1) as cnt
+  from
+    training_purchase_log u1
+    JOIN training_purchase_log u2 ON (u1.userid = u2.userid)
+  group by
+    u1.itemid, u2.itemid
+  having
+    u1.itemid != u2.itemid
+);
+
+WITH stats as (
+  select 
+    itemid,
+    sum(cnt) as totalcnt
+  from 
+    cooccurrence
+  group by
+    itemid
+)
+INSERT OVERWRITE TABLE item_features
+SELECT
+  l.itemid,
+  collect_list(feature(l.other_itemid, l.cnt / r.totalcnt)) as feature_vector
+FROM
+  cooccurrence l
+  JOIN stats r ON (l.itemid = r.itemid)
+group by
+  l.itemid
+;
+```
+
 ## 3. Computing Item similarity scores
 
 ```sql
