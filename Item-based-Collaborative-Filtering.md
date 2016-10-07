@@ -86,7 +86,7 @@ group by
 
 ### Normalized feature vector
 
-It might be better to normalize feature vector for each itemid. You can normalized feature vector as follows:
+You can optionally create normalized feature vector as follows:
 
 ```sql
 CREATE TABLE cooccurrence as (
