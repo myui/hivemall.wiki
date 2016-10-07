@@ -86,7 +86,7 @@ group by
 
 ### Normalized feature vector
 
-You can normalized feature vector as follows:
+It might be better to normalize feature vector for each itemid. You can normalized feature vector as follows:
 
 ```sql
 CREATE TABLE cooccurrence as (
@@ -123,6 +123,8 @@ group by
   l.itemid
 ;
 ```
+
+`l.cnt / r.totalcnt` represents a cooccurrence ratio of range `[0,1]`.
 
 ## 3. Computing Item similarity scores
 
