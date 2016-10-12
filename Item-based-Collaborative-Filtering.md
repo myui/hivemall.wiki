@@ -79,6 +79,8 @@ having -- optional but recommended to have this condition where dataset is large
 ;
 ```
 
+_Note that specifying `having cnt >= 2` has a drawback that item cooccurrence is not calculated where `cnt` is less than 2. It could result no recommended items for certain items._
+
 ### Computing cooccurrence ratio (optional step)
 
 You can optionally compute cooccurrence ratio as follows:
