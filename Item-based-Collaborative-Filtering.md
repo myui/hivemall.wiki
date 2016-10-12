@@ -125,7 +125,9 @@ GROUP BY
 
 ### Avoid creating large feature vector
 
-The above query might results a table w/ large feature vectors. The following query can alternatively be used for creating `item_features` table.
+The above query might results a table w/ large feature vectors. Then, the following query can alternatively be used for creating `item_features` table.
+
+*Caution:* _Note this step is required only when `having cnt >= 2` is NOT specified on creating `cooccurrence` table._
 
 ```sql
 WITH stats as (
