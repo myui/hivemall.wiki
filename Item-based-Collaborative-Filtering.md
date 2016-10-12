@@ -74,12 +74,12 @@ where
   u1.itemid != u2.itemid 
 group by
   u1.itemid, u2.itemid
+having -- optional but recommended to have this condition where dataset is large
+  cnt >= 2
 ;
 ```
 
-### Computing cooccurrence ratio (optional)
-
-_Caution: You can skip this step._
+### Computing cooccurrence ratio (optional step)
 
 You can optionally compute cooccurrence ratio as follows:
 
@@ -118,7 +118,7 @@ SELECT
   collect_list(feature(other, ln(cnt+1))) as feature_vector
 FROM
   cooccurrence
-group by
+GROUP BY
   itemid
 ;
 ```
@@ -147,7 +147,7 @@ FROM
   cooccurrence t1
   JOIN stats t2 ON (t1.itemid = t2.itemid)
 WHERE
-  t1.cnt > 1 OR ( 
+  t1.cnt >= 2 OR ( 
     t2.avgcnt = 1
     AND t2.cnt < 1000 -- safety condition to avoid creating large feature vector
   )
