@@ -130,7 +130,9 @@ WITH similarity as (
     cooccurrence o
     JOIN item_features t1 ON (o.itemid = t1.itemid)
     JOIN item_features t2 ON (o.other = t2.itemid)
-  -- where similarity > 0.1 [optional threasholding]
+  -- where
+  --   o.cnt > 1 [optional thresholding] 
+  --   and similarity > 0.1 [optional threasholding]
 CLUSTER BY
    itemid
 ),
