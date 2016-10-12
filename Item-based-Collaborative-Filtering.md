@@ -72,7 +72,7 @@ where
   u1.itemid != u2.itemid 
 group by
   u1.itemid, u2.itemid
-having count(1) > 1  -- [CUATION] add this line iff size(feature_vector) >= 1000
+-- having count(1) > 1  -- [CUATION] add this line iff size(feature_vector) >= 1000
 ;
 ```
 
