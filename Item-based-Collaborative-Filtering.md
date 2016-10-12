@@ -190,6 +190,8 @@ topk as (
     ) as (rank, similarity, itemid, other)
   from 
     similarity
+  where
+    similarity > 0
 )
 INSERT OVERWRITE TABLE item_similarity
 select 
@@ -224,6 +226,8 @@ topk as (
     ) as (rank, similarity, itemid, other)
   from 
     similarity
+  where
+    similarity > 0
 )
 INSERT OVERWRITE TABLE item_similarity
 select 
