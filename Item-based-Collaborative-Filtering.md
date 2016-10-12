@@ -58,7 +58,7 @@ where
 ;
 ```
 
-## Creating cooccurrence table
+## 2.1. Creating cooccurrence table
 
 ```sql
 create table cooccurrence as 
@@ -106,7 +106,7 @@ group by
 
 `l.cnt / r.totalcnt` represents a cooccurrence ratio of range `[0,1]`.
 
-## creating a feature vector for each item
+## 2.2. creating a feature vector for each item
 
 ```sql
 INSERT OVERWRITE TABLE item_features
