@@ -76,7 +76,6 @@ group by
   u1.itemid, u2.itemid
 ;
 ```
-_*Note:* `having count(1) > 1` is required only when the following job does not finish properly. It will reduce the size of feature vector._ 
 
 ### Computing cooccurrence ratio
 
@@ -117,7 +116,6 @@ SELECT
   collect_list(feature(other, ln(cnt+1))) as feature_vector
 FROM
   cooccurrence
--- where cnt > 1  -- [CUATION] add this line iff size(feature_vector) >= 1000
 group by
   itemid
 ;
@@ -164,7 +162,6 @@ WITH similarity as (
     cooccurrence o
     JOIN item_features t1 ON (o.itemid = t1.itemid)
     JOIN item_features t2 ON (o.other = t2.itemid)
-  -- where o.cnt > 1 [optional thresholding to produce less similar item pairs] 
 CLUSTER BY
    itemid
 ),
