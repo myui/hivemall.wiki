@@ -59,25 +59,29 @@ where
 ```
 
 ```sql
-WITH cooccurrence as (
-  select
-    u1.itemid,
-    u2.itemid as other_itemid, 
-    -- count(1) as cnt
-    ln(count(1)+1) as cnt -- scaling to avoid large value in the feature vector
-  from
-    training_purchase_log u1
-    JOIN training_purchase_log u2 ON (u1.userid = u2.userid)
-  where
-    u1.itemid != u2.itemid 
-  group by
-    u1.itemid, u2.itemid
-  -- having count(1) > 1   -- add this line iff size(feature_vector) >= 1000
-)
+create table cooccurrence as 
+-- INSERT OVERWRITE TABLE cooccurrence
+select
+  u1.itemid,
+  u2.itemid as other_itemid, 
+  count(1) as cnt
+from
+  training_purchase_log u1
+  JOIN training_purchase_log u2 ON (u1.userid = u2.userid)
+where
+  u1.itemid != u2.itemid 
+group by
+  u1.itemid, u2.itemid
+having count(1) > 1  -- [CUATION] add this line iff size(feature_vector) >= 1000
+;
+```
+
+```sql
 INSERT OVERWRITE TABLE item_features
 SELECT
   itemid,
-  collect_list(feature(other_itemid, cnt)) as feature_vector
+  -- scaling `ln(cnt+1)` to avoid large value in the feature vector
+  collect_list(feature(other_itemid, ln(cnt+1))) as feature_vector
 FROM
   cooccurrence
 group by
@@ -90,21 +94,6 @@ group by
 You can optionally create normalized feature vector as follows:
 
 ```sql
-CREATE TABLE cooccurrence as (
-  select
-    u1.itemid,
-    u2.itemid as other_itemid, 
-    count(1) as cnt
-  from
-    training_purchase_log u1
-    JOIN training_purchase_log u2 ON (u1.userid = u2.userid)
-  where
-    u1.itemid != u2.itemid
-  group by
-    u1.itemid, u2.itemid
-  -- having count(1) > 1   -- add this line iff size(feature_vector) >= 1000
-);
-
 WITH stats as (
   select 
     itemid,
