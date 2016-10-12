@@ -68,11 +68,11 @@ WITH cooccurrence as (
   from
     training_purchase_log u1
     JOIN training_purchase_log u2 ON (u1.userid = u2.userid)
+  where
+    u1.itemid != u2.itemid 
   group by
     u1.itemid, u2.itemid
-  having
-    u1.itemid != u2.itemid 
-    -- and count(1) > 1 -- add this line iff size(feature_vector) >= 1000
+  -- having count(1) > 1   -- add this line iff size(feature_vector) >= 1000
 )
 INSERT OVERWRITE TABLE item_features
 SELECT
