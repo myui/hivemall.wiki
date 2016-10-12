@@ -162,6 +162,13 @@ GROUP BY
 
 ## 3. Computing Item similarity scores
 
+Item-Item similarity computation is known to be computation complexity `O(n^2)` where `n` is the number of items.
+Depending on your cluster size and your dataset, the optimal solution differs.
+
+### 3.1. Shuffle heavy similarity computation
+
+This version involves 3-way joins w/ large data shuffle; However, this version works in parallel where a cluster has enough task slots.
+
 ```sql
 WITH similarity as (
   select
@@ -191,7 +198,9 @@ from
   topk;
 ```
 
-Alternatively, you can compute cosine similarity as follows:
+### 3.2. Computation heavy similarity computation 
+
+Alternatively, you can compute cosine similarity as follows. This version involves cross join and thus runs sequentially in a single task. However, it involves less shuffle when compared to 3.1.
 
 ```sql
 WITH similarity as (
