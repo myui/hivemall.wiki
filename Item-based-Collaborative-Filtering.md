@@ -60,8 +60,6 @@ where
 
 ## 2.1. Creating cooccurrence table
 
-_Caution: You can skip this step._
-
 ```sql
 create table cooccurrence as 
 -- INSERT OVERWRITE TABLE cooccurrence
@@ -79,7 +77,9 @@ group by
 ;
 ```
 
-### Computing cooccurrence ratio
+### Computing cooccurrence ratio (optional)
+
+_Caution: You can skip this step._
 
 You can optionally compute cooccurrence ratio as follows:
 
