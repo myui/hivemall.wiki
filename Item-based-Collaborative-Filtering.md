@@ -75,6 +75,7 @@ group by
 -- having count(1) > 1  -- [CUATION] add this line iff size(feature_vector) >= 1000
 ;
 ```
+_*Note:* `having count(1) > 1` is required only when the following job takes time. It will reduce the size of feature vector._ 
 
 ```sql
 INSERT OVERWRITE TABLE item_features
