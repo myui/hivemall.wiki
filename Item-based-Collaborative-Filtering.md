@@ -18,7 +18,7 @@ Prepare following transaction table. We are generating `feature_vector` for each
 
 What we want for creating a feature vector for each item is the following `cooccurrence` relation.
 
-| item | other_item | cnt |
+| item | other | cnt |
 |:-:|:-:|:-:|
 | 583266 | 621056 | 9999 |
 | 583266 | 583266 | 18 |
@@ -190,16 +190,16 @@ WITH topk as (
   select
     each_top_k(
        5, userid, similarity,
-       userid, other_itemid
+       userid, other
     ) as (rank, similarity, userid, rec_item)
   from (
     selet DISTINCT -- distinct to avoid same item to be listed
-      t1.userid， t2.other_itemid, t2.similarity
+      t1.userid， t2.other, t2.similarity
     from
       recently_purchased_items t1
       JOIN item_similarity t2 ON (t1.itemid = t2.itemid)
     where
-      t1.itemid != t2.other_item -- do not include items that user already purchased
+      t1.itemid != t2.other -- do not include items that user already purchased
     CLUSTER BY
       t1.userid -- top-k grouping by userid
   ) t1
