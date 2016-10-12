@@ -90,6 +90,37 @@ group by
 ;
 ```
 
+### Avoid creating large feature vector
+
+The above query might results a table w/ large feature vectors. The following query can alternatively be used for creating `item_features` table.
+
+```sql
+WITH stats as (
+  select
+    itemid,
+    sum(cnt) as totalcnt
+  from
+    cooccurrence
+  group by
+    itemid
+  having 
+    totalcnt > 1
+)
+INSERT OVERWRITE TABLE item_features
+SELECT
+  t1.itemid,
+  -- scaling `ln(cnt+1)` to avoid large value in the feature vector
+  collect_list(feature(t1.other, ln(t1.cnt+1))) as feature_vector
+FROM
+  cooccurrence t1
+  LEFT OUTER JOIN stats t2 ON (t1.itemid = t2.itemid)
+WHERE
+  t2.itemid IS NULL OR t1.cnt > 1 
+group by
+  t1.itemid
+;
+```
+
 ### Normalized feature vector
 
 You can optionally create normalized feature vector as follows:
