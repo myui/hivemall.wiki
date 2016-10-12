@@ -127,12 +127,13 @@ The above query might results a table w/ large feature vectors. The following qu
 
 ```sql
 WITH stats as (
-  select
+  SELECT 
     itemid,
-    sum(cnt) as totalcnt
-  from
+    avg(cnt) as avgcnt,
+    count(1) as cnt
+  FROM
     cooccurrence
-  group by
+  GROUP BY 
     itemid
 )
 INSERT OVERWRITE TABLE item_features
@@ -144,10 +145,12 @@ FROM
   cooccurrence t1
   JOIN stats t2 ON (t1.itemid = t2.itemid)
 WHERE
-  t2.totalcnt = 1 OR t1.cnt > 1 
-group by
-  t1.itemid
-;
+  t1.cnt > 1 OR ( 
+    t2.avgcnt = 1
+    AND t2.cnt < 1000 -- safety condition to avoid creating large feature vector
+  )
+GROUP BY
+  t1.itemid;
 ```
 
 ## 3. Computing Item similarity scores
