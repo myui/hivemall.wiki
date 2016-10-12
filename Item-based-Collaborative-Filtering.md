@@ -117,7 +117,8 @@ INSERT OVERWRITE TABLE item_features
 SELECT
   itemid,
   -- scaling `ln(cnt+1)` to avoid large value in the feature vector
-  collect_list(feature(other, ln(cnt+1))) as feature_vector
+  -- cast DOUBLE to FLOAT because single precision is usually enough and to reduce size of feature_vector in array<string>
+  collect_list(feature(other, CAST(ln(cnt+1) as FLOAT))) as feature_vector
 FROM
   cooccurrence
 GROUP BY
@@ -146,7 +147,6 @@ INSERT OVERWRITE TABLE item_features
 SELECT
   t1.itemid,
   -- scaling `ln(cnt+1)` to avoid large value in the feature vector
-  -- cast DOUBLE to FLOAT because single precision is usually enough and to reduce size of feature_vector in array<string>
   collect_list(feature(t1.other, CAST(ln(t1.cnt+1) as FLOAT))) as feature_vector
 FROM
   cooccurrence t1
