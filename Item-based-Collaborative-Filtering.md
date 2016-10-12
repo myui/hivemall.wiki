@@ -58,6 +58,8 @@ where
 ;
 ```
 
+## Creating cooccurrence table
+
 ```sql
 create table cooccurrence as 
 -- INSERT OVERWRITE TABLE cooccurrence
