@@ -76,6 +76,37 @@ group by
 ```
 _*Note:* `having count(1) > 1` is required only when the following job does not finish properly. It will reduce the size of feature vector._ 
 
+### Computing cooccurrence ratio
+
+You can optionally compute cooccurrence ratio as follows:
+
+```sql
+WITH stats as (
+  select 
+    itemid,
+    sum(cnt) as totalcnt
+  from 
+    cooccurrence
+  group by
+    itemid
+)
+INSERT OVERWRITE TABLE cooccurrence_ratio
+SELECT
+  l.itemid,
+  l.other, 
+  (l.cnt / r.totalcnt) as ratio
+FROM
+  cooccurrence l
+  JOIN stats r ON (l.itemid = r.itemid)
+group by
+  l.itemid, l.other
+;
+```
+
+`l.cnt / r.totalcnt` represents a cooccurrence ratio of range `[0,1]`.
+
+## creating a feature vector for each item
+
 ```sql
 INSERT OVERWRITE TABLE item_features
 SELECT
@@ -120,34 +151,6 @@ group by
   t1.itemid
 ;
 ```
-
-### Normalized feature vector
-
-You can optionally create normalized feature vector as follows:
-
-```sql
-WITH stats as (
-  select 
-    itemid,
-    sum(cnt) as totalcnt
-  from 
-    cooccurrence
-  group by
-    itemid
-)
-INSERT OVERWRITE TABLE item_features
-SELECT
-  l.itemid,
-  collect_list(feature(l.other, l.cnt / r.totalcnt)) as feature_vector
-FROM
-  cooccurrence l
-  JOIN stats r ON (l.itemid = r.itemid)
-group by
-  l.itemid
-;
-```
-
-`l.cnt / r.totalcnt` represents a cooccurrence ratio of range `[0,1]`.
 
 ## 3. Computing Item similarity scores
 
