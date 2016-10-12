@@ -79,7 +79,7 @@ having -- optional but recommended to have this condition where dataset is large
 ;
 ```
 
-_Note that specifying `having cnt >= 2` has a drawback that item cooccurrence is not calculated where `cnt` is less than 2. It could result no recommended items for certain items._
+**Caution:** _Note that specifying `having cnt >= 2` has a drawback that item cooccurrence is not calculated where `cnt` is less than 2. It could result no recommended items for certain items._
 
 ### Computing cooccurrence ratio (optional step)
 
@@ -146,7 +146,8 @@ INSERT OVERWRITE TABLE item_features
 SELECT
   t1.itemid,
   -- scaling `ln(cnt+1)` to avoid large value in the feature vector
-  collect_list(feature(t1.other, ln(t1.cnt+1))) as feature_vector
+  -- cast DOUBLE to FLOAT because single precision is usually enough and to reduce size of feature_vector in array<string>
+  collect_list(feature(t1.other, CAST(ln(t1.cnt+1) as FLOAT))) as feature_vector
 FROM
   cooccurrence t1
   JOIN stats t2 ON (t1.itemid = t2.itemid)
