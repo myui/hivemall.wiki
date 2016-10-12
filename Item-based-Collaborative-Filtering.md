@@ -63,7 +63,7 @@ create table cooccurrence as
 -- INSERT OVERWRITE TABLE cooccurrence
 select
   u1.itemid,
-  u2.itemid as other_itemid, 
+  u2.itemid as other, 
   count(1) as cnt
 from
   training_purchase_log u1
@@ -82,7 +82,7 @@ INSERT OVERWRITE TABLE item_features
 SELECT
   itemid,
   -- scaling `ln(cnt+1)` to avoid large value in the feature vector
-  collect_list(feature(other_itemid, ln(cnt+1))) as feature_vector
+  collect_list(feature(other, ln(cnt+1))) as feature_vector
 FROM
   cooccurrence
 group by
@@ -107,7 +107,7 @@ WITH stats as (
 INSERT OVERWRITE TABLE item_features
 SELECT
   l.itemid,
-  collect_list(feature(l.other_itemid, l.cnt / r.totalcnt)) as feature_vector
+  collect_list(feature(l.other, l.cnt / r.totalcnt)) as feature_vector
 FROM
   cooccurrence l
   JOIN stats r ON (l.itemid = r.itemid)
