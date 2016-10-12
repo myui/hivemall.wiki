@@ -123,6 +123,38 @@ group by
 ```sql
 WITH similarity as (
   select
+    o.itemid,
+    o.other,
+    cosine_similarity(t1.feature_vector, t2.feature_vector) as similarity
+  from
+    cooccurrence o
+    JOIN item_features t1 ON (o.itemid = t1.itemid)
+    JOIN item_features t2 ON (o.other = t2.itemid)
+  -- where similarity > 0.1 [optional threasholding]
+CLUSTER BY
+   itemid
+),
+topk as (
+  select
+    each_top_k( -- get top-10 items based on similarity score
+      10, itemid, similarity,
+      itemid, other -- output items
+    ) as (rank, similarity, itemid, other)
+  from 
+    similarity
+)
+INSERT OVERWRITE TABLE item_similarity
+select 
+  itemid, other, similarity
+from 
+  topk;
+```
+
+Alternatively, you can compute cosine similarity as follows:
+
+```sql
+WITH similarity as (
+  select
    t1.itemid,
    t2.itemid as other,
    cosine_similarity(t1.feature_vector, t2.feature_vector) as similarity
