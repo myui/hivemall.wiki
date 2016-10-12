@@ -191,7 +191,7 @@ topk as (
   from 
     similarity
   where
-    similarity > 0
+    similarity > 0 -- similarity > 0.01
 )
 INSERT OVERWRITE TABLE item_similarity
 select 
@@ -227,7 +227,7 @@ topk as (
   from 
     similarity
   where
-    similarity > 0
+    similarity > 0 -- similarity > 0.01
 )
 INSERT OVERWRITE TABLE item_similarity
 select 
