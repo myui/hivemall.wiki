@@ -136,8 +136,6 @@ WITH stats as (
     cooccurrence
   group by
     itemid
-  having 
-    totalcnt > 1
 )
 INSERT OVERWRITE TABLE item_features
 SELECT
@@ -146,9 +144,9 @@ SELECT
   collect_list(feature(t1.other, ln(t1.cnt+1))) as feature_vector
 FROM
   cooccurrence t1
-  LEFT OUTER JOIN stats t2 ON (t1.itemid = t2.itemid)
+  JOIN stats t2 ON (t1.itemid = t2.itemid)
 WHERE
-  t2.itemid IS NULL OR t1.cnt > 1 
+  t2.totalcnt = 1 OR t1.cnt > 1 
 group by
   t1.itemid
 ;
