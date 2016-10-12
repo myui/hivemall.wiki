@@ -6,7 +6,7 @@ _Caution: naive similarity computation is O(n^2) to compute all item-item pair s
 
 Prepare following transaction table. We are generating `feature_vector` for each `item_id` based on cooccurrence of purchased items, a sort of bucket analysis.
 
-| userid | item_id | purchase_at `timestamp` |
+| userid | itemid | purchase_at `timestamp` |
 |:-:|:-:|:-:| 
 | 1 | 31231 | 2015-04-9 00:29:02 |
 | 1 | 13212 | 2016-05-24 16:29:02 |
@@ -18,7 +18,7 @@ Prepare following transaction table. We are generating `feature_vector` for each
 
 What we want for creating a feature vector for each item is the following `cooccurrence` relation.
 
-| item | other | cnt |
+| itemid | other | cnt |
 |:-:|:-:|:-:|
 | 583266 | 621056 | 9999 |
 | 583266 | 583266 | 18 |
@@ -29,7 +29,7 @@ What we want for creating a feature vector for each item is the following `coocc
 
 Feature vectors of each item will be as follows:
 
-| item | feature_vector `array<string>` |
+| itemid | feature_vector `array<string>` |
 |:-:|:-:|
 | 583266 | 621056:9999, 583266:18 |
 | 31231 | 13212:129, 31231:3, 9833:953 |
@@ -37,7 +37,7 @@ Feature vectors of each item will be as follows:
 
 Note that value of feature vector should be scaled for k-NN similarity computation e.g., as follows:
 
-| item | feature_vector `array<string>` |
+| itemid | feature_vector `array<string>` |
 |:-:|:-:|
 | 583266 | 621056:`ln(9999+1)`, 583266:`ln(18+1)` |
 | 31231 | 13212:`ln(129+1)`, 31231:`ln(3+1)`, 9833:`ln(953+1)` |
