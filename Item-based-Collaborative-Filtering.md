@@ -60,6 +60,8 @@ where
 
 ## 2.1. Creating cooccurrence table
 
+_Caution: You can skip this step._
+
 ```sql
 create table cooccurrence as 
 -- INSERT OVERWRITE TABLE cooccurrence
