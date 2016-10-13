@@ -284,7 +284,7 @@ WITH topk as (
     ) as (rank, cnt, userid, rec_item)
   from (
     selet DISTINCT -- distinct to avoid same item to be listed
-      t1.userid，t2.other, t2.cnt
+      t1.userid，　t2.other,　t2.cnt
     from
       recently_purchased_items t1
       JOIN cooccurrence t2 ON (t1.itemid = t2.itemid)
