@@ -301,6 +301,8 @@ group by
 ;
 ```
 
+---
+
 ## 6. Pseudo Jaccard Similarity computation using MinHash
 
 Refer [this article](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values
@@ -331,9 +333,9 @@ WITH t1 as (
   having
     count(1) >= 3 -- [optional] filtering equals to (count(1)/30) >= 0.1
 ),
-top10 as (
+top100 as (
   select
-    each_top_k(10, itemid, similarity, itemid, other)
+    each_top_k(100, itemid, similarity, itemid, other)
       as (rank, similarity, itemid, other)
   from (
     select * from t1 
@@ -345,7 +347,42 @@ INSERT OVERWRITE TABLE jaccard_similarity
 select
   itemid, other, similarity
 from
-  top10
+  top100
 ;
 ```
 _Caution: Note that there might be no similar item for certain items._
+
+### 6.1. Cosine similarity computation following minhash-based similarity items filtering
+
+You can compute `top-k` similar items based on cosine similarity, following rough `top-N` similar items listing using minhash, where `k << N` (e.g., k=10 and N=100).
+
+```sql
+WITH similarity as (
+  select
+    o.itemid,
+    o.other,
+    cosine_similarity(t1.feature_vector, t2.feature_vector) as similarity
+  from
+    jaccard_similarity o
+    JOIN td_test.item_features t1 ON (o.itemid = t1.itemid)
+    JOIN item_features t2 ON (o.other = t2.itemid)
+CLUSTER BY
+   itemid
+),
+topk as (
+  select
+    each_top_k( -- get top-10 items based on similarity score
+      10, itemid, similarity,
+      itemid, other -- output items
+    ) as (rank, similarity, itemid, other)
+  from 
+    similarity
+  where
+    similarity > 0 -- similarity > 0.01
+)
+INSERT OVERWRITE TABLE cosine_similarity
+select 
+  itemid, other, similarity
+from 
+  topk;
+```
