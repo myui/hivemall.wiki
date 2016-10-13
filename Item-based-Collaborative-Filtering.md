@@ -53,6 +53,8 @@ WITH tmp as (
   from
     transaction
   -- where purchased_at < xxx -- divide training/testing data by time
+  group by
+    userid
 )
 INSERT OVERWRITE TABLE user_purchased
 select
