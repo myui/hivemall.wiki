@@ -266,9 +266,9 @@ from (
   select
     purchased_at, userid, itemid
   from 
-    transaction
-  where
-    purchased_at >= xxx -- divide training/test data by time
+    user_purchased
+  -- where [optional filtering]
+  --  purchased_at >= xxx -- divide training/test data by time
   CLUSTER BY
     user_id -- Note CLUSTER BY is mandatory when using each_top_k
 ) t;
