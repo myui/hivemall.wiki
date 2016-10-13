@@ -265,7 +265,7 @@ from (
   select
     purchased_at, userid, itemid
   from 
-    transactions
+    transaction
   where
     purchased_at >= xxx -- divide training/test data by time
   CLUSTER BY
