@@ -46,23 +46,16 @@ Note that value of feature vector should be scaled for k-NN similarity computati
 The following queries results in creating the above table.
 
 ```sql
-WITH tmp as (
-  select 
-    userid,
-    maxrow(purchased_at, itemid) as m
-  from
-    transaction
-  -- where purchased_at < xxx -- divide training/testing data by time
-  group by
-    userid
-)
 INSERT OVERWRITE TABLE user_purchased
-select
-  userid, 
-  m.col1 as itemid,
-  m.col0 as purchased_at
+select 
+  userid,
+  itemid,
+  max(purchased_at) as purchased_at
 from
-  tmp
+  transaction
+-- where purchased_at < xxx -- divide training/testing data by time
+group by
+  userid, itemid
 ;
 ```
 
