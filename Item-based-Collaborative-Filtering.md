@@ -68,8 +68,8 @@ select
   u2.itemid as other, 
   count(1) as cnt
 from
-  training_purchase_log u1
-  JOIN training_purchase_log u2 ON (u1.userid = u2.userid)
+  user_purchased u1
+  JOIN user_purchased u2 ON (u1.userid = u2.userid)
 where
   u1.itemid != u2.itemid 
 group by
