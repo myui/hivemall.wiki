@@ -246,7 +246,13 @@ from
 | 31231	| 9833 | 0.953 |
 | ... | ... | ... |
 
-## 4. Computes top-k recently purchaed items for each user
+## 5. Item-based Recommendation
+
+This section introduces item-based recommendation based on recently purchased items by each user.
+
+### Computes top-k recently purchaed items for each user
+
+First, prepare `recently_purchased_items` table as follows:
 
 ```sql
 INSERT OVERWRITE TABLE recently_purchased_items
@@ -267,7 +273,39 @@ from (
 ) t;
 ```
 
-## 5. Recommend top-k Items based on similarity scores for each user
+## 5.1. Recommend top-k Items based on the cooccurrence of user recently purchased items
+
+```sql
+WITH topk as (
+  select
+    each_top_k(
+       5, userid, cnt,
+       userid, other
+    ) as (rank, cnt, userid, rec_item)
+  from (
+    selet DISTINCT -- distinct to avoid same item to be listed
+      t1.userid，t2.other, t2.cnt
+    from
+      recently_purchased_items t1
+      JOIN cooccurrence t2 ON (t1.itemid = t2.itemid)
+    where
+      t1.itemid != t2.other -- do not include items that user already purchased
+    CLUSTER BY
+      t1.userid -- top-k grouping by userid
+  ) t1
+)
+INSERT OVERWRITE TABLE item_recommendation
+select
+  userid,
+  map_values(to_ordered_map(rank, rec_item)) as rec_items
+from
+  topk
+group by
+  userid
+;
+```
+
+## 5.2. Recommend top-k Items based on similarity scores for each user
 
 Item-based recommendation based on item similarity scores of user recently purchased items.
 
@@ -300,8 +338,6 @@ group by
   userid
 ;
 ```
-
----
 
 ## 6. Pseudo Jaccard Similarity computation using MinHash
 
