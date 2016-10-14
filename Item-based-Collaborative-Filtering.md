@@ -245,6 +245,8 @@ GROUP BY
 Item-Item similarity computation is known to be computation complexity `O(n^2)` where `n` is the number of items.
 Depending on your cluster size and your dataset, the optimal solution differs.
 
+**Note:** _Better to use [3.1.1.](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-Filtering#311-similarity-computation-using-the-symmetric-property-of-item-similarity-matrix) scheme where dataset is large._
+
 ### 3.1. Shuffle heavy similarity computation
 
 This version involves 3-way joins w/ large data shuffle; However, this version works in parallel where a cluster has enough task slots.
