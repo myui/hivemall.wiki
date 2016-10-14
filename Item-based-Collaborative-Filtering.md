@@ -508,7 +508,7 @@ WITH similarity as (
     cosine_similarity(t1.feature_vector, t2.feature_vector) as similarity
   from
     jaccard_similarity o
-    JOIN td_test.item_features t1 ON (o.itemid = t1.itemid)
+    JOIN item_features t1 ON (o.itemid = t1.itemid)
     JOIN item_features t2 ON (o.other = t2.itemid)
 ),
 topk as (
