@@ -372,8 +372,8 @@ WITH topk as (
        userid, other
     ) as (rank, cnt, userid, rec_item)
   from (
-    selet DISTINCT -- distinct to avoid same item to be listed
-      t1.userid，　t2.other,　t2.cnt
+    select DISTINCT -- distinct to avoid same item to be listed
+      t1.userid, t2.other, t2.cnt
     from
       recently_purchased_items t1
       JOIN cooccurrence t2 ON (t1.itemid = t2.itemid)
@@ -404,8 +404,8 @@ WITH topk as (
        userid, other
     ) as (rank, similarity, userid, rec_item)
   from (
-    selet DISTINCT -- distinct to avoid same item to be listed
-      t1.userid， t2.other, t2.similarity
+    select DISTINCT -- distinct to avoid same item to be listed
+      t1.userid, t2.other, t2.similarity
     from
       recently_purchased_items t1
       JOIN item_similarity t2 ON (t1.itemid = t2.itemid)
