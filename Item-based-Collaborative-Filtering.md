@@ -335,11 +335,11 @@ from
 | 31231	| 9833 | 0.953 |
 | ... | ... | ... |
 
-## 5. Item-based Recommendation
+## 4. Item-based Recommendation
 
 This section introduces item-based recommendation based on recently purchased items by each user.
 
-### 5.1. Computes top-k recently purchaed items for each user
+### 4.1. Computes top-k recently purchaed items for each user
 
 First, prepare `recently_purchased_items` table as follows:
 
@@ -362,7 +362,7 @@ from (
 ) t;
 ```
 
-## 5.2. Recommend top-k items based on the cooccurrence for each user's recently purchased item
+## 4.2. Recommend top-k items based on the cooccurrence for each user's recently purchased item
 
 ```sql
 WITH topk as (
@@ -394,7 +394,7 @@ group by
 ;
 ```
 
-## 5.3. Recommend top-k items based on the (cooccurrence) similarity for each user's recently purchased item
+## 4.3. Recommend top-k items based on the (cooccurrence) similarity for each user's recently purchased item
 
 ```sql
 WITH topk as (
@@ -426,7 +426,7 @@ group by
 ;
 ```
 
-## 6. Pseudo Jaccard Similarity computation using MinHash
+## 5. Pseudo Jaccard Similarity computation using MinHash
 
 Refer [this article](https://en.wikipedia.org/wiki/MinHash#Jaccard_similarity_and_minimum_hash_values
 ) to get details about MinHash and Jarccard similarity. [This blog article](https://blog.treasuredata.com/blog/2016/02/16/minhash-in-hivemall/) also explains about Hivemall's minhash.
@@ -475,7 +475,7 @@ from
 ```
 _Caution: Note that there might be no similar item for certain items._
 
-### 6.1. Cosine similarity computation following minhash-based similarity items filtering
+### 5.1. Cosine similarity computation following minhash-based similarity items filtering
 
 You can compute `top-k` similar items based on cosine similarity, following rough `top-N` similar items listing using minhash, where `k << N` (e.g., k=10 and N=100).
 
