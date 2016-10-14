@@ -273,13 +273,25 @@ from
 Note `item_similarity` is a similarity matrix. So, you can compute it from an upper triangular matrix as follows.
 
 ```sql
-WITH similarity as (
+WITH cooccurrence_top100 as (
+  select
+    each_top_k(
+      100, itemid, cnt,  
+      itemid, other
+    ) as (rank, cmpkey, itemid, other)
+  from (
+    select * from cooccurrence_upper_triangular
+    CLUSTER BY itemid
+  ) t
+), 
+similarity as (
   select
     o.itemid,
     o.other,
     cosine_similarity(t1.feature_vector, t2.feature_vector) as similarity
   from
-    cooccurrence_upper_triangular o
+    cooccurrence_top100 o　
+    -- cooccurrence_upper_triangular o
     JOIN item_features t1 ON (o.itemid = t1.itemid)
     JOIN item_features t2 ON (o.other = t2.itemid)
 ),
