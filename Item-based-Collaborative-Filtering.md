@@ -240,6 +240,50 @@ from
   topk;
 ```
 
+### 3.1.1. Similarity computation using the symmetric property of Item similarity matrix
+
+Note `item_similarity` is a similarity matrix. So, you can compute it from an upper triangular matrix as follows.
+
+```sql
+WITH similarity as (
+  select
+    o.itemid,
+    o.other,
+    cosine_similarity(t1.feature_vector, t2.feature_vector) as similarity
+  from
+    cooccurrence_upper_triangler o
+    JOIN item_features t1 ON (o.itemid = t1.itemid)
+    JOIN item_features t2 ON (o.other = t2.itemid)
+CLUSTER BY
+   itemid
+),
+topk as (
+  select
+    each_top_k( -- get top-10 items based on similarity score
+      10, itemid, similarity,
+      itemid, other -- output items
+    ) as (rank, similarity, itemid, other)
+  from 
+    similarity
+  where
+    similarity > 0 -- similarity > 0.01
+)
+INSERT OVERWRITE TABLE item_similarity_upper_triangler
+select 
+  itemid, other, similarity
+from 
+  topk;
+```
+
+```sql
+INSERT OVERWRITE TABLE item_similarity
+select * from (
+  select itemid, other, similarity from item_similarity_upper_triangler
+  UNION ALL
+  select other as itemid, itemid as other, similarity from item_similarity_upper_triangler
+) t;
+```
+
 ### 3.2. Computation heavy similarity computation 
 
 Alternatively, you can compute cosine similarity as follows. This version involves cross join and thus runs sequentially in a single task. However, it involves less shuffle when compared to 3.1.
