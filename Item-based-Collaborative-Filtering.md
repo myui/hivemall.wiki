@@ -137,7 +137,7 @@ select
   ) as (rank, cnt, itemid, other)
 from (
   select * from t1
-  CLUSTER BY series_id
+  CLUSTER BY itemid
 ) t2;
 ```
 
@@ -253,8 +253,6 @@ WITH similarity as (
     cooccurrence o
     JOIN item_features t1 ON (o.itemid = t1.itemid)
     JOIN item_features t2 ON (o.other = t2.itemid)
-CLUSTER BY
-   itemid
 ),
 topk as (
   select
@@ -262,10 +260,11 @@ topk as (
       10, itemid, similarity,
       itemid, other -- output items
     ) as (rank, similarity, itemid, other)
-  from 
-    similarity
-  where
-    similarity > 0 -- similarity > 0.01
+  from (
+    select * from similarity
+    where similarity > 0 -- similarity > 0.01
+    CLUSTER BY itemid
+  ) t
 )
 INSERT OVERWRITE TABLE item_similarity
 select 
@@ -288,8 +287,6 @@ WITH similarity as (
     cooccurrence_upper_triangular o
     JOIN item_features t1 ON (o.itemid = t1.itemid)
     JOIN item_features t2 ON (o.other = t2.itemid)
-CLUSTER BY
-   itemid
 ),
 topk as (
   select
@@ -297,10 +294,11 @@ topk as (
       10, itemid, similarity,
       itemid, other -- output items
     ) as (rank, similarity, itemid, other)
-  from 
-    similarity
-  where
-    similarity > 0 -- similarity > 0.01
+  from (
+    select * from similarity
+    where similarity > 0 -- similarity > 0.01
+    CLUSTER BY itemid
+  ) t
 )
 INSERT OVERWRITE TABLE item_similarity_upper_triangler
 select 
@@ -333,8 +331,6 @@ WITH similarity as (
    CROSS JOIN item_features t2
   WHERE
     t1.itemid != t2.itemid
-CLUSTER BY
-   itemid
 ),
 topk as (
   select
@@ -342,10 +338,11 @@ topk as (
       10, itemid, similarity,
       itemid, other -- output items
     ) as (rank, similarity, itemid, other)
-  from 
-    similarity
-  where
-    similarity > 0 -- similarity > 0.01
+  from (
+    select * from similarity
+    where similarity > 0 -- similarity > 0.01
+    CLUSTER BY itemid
+  ) t
 )
 INSERT OVERWRITE TABLE item_similarity
 select 
@@ -409,7 +406,7 @@ WITH topk as (
     where
       t1.itemid != t2.other -- do not include items that user already purchased
     CLUSTER BY
-      t1.userid -- top-k grouping by userid
+      userid -- top-k grouping by userid
   ) t1
 )
 INSERT OVERWRITE TABLE item_recommendation
@@ -441,7 +438,7 @@ WITH topk as (
     where
       t1.itemid != t2.other -- do not include items that user already purchased
     CLUSTER BY
-      t1.userid -- top-k grouping by userid
+      userid -- top-k grouping by userid
   ) t1
 )
 INSERT OVERWRITE TABLE item_recommendation
@@ -484,15 +481,16 @@ WITH t1 as (
     l.itemid, r.itemid
   having
     count(1) >= 3 -- [optional] filtering equals to (count(1)/30) >= 0.1
-CLUSTER BY itemid 
 ),
 top100 as (
   select
     each_top_k(100, itemid, similarity, itemid, other)
       as (rank, similarity, itemid, other)
-  from 
-    t1 
--- where similarity >= 0.1 -- Optional filtering. Can be ignored.
+  from (
+    select * from t1 
+    -- where similarity >= 0.1 -- Optional filtering. Can be ignored.
+    CLUSTER BY itemid 
+  ) t2
 )
 INSERT OVERWRITE TABLE jaccard_similarity
 select
@@ -517,8 +515,6 @@ WITH similarity as (
     jaccard_similarity o
     JOIN td_test.item_features t1 ON (o.itemid = t1.itemid)
     JOIN item_features t2 ON (o.other = t2.itemid)
-CLUSTER BY
-   itemid
 ),
 topk as (
   select
@@ -526,10 +522,11 @@ topk as (
       10, itemid, similarity,
       itemid, other -- output items
     ) as (rank, similarity, itemid, other)
-  from 
-    similarity
-  where
-    similarity > 0 -- similarity > 0.01
+  from (
+    select * from similarity
+    where similarity > 0 -- similarity > 0.01
+    CLUSTER BY itemid
+  ) t
 )
 INSERT OVERWRITE TABLE cosine_similarity
 select 
