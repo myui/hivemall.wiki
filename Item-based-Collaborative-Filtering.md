@@ -70,7 +70,7 @@ group by
 
 _Better to use [2.2.2.](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-Filtering#222-create-cooccurrence-table-from-upper-triangular-matrix-of-cooccurrence) instead of [2.2.1.](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-Filtering#221-create-cooccurrence-table-directory) where dataset is large._
 
-### 2.2.1. Create cooccurrence table directory
+### 2.2.1. Create cooccurrence table directly
 
 ```sql
 create table cooccurrence as 
