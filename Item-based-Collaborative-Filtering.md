@@ -172,8 +172,10 @@ t2 as (
       1000, itemid, cnt,
       itemid, other, cnt
     ) as (rank, cmpkey, itemid, other, cnt)
-  from 
-    t1
+  from (
+    select * from t1
+    CLUSTER BY itemid
+  ) t
 )
 -- INSERT OVERWRITE TABLE cooccurrence
 select itemid, other, cnt
