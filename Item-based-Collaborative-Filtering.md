@@ -66,9 +66,9 @@ group by
 
 ### 2.2. Creating cooccurrence table
 
-**Caution:** _Item-Item cooccurrence matrix is a symmetric matrix that has all diagonal elements are 1. If the size of items are `k`, then the size of expected matrix is `k * (k - 1) / 2`, usually a very large one.
+**Caution:** _Item-Item cooccurrence matrix is a symmetric matrix that has all diagonal elements are 1. If the size of items are `k`, then the size of expected matrix is `k * (k - 1) / 2`, usually a very large one._
 
-Better to use [2.2.2.](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-Filtering#222-create-cooccurrence-table-from-upper-triangular-matrix-of-cooccurrence) instead of [2.2.1.](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-Filtering#221-create-cooccurrence-table-directory) where dataset is large._
+_Better to use [2.2.2.](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-Filtering#222-create-cooccurrence-table-from-upper-triangular-matrix-of-cooccurrence) instead of [2.2.1.](https://github.com/myui/hivemall/wiki/Item-based-Collaborative-Filtering#221-create-cooccurrence-table-directory) where dataset is large._
 
 ### 2.2.1. Create cooccurrence table directory
 
