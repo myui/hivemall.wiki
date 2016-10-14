@@ -128,7 +128,7 @@ _Note: `UNION ALL` [required to be embedded](https://cwiki.apache.org/confluence
 
 ### 2.2.3. Limiting size of cooccurrence elements
 
-```
+```sql
 -- create table topk_cooccurrence as
 WITH topk as (
   select
