@@ -45,6 +45,10 @@ Note that value of feature vector should be scaled for k-NN similarity computati
 
 The following queries results in creating the above table.
 
+### Item purchased table
+
+The following query creates a table that contains userid, itemid, and purchased_at. The table represents the last user-item contact (purchase) while the `transaction` table holds all contacts.
+
 ```sql
 CREATE TABLE user_purchased as
 -- INSERT OVERWRITE TABLE user_purchased
