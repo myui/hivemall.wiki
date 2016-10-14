@@ -90,6 +90,7 @@ having -- optional but recommended to have this condition where dataset is large
 
 ### Create cooccurrence table from Upper Triangular Matrix of cooccurrence
 
+```sql
 create table cooccurrence_upper_triangular as 
 -- INSERT OVERWRITE TABLE cooccurrence_upper_triangular
 select
@@ -106,6 +107,7 @@ group by
 having -- optional but recommended to have this condition where dataset is large
   cnt >= 2 -- count(1) >= 2
 ;
+```
 
 ```sql
 create table cooccurrence as 
