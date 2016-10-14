@@ -362,7 +362,7 @@ from (
 ) t;
 ```
 
-## 4.2. Recommend top-k items based on the cooccurrence for each user's recently purchased item
+### 4.2. Recommend top-k items based on the cooccurrence for each user's recently purchased item
 
 ```sql
 WITH topk as (
@@ -394,7 +394,7 @@ group by
 ;
 ```
 
-## 4.3. Recommend top-k items based on the (cooccurrence) similarity for each user's recently purchased item
+### 4.3. Recommend top-k items based on the (cooccurrence) similarity for each user's recently purchased item
 
 ```sql
 WITH topk as (
