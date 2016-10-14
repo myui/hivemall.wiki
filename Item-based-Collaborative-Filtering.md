@@ -46,7 +46,8 @@ Note that value of feature vector should be scaled for k-NN similarity computati
 The following queries results in creating the above table.
 
 ```sql
-INSERT OVERWRITE TABLE user_purchased
+CREATE TABLE user_purchased as
+-- INSERT OVERWRITE TABLE user_purchased
 select 
   userid,
   itemid,
