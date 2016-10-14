@@ -126,27 +126,27 @@ select * from (
 
 _Note: `UNION ALL` [required to be embedded](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Union#LanguageManualUnion-UNIONwithinaFROMClause) in Hive._
 
-### 2.2.3. Limiting size of cooccurrence elements
+### Limiting size of cooccurrence elements
 
 ```sql
--- create table topk_cooccurrence as
-WITH topk as (
+-- create table cooccurrence as
+WITH topk_triangular as (
   select
     each_top_k( -- top 1000
       1000, itemid, cnt, 
       itemid, other
     ) as (rank, cnt, itemid, other)
   from (
-    select * from cooccurrence
+    select * from cooccurrence_upper_triangular
     CLUSTER BY itemid
   ) t
 )
-INSERT OVERWRITE TABLE topk_cooccurrence
-select 
-  itemid, other, cnt
-from
-  topk
-;
+INSERT OVERWRITE TABLE cooccurrence
+select * from (
+  select itemid, other, cnt from topk_triangular
+  UNION ALL
+  select other as itemid, itemid as other, cnt from topk_triangular
+) t;
 ```
 
 ### 2.2.3. Computing cooccurrence ratio (optional step)
