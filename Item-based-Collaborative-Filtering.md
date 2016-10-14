@@ -130,6 +130,7 @@ _Note: `UNION ALL` [required to be embedded](https://cwiki.apache.org/confluence
 
 ```sql
 create table topk_triangular as
+-- INSERT OVERWRITE TABLE topk_triangular
 select
   each_top_k( -- top 1000
     1000, itemid, cnt, 
@@ -141,8 +142,9 @@ from (
 ) t;
 ```
 
--- create table cooccurrence as
-INSERT OVERWRITE TABLE cooccurrence
+```sql
+create table cooccurrence as
+-- INSERT OVERWRITE TABLE cooccurrence
 select * from (
   select itemid, other, cnt from topk_triangular
   UNION ALL
