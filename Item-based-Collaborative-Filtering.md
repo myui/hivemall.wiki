@@ -279,7 +279,7 @@ WITH similarity as (
     o.other,
     cosine_similarity(t1.feature_vector, t2.feature_vector) as similarity
   from
-    cooccurrence_upper_triangler o
+    cooccurrence_upper_trianguler o
     JOIN item_features t1 ON (o.itemid = t1.itemid)
     JOIN item_features t2 ON (o.other = t2.itemid)
 CLUSTER BY
