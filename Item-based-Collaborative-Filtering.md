@@ -109,9 +109,35 @@ where
   u1.itemid > u2.itemid 
 group by
   u1.itemid, u2.itemid
--- having -- optional but recommended to have this condition where dataset is large
---  cnt >= 2 -- count(1) >= 2
 ;
+```
+
+### Limiting size of cooccurrence elements
+
+```sql
+create table cooccurrence_upper_triangular as
+WITH t1 as (
+  select
+    u1.itemid,
+    u2.itemid as other, 
+    count(1) as cnt
+  from
+    user_purchased u1
+    JOIN user_purchased u2 ON (u1.userid = u2.userid)
+  where
+    u1.itemid > u2.itemid 
+  group by
+    u1.itemid, u2.itemid
+CLUSTER BY itemid
+)
+-- INSERT OVERWRITE TABLE cooccurrence_upper_triangular
+select
+  each_top_k( -- top 1000
+    1000, itemid, cnt, 
+    itemid, other
+  ) as (rank, cnt, itemid, other)
+from 
+  t1;
 ```
 
 ```sql
@@ -125,34 +151,6 @@ select * from (
 ```
 
 _Note: `UNION ALL` [required to be embedded](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Union#LanguageManualUnion-UNIONwithinaFROMClause) in Hive._
-
-### Limiting size of cooccurrence elements
-
-```sql
-create table topk_triangular as
--- INSERT OVERWRITE TABLE topk_triangular
-select
-  each_top_k( -- top 1000
-    1000, itemid, cnt, 
-    itemid, other
-  ) as (rank, cnt, itemid, other)
-from (
-  select * from cooccurrence_upper_triangular
-  CLUSTER BY itemid
-) t;
-```
-
-```sql
-create table cooccurrence as
--- INSERT OVERWRITE TABLE cooccurrence
-select * from (
-  select itemid, other, cnt from topk_triangular
-  UNION ALL
-  select other as itemid, itemid as other, cnt from topk_triangular
-) t;
-```
-
-_Note: You should not use `WITH` clause for `topk_triangular` in the above query because `each_top_k` runs twice._
 
 ### 2.2.3. Computing cooccurrence ratio (optional step)
 
