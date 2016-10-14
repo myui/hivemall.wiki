@@ -45,7 +45,7 @@ Note that value of feature vector should be scaled for k-NN similarity computati
 
 The following queries results in creating the above table.
 
-### Item purchased table
+### 2.1. Creating Item purchased table
 
 The following query creates a table that contains userid, itemid, and purchased_at. The table represents the last user-item contact (purchase) while the `transaction` table holds all contacts.
 
@@ -64,11 +64,11 @@ group by
 ;
 ```
 
-## 2.1. Creating cooccurrence table
+## 2.2. Creating cooccurrence table
 
 **Caution:** Item-Item cooccurrence matrix is a symmetric matrix that has all diagonal elements are 1. If the size of items are `k`, then the size of expected matrix is `k * (k - 1) / 2`, usually a very large one.
 
-### Create cooccurrence table directory
+### 2.2.1. Create cooccurrence table directory
 
 ```sql
 create table cooccurrence as 
@@ -91,7 +91,7 @@ having -- optional but recommended to have this condition where dataset is large
 
 **Caution:** Note that specifying `having cnt >= 2` has a drawback that item cooccurrence is not calculated where `cnt` is less than 2. It could result no recommended items for certain items. Please ignore `having cnt >= 2` if the following computations finish in an acceptable/reasonable time.
 
-### Create cooccurrence table from Upper Triangular Matrix of cooccurrence
+### 2.2.2. Create cooccurrence table from Upper Triangular Matrix of cooccurrence
 
 Better to create [Upper Triangular Matrix](https://en.wikipedia.org/wiki/Triangular_matrix#Description) that has `itemid > other` if resulting table is very large. No need to create Upper Triangular Matrix if your Hadoop cluster can handle the following instructions without considering it.
 
@@ -126,7 +126,7 @@ select * from (
 
 _Note: `UNION ALL` [required to be embedded](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Union#LanguageManualUnion-UNIONwithinaFROMClause) in Hive._
 
-### Computing cooccurrence ratio (optional step)
+### 2.2.3. Computing cooccurrence ratio (optional step)
 
 You can optionally compute cooccurrence ratio as follows:
 
@@ -171,7 +171,7 @@ GROUP BY
 ;
 ```
 
-### Avoid creating large feature vector
+### 2.2.1. Avoid creating large feature vector
 
 The above query might results a table w/ large feature vectors. Then, the following query can alternatively be used for creating `item_features` table.
 
@@ -339,7 +339,7 @@ from
 
 This section introduces item-based recommendation based on recently purchased items by each user.
 
-### Computes top-k recently purchaed items for each user
+### 5.1. Computes top-k recently purchaed items for each user
 
 First, prepare `recently_purchased_items` table as follows:
 
@@ -362,7 +362,7 @@ from (
 ) t;
 ```
 
-## 5.1. Recommend top-k items based on the cooccurrence for each user's recently purchased item
+## 5.2. Recommend top-k items based on the cooccurrence for each user's recently purchased item
 
 ```sql
 WITH topk as (
@@ -394,7 +394,7 @@ group by
 ;
 ```
 
-## 5.2. Recommend top-k items based on the (cooccurrence) similarity for each user's recently purchased item
+## 5.3. Recommend top-k items based on the (cooccurrence) similarity for each user's recently purchased item
 
 ```sql
 WITH topk as (
