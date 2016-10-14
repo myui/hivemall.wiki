@@ -152,6 +152,8 @@ select * from (
 ) t;
 ```
 
+_Note: You should not use `WITH` clauase for `topk_triangular` in the above query because `each_top_k` runs twice._
+
 ### 2.2.3. Computing cooccurrence ratio (optional step)
 
 You can optionally compute cooccurrence ratio as follows:
