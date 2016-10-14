@@ -129,18 +129,19 @@ _Note: `UNION ALL` [required to be embedded](https://cwiki.apache.org/confluence
 ### Limiting size of cooccurrence elements
 
 ```sql
+create table topk_triangular as
+select
+  each_top_k( -- top 1000
+    1000, itemid, cnt, 
+    itemid, other
+  ) as (rank, cnt, itemid, other)
+from (
+  select * from cooccurrence_upper_triangular
+  CLUSTER BY itemid
+) t;
+```
+
 -- create table cooccurrence as
-WITH topk_triangular as (
-  select
-    each_top_k( -- top 1000
-      1000, itemid, cnt, 
-      itemid, other
-    ) as (rank, cnt, itemid, other)
-  from (
-    select * from cooccurrence_upper_triangular
-    CLUSTER BY itemid
-  ) t
-)
 INSERT OVERWRITE TABLE cooccurrence
 select * from (
   select itemid, other, cnt from topk_triangular
