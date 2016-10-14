@@ -155,7 +155,7 @@ group by
 
 `l.cnt / r.totalcnt` represents a cooccurrence ratio of range `[0,1]`.
 
-## 2.2. creating a feature vector for each item
+## 2.3. creating a feature vector for each item
 
 ```sql
 INSERT OVERWRITE TABLE item_features
@@ -171,7 +171,7 @@ GROUP BY
 ;
 ```
 
-### 2.2.1. Avoid creating large feature vector
+### 2.3.1. Avoid creating large feature vector
 
 The above query might results a table w/ large feature vectors. Then, the following query can alternatively be used for creating `item_features` table.
 
