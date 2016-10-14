@@ -61,6 +61,12 @@ group by
 
 ## 2.1. Creating cooccurrence table
 
+**Caution:** Item-Item cooccurrence matrix is a symmetric matrix that has all diagonal elements are 1. If the size of items are `k`, then the size of expected matrix is `k * (k - 1) / 2`, usually a very large one.
+
+_So, better to create [Upper Triangular Matrix](https://en.wikipedia.org/wiki/Triangular_matrix#Description) that has `itemid > other` if resulting table is very large. No need to create Upper Triangular Matrix if your Hadoop cluster can handle the following instructions without considering it._
+
+### Create cooccurrence table directory
+
 ```sql
 create table cooccurrence as 
 -- INSERT OVERWRITE TABLE cooccurrence
@@ -81,6 +87,37 @@ having -- optional but recommended to have this condition where dataset is large
 ```
 
 **Caution:** Note that specifying `having cnt >= 2` has a drawback that item cooccurrence is not calculated where `cnt` is less than 2. It could result no recommended items for certain items. Please ignore `having cnt >= 2` if the following computations finish in an acceptable/reasonable time.
+
+### Create cooccurrence table from Upper Triangular Matrix of cooccurrence
+
+create table cooccurrence_upper_triangular as 
+-- INSERT OVERWRITE TABLE cooccurrence_upper_triangular
+select
+  u1.itemid,
+  u2.itemid as other, 
+  count(1) as cnt
+from
+  user_purchased u1
+  JOIN user_purchased u2 ON (u1.userid = u2.userid)
+where
+  u1.itemid > u2.itemid 
+group by
+  u1.itemid, u2.itemid
+having -- optional but recommended to have this condition where dataset is large
+  cnt >= 2 -- count(1) >= 2
+;
+
+```sql
+create table cooccurrence as 
+-- INSERT OVERWRITE TABLE cooccurrence
+select * from (
+  select itemid, other, cnt from cooccurrence_upper_triangular
+  UNION ALL
+  select other as itemid, itemid as other, cnt from cooccurrence_upper_triangular
+) t; 
+```
+
+_Note: `UNION ALL` [required to be embedded](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Union#LanguageManualUnion-UNIONwithinaFROMClause) in Hive._
 
 ### Computing cooccurrence ratio (optional step)
 
