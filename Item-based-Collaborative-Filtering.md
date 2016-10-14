@@ -128,17 +128,21 @@ WITH t1 as (
     u1.itemid > u2.itemid 
   group by
     u1.itemid, u2.itemid
+),
+t2 as (
+  select
+    each_top_k( -- top 1000
+      1000, itemid, cnt, 
+      itemid, other, cnt
+    ) as (rank, cmpkey, itemid, other, cnt)
+  from (
+    select * from t1
+    CLUSTER BY itemid
+  ) t;
 )
 -- INSERT OVERWRITE TABLE cooccurrence_upper_triangular
-select
-  each_top_k( -- top 1000
-    1000, itemid, cnt, 
-    itemid, other
-  ) as (rank, cnt, itemid, other)
-from (
-  select * from t1
-  CLUSTER BY itemid
-) t2;
+select itemid, other, cnt
+from t2;
 ```
 
 ### Creating cooccurrence symmetric matrix 
