@@ -128,7 +128,6 @@ WITH t1 as (
     u1.itemid > u2.itemid 
   group by
     u1.itemid, u2.itemid
-CLUSTER BY itemid
 )
 -- INSERT OVERWRITE TABLE cooccurrence_upper_triangular
 select
@@ -136,8 +135,10 @@ select
     1000, itemid, cnt, 
     itemid, other
   ) as (rank, cnt, itemid, other)
-from 
-  t1;
+from (
+  select * from t1
+  CLUSTER BY series_id
+) t2;
 ```
 
 ### Creating cooccurrence symmetric matrix 
