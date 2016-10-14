@@ -66,7 +66,7 @@ group by
 
 ### 2.2. Creating cooccurrence table
 
-**Caution:** Item-Item cooccurrence matrix is a symmetric matrix that has all diagonal elements are 1. If the size of items are `k`, then the size of expected matrix is `k * (k - 1) / 2`, usually a very large one.
+**Caution:** _Item-Item cooccurrence matrix is a symmetric matrix that has all diagonal elements are 1. If the size of items are `k`, then the size of expected matrix is `k * (k - 1) / 2`, usually a very large one._
 
 ### 2.2.1. Create cooccurrence table directory
 
