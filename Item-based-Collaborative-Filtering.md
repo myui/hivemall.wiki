@@ -455,16 +455,15 @@ WITH t1 as (
     l.itemid, r.itemid
   having
     count(1) >= 3 -- [optional] filtering equals to (count(1)/30) >= 0.1
+CLUSTER BY itemid 
 ),
 top100 as (
   select
     each_top_k(100, itemid, similarity, itemid, other)
       as (rank, similarity, itemid, other)
-  from (
-    select * from t1 
-    DISTRIBUTE BY itemid SORT BY itemid
-  ) tmp
-  -- where similarity >= 0.1 -- Optional filtering. Can be ignored.
+  from 
+    t1 
+-- where similarity >= 0.1 -- Optional filtering. Can be ignored.
 )
 INSERT OVERWRITE TABLE jaccard_similarity
 select
