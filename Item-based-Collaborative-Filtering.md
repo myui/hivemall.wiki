@@ -84,8 +84,8 @@ where
   u1.itemid != u2.itemid 
 group by
   u1.itemid, u2.itemid
-having -- optional but recommended to have this condition where dataset is large
-  cnt >= 2 -- count(1) >= 2
+-- having -- optional but recommended to have this condition where dataset is large
+--  cnt >= 2 -- count(1) >= 2
 ;
 ```
 
@@ -109,8 +109,8 @@ where
   u1.itemid > u2.itemid 
 group by
   u1.itemid, u2.itemid
-having -- optional but recommended to have this condition where dataset is large
-  cnt >= 2 -- count(1) >= 2
+-- having -- optional but recommended to have this condition where dataset is large
+--  cnt >= 2 -- count(1) >= 2
 ;
 ```
 
