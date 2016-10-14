@@ -112,7 +112,7 @@ group by
 ;
 ```
 
-### Limiting size of cooccurrence elements
+### Limiting size of elements in cooccurrence_upper_triangular
 
 ```sql
 create table cooccurrence_upper_triangular as
@@ -139,6 +139,8 @@ select
 from 
   t1;
 ```
+
+### Creating cooccurrence symmetric matrix 
 
 ```sql
 create table cooccurrence as 
