@@ -114,6 +114,18 @@ group by
 ;
 ```
 
+```sql
+create table cooccurrence as 
+-- INSERT OVERWRITE TABLE cooccurrence
+select * from (
+  select itemid, other, cnt from cooccurrence_upper_triangular
+  UNION ALL
+  select other as itemid, itemid as other, cnt from cooccurrence_upper_triangular
+) t; 
+```
+
+_Note: `UNION ALL` [required to be embedded](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Union#LanguageManualUnion-UNIONwithinaFROMClause) in Hive._
+
 ### Limiting size of elements in cooccurrence_upper_triangular
 
 ```sql
@@ -147,19 +159,26 @@ select itemid, other, cnt
 from t2;
 ```
 
-### Creating cooccurrence symmetric matrix 
-
 ```sql
 create table cooccurrence as 
--- INSERT OVERWRITE TABLE cooccurrence
-select * from (
+WITh t1 as (
   select itemid, other, cnt from cooccurrence_upper_triangular
   UNION ALL
   select other as itemid, itemid as other, cnt from cooccurrence_upper_triangular
-) t; 
+),
+t2 as (
+  select
+    each_top_k(
+      1000, itemid, cnt,
+      itemid, other, cnt
+    ) as (rank, cmpkey, itemid, other, cnt)
+  from 
+    t1
+)
+-- INSERT OVERWRITE TABLE cooccurrence
+select itemid, other, cnt
+from t2;
 ```
-
-_Note: `UNION ALL` [required to be embedded](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Union#LanguageManualUnion-UNIONwithinaFROMClause) in Hive._
 
 ### 2.2.3. Computing cooccurrence ratio (optional step)
 
