@@ -63,8 +63,6 @@ group by
 
 **Caution:** Item-Item cooccurrence matrix is a symmetric matrix that has all diagonal elements are 1. If the size of items are `k`, then the size of expected matrix is `k * (k - 1) / 2`, usually a very large one.
 
-_So, better to create [Upper Triangular Matrix](https://en.wikipedia.org/wiki/Triangular_matrix#Description) that has `itemid > other` if resulting table is very large. No need to create Upper Triangular Matrix if your Hadoop cluster can handle the following instructions without considering it._
-
 ### Create cooccurrence table directory
 
 ```sql
@@ -89,6 +87,8 @@ having -- optional but recommended to have this condition where dataset is large
 **Caution:** Note that specifying `having cnt >= 2` has a drawback that item cooccurrence is not calculated where `cnt` is less than 2. It could result no recommended items for certain items. Please ignore `having cnt >= 2` if the following computations finish in an acceptable/reasonable time.
 
 ### Create cooccurrence table from Upper Triangular Matrix of cooccurrence
+
+Better to create [Upper Triangular Matrix](https://en.wikipedia.org/wiki/Triangular_matrix#Description) that has `itemid > other` if resulting table is very large. No need to create Upper Triangular Matrix if your Hadoop cluster can handle the following instructions without considering it.
 
 ```sql
 create table cooccurrence_upper_triangular as 
