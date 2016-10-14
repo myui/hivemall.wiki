@@ -206,40 +206,6 @@ GROUP BY
 ;
 ```
 
-### 2.3.1. Avoid creating large feature vector
-
-The above query might results a table w/ large feature vectors. Then, the following query can alternatively be used for creating `item_features` table.
-
-**Caution:** _Note this step is required only when `having cnt >= 2` is NOT specified on creating `cooccurrence` table._
-
-```sql
-WITH stats as (
-  SELECT 
-    itemid,
-    avg(cnt) as avgcnt,
-    count(1) as cnt
-  FROM
-    cooccurrence
-  GROUP BY 
-    itemid
-)
-INSERT OVERWRITE TABLE item_features
-SELECT
-  t1.itemid,
-  -- scaling `ln(cnt+1)` to avoid large value in the feature vector
-  collect_list(feature(t1.other, round(ln(t1.cnt+1),5))) as feature_vector
-FROM
-  cooccurrence t1
-  JOIN stats t2 ON (t1.itemid = t2.itemid)
-WHERE
-  t1.cnt >= 2 OR ( 
-    t2.avgcnt = 1
-    AND t2.cnt < 1000 -- safety condition to avoid creating large feature vector
-  )
-GROUP BY
-  t1.itemid;
-```
-
 ## 3. Computing Item similarity scores
 
 Item-Item similarity computation is known to be computation complexity `O(n^2)` where `n` is the number of items.
