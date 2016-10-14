@@ -126,6 +126,29 @@ select * from (
 
 _Note: `UNION ALL` [required to be embedded](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Union#LanguageManualUnion-UNIONwithinaFROMClause) in Hive._
 
+### 2.2.3. Limiting size of cooccurrence elements
+
+```
+-- create table topk_cooccurrence as
+WITH topk as (
+  select
+    each_top_k( -- top 1000
+      1000, itemid, cnt, 
+      itemid, other
+    ) as (rank, cnt, itemid, other)
+  from (
+    select * from cooccurrence
+    CLUSTER BY itemid
+  ) t
+)
+INSERT OVERWRITE TABLE topk_cooccurrence
+select 
+  itemid, other, cnt
+from
+  topk
+;
+```
+
 ### 2.2.3. Computing cooccurrence ratio (optional step)
 
 You can optionally compute cooccurrence ratio as follows:
