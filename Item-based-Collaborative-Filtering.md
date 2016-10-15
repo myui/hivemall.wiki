@@ -55,14 +55,17 @@ CREATE TABLE user_purchased as
 select 
   userid,
   itemid,
-  max(purchased_at) as purchased_at
+  max(purchased_at) as purchased_at,
+  count(1) as purchase_count
 from
   transaction
--- where purchased_at < xxx -- divide training/testing data by time
+-- where purchased_at < xxx -- divide training/testing data by time 
 group by
   userid, itemid
 ;
 ```
+
+**Note:** _Better to avoid too old transactions because those information would be outdated though an enough number of transactions is required for recommendation._
 
 ### 2.2. Creating cooccurrence table
 
