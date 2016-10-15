@@ -418,9 +418,9 @@ WITH topk as (
     where
       t1.itemid != t2.other -- do not include items that user already purchased
 --    AND t2.other NOT EXIST (
---      select a.itemid from user_purchased a
---      where a.userid = t1.userid AND a.itemid = t2.other
---        and a.purchased_count <= 1 -- optional
+--      SELECT a.itemid FROM user_purchased a
+--      WHERE a.userid = t1.userid AND a.itemid = t2.other
+--        AND a.purchased_count <= 1 -- optional
 --    )
     group by
       t1.userid, t2.other
@@ -457,9 +457,9 @@ WITH topk as (
     where
       t1.itemid != t2.other -- do not include items that user already purchased
 --    AND t2.other NOT EXIST (
---      select a.itemid from user_purchased a
---      where a.userid = t1.userid AND a.itemid = t2.other
---        and a.purchased_count <= 1 -- optional
+--      SELECT a.itemid FROM user_purchased a
+--      WHERE a.userid = t1.userid AND a.itemid = t2.other
+--        AND a.purchased_count <= 1 -- optional
 --    )
     group by
       t1.userid, t2.other
