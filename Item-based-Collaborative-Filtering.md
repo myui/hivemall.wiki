@@ -417,6 +417,11 @@ WITH topk as (
       JOIN cooccurrence t2 ON (t1.itemid = t2.itemid)
     where
       t1.itemid != t2.other -- do not include items that user already purchased
+--    AND t2.other NOT EXIST (
+--      select a.itemid from user_purchased a
+--      where a.userid = t1.userid AND a.itemid = t2.other
+--        and a.purchased_count <= 1 -- optional
+--    )
     group by
       t1.userid, t2.other
     CLUSTER BY
@@ -451,6 +456,11 @@ WITH topk as (
       JOIN item_similarity t2 ON (t1.itemid = t2.itemid)
     where
       t1.itemid != t2.other -- do not include items that user already purchased
+--    AND t2.other NOT EXIST (
+--      select a.itemid from user_purchased a
+--      where a.userid = t1.userid AND a.itemid = t2.other
+--        and a.purchased_count <= 1 -- optional
+--    )
     group by
       t1.userid, t2.other
     CLUSTER BY
