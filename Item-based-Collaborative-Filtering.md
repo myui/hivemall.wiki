@@ -372,7 +372,7 @@ from
 
 This section introduces item-based recommendation based on recently purchased items by each user.
 
-**Caution:** _Need to ignore recommending user already bought only 1 time. Items that bought twice or more would be okey to be included in the recommendation list (e.g., daily necessities)._
+**Caution:** _It might be better to ignore recommending items that user already bought only 1 time. Items that bought twice or more would be okey to be included in the recommendation list (e.g., repeatedly purchased daily necessities)._
 
 ### 4.1. Computes top-k recently purchaed items for each user
 
