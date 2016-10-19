@@ -87,6 +87,7 @@ from
   JOIN user_purchased u2 ON (u1.userid = u2.userid)
 where
   u1.itemid != u2.itemid 
+  -- AND u2.purchased_at >= u1.purchased_at -- the other item should be purchased with/after the base item
 group by
   u1.itemid, u2.itemid
 -- having -- optional but recommended to have this condition where dataset is large
