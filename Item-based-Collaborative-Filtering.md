@@ -100,6 +100,8 @@ group by
 
 Better to create [Upper Triangular Matrix](https://en.wikipedia.org/wiki/Triangular_matrix#Description) that has `itemid > other` if resulting table is very large. No need to create Upper Triangular Matrix if your Hadoop cluster can handle the following instructions without considering it.
 
+**Caution:** _We ignore a purchase order in the following example. It means that the occurrence counts of `ItemA -> ItemB` and `ItemB -> ItemA` are assumed to be same._
+
 ```sql
 create table cooccurrence_upper_triangular as 
 -- INSERT OVERWRITE TABLE cooccurrence_upper_triangular
